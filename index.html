@@ -1,74 +1,108 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Atlas crossword</title>
-<meta name="claude:search" content="A children's geography crossword game with a world map. Pick countries, cities, India, rivers and peaks, animals, map words or a mix with oceans and seas. Each solved name appears at its place on the map, and finishing the crossword unlocks colours for painting the countries and the sea. New puzzles on demand, hints, sound and a maker for your own crossword. Teal, sand and coral look.">
+<meta name="claude:search" content="A children's geography crossword game with a world map. Pick countries, cities, India, rivers and peaks, animals, map words or a mix with oceans and seas. Each solved name appears at its place on the map, and finishing the crossword unlocks colours for painting the countries and the sea. New puzzles on demand, hints, sound and a maker for your own crossword. Sticker-book look in lilac, pink, aqua and yellow, with a tiger guide, sounds and optional music.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0b6673;--deep:#07424c;--pink:#ff6f59;--sun:#ffe14d;--ink:#06303a;--paper:#fffdf6}
+:root{color-scheme:light;--ink:#35185c;--text:#35185c;--bg:#d5c2ff;--blob:#c6adff;--pink:#ff6fb5;--aqua:#4fe0d6;--sun:#ffe066;--peach:#ffab73;--sky:#7cc8ff;--lime:#b9ec6a;--paper:#fff}
+:root[data-look=mint]{--bg:#a6f0de;--blob:#8be5d0}
+:root[data-look=show]{--bg:#3a1c7d;--blob:#4b2a99;--text:#fff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:#fff;font:500 17px/1.45 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:500 17px/1.4 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--blob);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Cpath d='M58 22l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3ZM150 176h62a19 19 0 0 0 0-38 29 29 0 0 0-55-6 22 22 0 0 0-7 44ZM60 176l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2ZM206 30a16 16 0 1 0 .1 0Z'/%3E%3C/svg%3E");-webkit-mask:var(--m) 0 0/300px;mask:var(--m) 0 0/300px}
 main,header{max-width:1120px;margin:auto;padding:16px}
 header{padding-bottom:0}
-h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 4px;font-weight:800}
-h2{font-size:24px;line-height:1.1;margin:0 0 8px}
+h1{font-size:clamp(36px,7vw,58px);line-height:1;margin:0;font-weight:800;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink)}
+h2{font-size:22px;line-height:1.1;margin:0 0 6px}
 p{margin:0}
-button,input{font:inherit;color:inherit}
-button{border:0;border-radius:12px;min-height:44px;padding:4px 14px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#tabs{margin-top:14px}
-#tabs button{background:var(--deep);color:#fff}
-#tabs [aria-pressed=true]{background:var(--sun);color:var(--ink)}
-#play{display:grid;gap:20px;grid-template:"art" "game" "lists"/minmax(0,1fr)}#art{grid-area:art}#game{grid-area:game}#lists{grid-area:lists}
-#board{display:grid;gap:3px;margin:auto;width:100%}
-#board button{min-height:0;aspect-ratio:1;padding:0;border-radius:6px;position:relative;font-size:clamp(16px,3.2vw,25px);line-height:1;background:var(--paper)}
-#board .word{background:#ffd0c4}
-#board .done{background:#8ff0d4}
-#board .cur{background:var(--sun);box-shadow:0 0 0 3px #fff}
-#board i{position:absolute;top:2px;left:3px;font:700 clamp(9px,1.5vw,12px)/1 sans-serif}
-#clue{background:var(--pink);color:var(--ink);border-radius:14px;padding:10px 14px;margin:14px 0 10px;font-weight:700;min-height:70px}
-#msg{min-height:26px;color:var(--sun);font-weight:700}
-#keys{display:grid;gap:5px}
-#keys div{display:flex;gap:4px;justify-content:center}
-#keys button{flex:1 1 0;max-width:52px;padding:0;min-height:46px}
-#keys .wide{flex:1.6 1 0;max-width:80px}
-#map{display:block;width:100%;height:auto;max-height:74vh;border-radius:18px;background:#bfe6ea}
-#map [data-p]{fill:#fff3d6}#map [data-p=sea]{fill:#bfe6ea}
-#land{stroke:#06303a;stroke-width:.7;stroke-linejoin:round}#land *{vector-effect:non-scaling-stroke;fill-rule:evenodd}#land g path{stroke-width:1.4}#land .in{stroke:none}
+button,input{font:inherit;color:var(--ink)}
+button{border:2.5px solid var(--ink);border-radius:16px;min-height:46px;padding:3px 14px;background:#fff;font-weight:700;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+:focus-visible{outline:4px solid var(--sky);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.top{justify-content:space-between;gap:14px 20px}
+.top p{font-weight:700;margin-top:12px}
+#set button{min-height:44px;font-size:15px;padding:2px 12px}
+#set [aria-pressed=true]{background:var(--sun)}
+#tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:10px;margin-top:18px}
+#tabs button{--c:var(--pink);background:#fff;padding:7px 4px 5px;font-size:14px;line-height:1.1;display:grid;justify-items:center;align-content:start;gap:4px}
+#tabs svg{width:38px;height:38px;fill:var(--c);stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#tabs button:nth-child(5n+2){--c:var(--sky)}#tabs button:nth-child(5n+3){--c:var(--peach)}#tabs button:nth-child(5n+4){--c:var(--aqua)}#tabs button:nth-child(5n){--c:var(--lime)}
+#tabs [aria-pressed=true]{background:var(--c);transform:translateY(4px);box-shadow:0 0 0 var(--ink)}#tabs [aria-pressed=true] svg{fill:#fff}
+#play{display:grid;gap:22px;grid-template:"art" "game" "lists"/minmax(0,1fr)}#art{grid-area:art}#game{grid-area:game}#lists{grid-area:lists}
+#board{display:grid;gap:4px;margin:auto;width:100%}
+#board button{min-height:0;aspect-ratio:1;padding:0;border-width:2px;border-radius:9px;position:relative;font-size:clamp(17px,3.2vw,27px);font-weight:800;line-height:1;box-shadow:0 2px 0 var(--ink)}
+#board button:active{transform:none}
+#board .word{background:#ffd3ea}
+#board .ok{background:var(--aqua)}
+#board .cur{background:var(--sun);box-shadow:0 0 0 3px var(--pink)}
+#board i{position:absolute;top:2px;left:3px;font:700 clamp(9px,1.5vw,12px)/1 "Baloo 2",sans-serif}
+#board .pop{animation:pop .22s}#board .win{animation:win .5s both}
+@keyframes pop{40%{transform:scale(1.18)}}
+@keyframes win{40%{transform:translateY(-10px) rotate(-6deg);background:var(--sun)}}
+#clue{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pink);color:var(--ink);border:2.5px solid var(--ink);border-radius:18px;padding:9px 10px 9px 16px;margin:16px 0 12px;font-weight:700;font-size:18px;line-height:1.25;min-height:70px}
+#hear{font-size:15px;padding:2px 12px}
+#talk{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:12px}
+#tiger{overflow:visible;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+#tiger .f{display:none}#tiger[data-mood=calm] .calm,#tiger[data-mood=yay] .yay,#tiger[data-mood=hmm] .hmm{display:inline}
+#tiger[data-mood=yay]{animation:hop .45s 2}#tiger[data-mood=hmm]{animation:tilt .5s}
+@keyframes hop{50%{transform:translateY(-12px) rotate(5deg)}}@keyframes tilt{50%{transform:rotate(-10deg)}}
+#msg{position:relative;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:18px;padding:9px 14px;font-weight:700;min-height:62px;display:flex;align-items:center;line-height:1.25}
+#msg::before{content:"";position:absolute;left:-10px;top:50%;width:16px;height:16px;background:#fff;border:solid var(--ink);border-width:0 0 2.5px 2.5px;transform:translateY(-50%) rotate(45deg)}
+#keys{display:grid;gap:8px}
+#keys div{display:flex;gap:5px;justify-content:center}
+#keys button{flex:1 1 0;max-width:52px;padding:0;min-height:46px;border-radius:12px;font-size:20px}
+#keys div:nth-child(1) button{background:#ffd3ea}#keys div:nth-child(2) button{background:#fff0b0}#keys div:nth-child(3) button{background:#c3f5f0}
+#keys button.wide{flex:1.7 1 0;max-width:84px;font-size:16px;background:var(--peach)}
+#acts{margin-top:16px}#hint{background:var(--sun)}#fresh{background:var(--aqua)}
+#map{display:block;width:100%;height:auto;max-height:74vh;border:3px solid var(--ink);border-radius:22px;background:#a5e4ff}
+#map [data-p]{fill:#fff7df}#map [data-p=sea]{fill:#a5e4ff}
+#land{stroke:var(--ink);stroke-width:.7;stroke-linejoin:round}#land *{vector-effect:non-scaling-stroke;fill-rule:evenodd}#land g path{stroke-width:1.4}#land .in{stroke:none}
 .done #map [data-p]{cursor:pointer}
-#names{pointer-events:none}#names text{font-weight:800;fill:#06303a;stroke:#fff;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
-#zoom{margin:10px 0;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px;scrollbar-width:thin}#zoom button{flex:none}#zoom button{background:var(--deep);color:#fff;padding:4px 11px}#zoom [aria-pressed=true]{background:#fff;color:var(--ink)}
+#names{pointer-events:none}#names text{font-weight:800;fill:var(--ink);stroke:#fff;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+#stars{display:flex;gap:4px;margin:12px 0 2px}#stars svg{width:30px;height:30px;fill:#fff;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}#stars .on{fill:var(--sun)}#stars .new{animation:hop .5s}
+#drops{font-weight:700}
+#zoom{margin:8px 0;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:4px 4px 10px;scrollbar-width:thin}
+#zoom button{flex:none;font-size:15px;padding:2px 12px;min-height:44px}#zoom [aria-pressed=true]{background:var(--sky)}
 #studio{display:none}.done #studio{display:block}.done #keys,.done #clue,.done #hint{display:none}
-#paints{margin:12px 0 16px;gap:12px}
-#paints button{width:44px;padding:0;border-radius:50%;border:3px solid var(--bg)}
-#paints [aria-pressed=true]{box-shadow:0 0 0 4px #fff}
-#lists{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));align-content:start}
-#lists button{display:block;width:100%;text-align:left;background:none;color:#fff;font-weight:500;padding:6px 8px}
-#lists button.ok{color:#8ff0d4}
-#lists button.on{background:var(--deep)}
-#maker{background:var(--deep);border-radius:18px;padding:18px;margin-top:16px}
+#paints{margin:14px 0 18px;gap:12px}
+#paints button{width:48px;min-height:48px;padding:0;border-radius:50%}
+#paints [aria-pressed=true]{transform:translateY(-5px) scale(1.12);box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ink)}
+#lists{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));align-content:start}
+#lists section{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:20px;padding:12px 10px}
+#lists h2{padding-left:8px}
+#lists button{display:block;width:100%;text-align:left;background:none;border:0;box-shadow:none;border-radius:12px;font-weight:500;font-size:16px;line-height:1.25;padding:6px 8px}
+#lists button.ok{color:#08705f;text-decoration:line-through;text-decoration-thickness:2px}
+#lists button.on{background:#ffd3ea}
+#maker{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:22px;padding:18px;margin-bottom:20px}
 #maker label{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr);gap:8px;margin-top:8px}
-#maker input{min-height:46px;border-radius:10px;border:0;background:#fff;color:var(--ink);padding:4px 12px;width:100%}
-#maker .row{margin-top:14px}
+#maker input{min-height:46px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;padding:4px 12px;width:100%}
+#maker .row{margin-top:16px}
 #go{background:var(--sun)}
+#party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+#party svg{position:absolute;top:-40px;width:26px;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;animation:fall 2.6s ease-in both}
+@keyframes fall{to{transform:translate(var(--x),108vh) rotate(var(--r))}}
 [hidden]{display:none!important}
+@media(max-width:480px){#set{display:grid;grid-template-columns:repeat(3,auto);width:100%;gap:8px}#set button{font-size:14px;padding:2px 6px}#lists section{padding:10px 6px}#tabs button{font-size:13px}#board{gap:3px}#board button{border-width:1.5px;border-radius:7px}}
 @media(min-width:680px){main:not(.done) #play{grid-template:"art game" auto "lists game" 1fr/minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><h1>Atlas crossword</h1><p>Solve the words to fill the map with names. Then colour the world your way.</p>
-<div class="row" id="tabs"></div></header>
+<header><div class="row top"><div><h1>Atlas crossword</h1><p>Solve the words to fill the map with names. Then colour the world your way.</p></div><div class="row" id="set"><button id="sound"></button><button id="music"></button><button id="look"></button></div></div>
+<div id="tabs"></div></header>
 <main id="main">
 <section id="maker" hidden><h2>Make your own crossword</h2><p>Write at least 3 words with a clue for each. Words that share letters fit together best.</p>
 <div id="rows"></div><div class="row"><button id="go">Build my puzzle</button><button id="back">Close</button><span id="mmsg" role="status"></span></div></section>
 <div id="play">
-<section id="game"><div id="board"></div><div id="clue"></div><div id="msg" role="status"></div><div id="keys"></div>
-<div class="row" style="margin-top:12px"><button id="hint">Give me a letter</button><button id="fresh">New puzzle</button><button id="sound"></button><button id="reset">Start again</button></div></section>
+<section id="game"><div id="board"></div><div id="clue"><span id="ctext"></span><button id="hear">Read it</button></div>
+<div id="talk"><svg id="tiger" viewBox="0 0 80 80" data-mood="calm" aria-hidden="true"><path fill="#ffab4a" d="M10 32L8 10L28 18Q40 13 52 18L72 10L70 32Q78 75 40 76Q2 75 10 32Z"/><path fill="#fff" d="M40 50Q18 48 23 63Q40 78 57 63Q62 48 40 50Z"/><path fill="none" d="M40 17V28M31 19L33 27M49 19L47 27M13 58L21 57M67 58L59 57"/><path fill="none" stroke-width="5" d="M7 40Q4 2 40 2Q76 2 73 40"/><rect x="0" y="34" width="13" height="22" rx="6" fill="#ff6fb5"/><rect x="67" y="34" width="13" height="22" rx="6" fill="#ff6fb5"/><path fill="#35185c" d="M36 52H44L40 57Z"/><g class="f calm" fill="none"><path d="M28 36V42M52 36V42M40 57Q34 66 29 61M40 57Q46 66 51 61"/></g><g class="f yay"><path fill="none" d="M23 42Q28 34 33 42M47 42Q52 34 57 42"/><path fill="#ff6fb5" d="M31 59H49Q48 71 40 71Q32 71 31 59Z"/></g><g class="f hmm" fill="none"><path d="M28 37V42M52 37V42M23 33L31 31M57 29L49 31M33 65Q40 60 47 65"/></g></svg><div id="msg" role="status"></div></div><div id="keys"></div>
+<div class="row" id="acts"><button id="hint">Give me a letter</button><button id="fresh">New puzzle</button><button id="reset">Start again</button></div></section>
 <section id="art">
 <svg id="map" role="img" aria-label="World map. Solved names appear on it, and countries can be coloured when the crossword is finished"><rect data-p="sea" x="-600" y="-400" width="1200" height="800"/><g id="land"></g><g id="names"></g></svg>
-<div class="row" id="zoom"></div><p id="drops" role="status"></p>
+<div id="stars" aria-hidden="true"></div><p id="drops" role="status"></p><div class="row" id="zoom"></div>
 <div id="studio"><div class="row" id="paints"></div><div class="row"><button id="unpaint">Undo colour</button><button id="rest">Colour the rest for me</button><button id="wipe">Clear colours</button></div></div></section>
 <div id="lists"></div>
-</div></main>
+</div></main><div id="party" aria-hidden="true"></div>
 <script>
 // The world outline comes from the ECharts map file, which hands its data to registerMap.
 var worldMap;window.echarts={registerMap(n,d){worldMap=d.geoJson||d}};
@@ -304,12 +338,43 @@ function view(){const v=VIEW[zoom],m=$('map');m.setAttribute('viewBox',v.join(' 
       const cx=Math.max(x0+w,Math.min(x1-w,o.x+dx*(w+8*u)+dx*(k-1)*fs)),cy=Math.max(y0+h,Math.min(y1-h,o.y+dy*(h+7*u)+dy*(k-1)*fs*.8)),q=[cx-w,cy-h,cx+w,cy+h];
       const hit=boxes.reduce((n,z)=>n+Math.max(0,Math.min(q[2],z[2])-Math.max(q[0],z[0]))*Math.max(0,Math.min(q[3],z[3])-Math.max(q[1],z[1])),0);
       if(!best||hit<best[0])best=[hit,cx,cy,q];if(!hit)break}
-    boxes.push(best[3]);return`<path d="M${o.x} ${o.y}L${best[1]} ${best[2]}" stroke="#06303a" stroke-width="${1.2*u}"/><circle cx="${o.x}" cy="${o.y}" r="${4*u}" fill="#ff6f59" stroke="#06303a" stroke-width="${1.5*u}"/><text x="${best[1]}" y="${best[2]+fs*.33}" font-size="${fs}" stroke-width="${fs*.28}">${esc(o.t)}</text>`}).join('')}
+    boxes.push(best[3]);return`<path d="M${o.x} ${o.y}L${best[1]} ${best[2]}" stroke="#35185c" stroke-width="${1.2*u}"/><circle cx="${o.x}" cy="${o.y}" r="${4*u}" fill="#ff6fb5" stroke="#35185c" stroke-width="${1.5*u}"/><text x="${best[1]}" y="${best[2]+fs*.33}" font-size="${fs}" stroke-width="${fs*.28}">${esc(o.t)}</text>`}).join('')}
 function tint(){document.querySelectorAll('[data-p]').forEach(p=>p.style.fill=A()[p.dataset.p]||'')}
-function paint(p){undone.push([p,A()[p]]);A()[p]=COL[S.col][1];note(659);tint();$('drops').textContent=`You coloured ${p=='sea'?'the sea':p}.`;save()}
-const say=t=>$('msg').textContent=t;
+function paint(p){undone.push([p,A()[p]]);A()[p]=COL[S.col][1];play('paint');tint();$('drops').textContent=`You coloured ${p=='sea'?'the sea':p}.`;save()}
+const ICON=['M9 34V5M9 7Q17 2 24 7T35 7V21Q28 25 22 20T9 21Z','M4 34V17H14V34M14 34V5H26V34M26 34V13H36V34M2 34H38M18 11H22M18 18H22M18 25H22','M20 32Q6 32 3 18Q11 18 15 24Q12 13 20 5Q28 13 25 24Q29 18 37 18Q34 32 20 32Z','M2 33L15 9L22 21L27 13L38 33ZM11 17L15 21L19 16','M20 19Q31 23 29 31Q26 36 20 33Q14 36 11 31Q9 23 20 19ZM9 13a4 5 0 1 0 .1 0ZM16 5a4 5 0 1 0 .1 0ZM25 5a4 5 0 1 0 .1 0ZM32 13a4 5 0 1 0 .1 0Z','M20 4a16 16 0 1 0 .1 0ZM26 14L22 22L14 26L18 18Z','M20 4a16 16 0 1 0 .1 0ZM4 20H36M20 4Q8 20 20 36M20 4Q32 20 20 36','M20 4L25 15L37 16L28 24L31 36L20 30L9 36L12 24L3 16L15 15Z','M6 34L9 24L27 6L34 13L16 31ZM23 10L30 17'],STAR=ICON[7];
+const icon=(d,c='')=>`<svg class="${c}" viewBox="0 0 40 40" aria-hidden="true"><path d="${d}"/></svg>`;
+const LOOKS=[['candy','Candy'],['mint','Mint'],['show','Show time']];
+const mood=m=>{const t=$('tiger');t.dataset.mood='';t.getBoundingClientRect();t.dataset.mood=m};
+function say(t,m='calm'){const n=L?L.words.filter(o=>!solved(o)).length:0;$('msg').textContent=t||(n?`You can do it! ${n} ${n==1?'word':'words'} to go.`:'Your map is waiting for colours!');if(t||$('tiger').dataset.mood!='calm')mood(m)}
+const cell=k=>document.querySelector(`#board [data-k="${k}"]`);
+const pop=k=>cell(k)?.classList.add('pop');
+const cheer=ws=>ws.forEach(o=>o.k.forEach((k,i)=>{const c=cell(k);c.style.animationDelay=i*.06+'s';c.classList.add('win')}));
+function party(){const c=['#ff6fb5','#ffe066','#4fe0d6','#7cc8ff','#b9ec6a','#ffab73'];$('party').innerHTML=Array.from({length:36},(_,i)=>icon(i%3?STAR:'M20 6a14 14 0 1 0 .1 0Z').replace('<svg',`<svg style="left:${Math.random()*100}%;fill:${c[i%6]};animation-delay:${(Math.random()*1.2).toFixed(2)}s;--x:${Math.random()*120-60|0}px;--r:${Math.random()*720-360|0}deg"`)).join('');setTimeout(()=>$('party').innerHTML='',4200)}
 function save(){try{localStorage.setItem('atlaswords',JSON.stringify(S))}catch(e){}}
-function note(f,at=0,len=.25){if(S.mute)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(.16,t);v.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+len)}catch(e){}}
+// All sound is made here, with no audio files: soft bells for letters, chimes for words, a fanfare at the end.
+let out,step=0,nextAt=0;
+function bus(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();const c=ac.createDynamicsCompressor();out.connect(c).connect(ac.destination)}if(ac.state!='running')ac.resume();return ac}
+function tone(f,at=0,len=.25,vol=.16,type='sine',to=f){const c=bus(),o=c.createOscillator(),v=c.createGain(),t=c.currentTime+.005+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to!=f)o.frequency.exponentialRampToValueAtTime(to,t+len);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(out);o.start(t);o.stop(t+len+.02)}
+const bell=(f,at=0,len=.35,vol=.16)=>{tone(f,at,len,vol);tone(f*4,at,len*.3,vol*.25)};
+function hiss(at,len,f,vol){const c=bus(),n=c.createBufferSource(),b=c.createBuffer(1,c.sampleRate*len|0,c.sampleRate),d=b.getChannelData(0),q=c.createBiquadFilter(),v=c.createGain(),t=c.currentTime+.005+at;for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;n.buffer=b;q.type='bandpass';q.frequency.value=f;v.gain.value=vol;n.connect(q).connect(v).connect(out);n.start(t)}
+const SOUND={
+  letter:i=>bell(SC[i%9]*1.0),
+  tap:()=>tone(520,0,.09,.12,'sine',880),
+  erase:()=>tone(420,0,.14,.12,'sine',190),
+  word:()=>{[523,659,784,1047].forEach((f,i)=>bell(f,.08+i*.08,.4));[1568,2093,2637].forEach((f,i)=>tone(f,.42+i*.05,.25,.05))},
+  oops:()=>{bell(392,.05,.25,.1);bell(330,.22,.35,.1)},
+  paint:()=>{hiss(0,.22,900,.5);tone(300,.02,.2,.14,'sine',760+S.col*45)},
+  magic:()=>{for(let i=0;i<12;i++)tone(SC[i%5]*(i<5?2:i<10?4:6),i*.05,.3,.06)},
+  finish:()=>{[[523,659,784],[587,740,880],[659,784,1047],[784,1047,1319]].forEach((c,i)=>c.forEach(f=>bell(f,[0,.18,.36,.6][i],i==3?1.4:.3,.1)));[0,.18,.36,.6].forEach(t=>{tone(150,t,.16,.3,'sine',50);hiss(t+.09,.08,5000,.25)});for(let i=0;i<10;i++)tone(1047+i*157,.7+i*.06,.25,.04)}};
+function play(n,x){if(S.mute)return;try{SOUND[n](x)}catch(e){}}
+// Background tune: four chords, a soft beat and a little melody that changes each time round.
+const BARS=[[262,330,392],[196,247,294],[220,262,330],[175,220,262]],TUNE=[0,-1,2,1,-1,2,0,-1];
+function band(){if(!S.music||S.mute||!ac||ac.state!='running')return;const beat=.27,now=ac.currentTime;if(nextAt<now)nextAt=now+.05;
+  while(nextAt<now+.5){const t=nextAt-now,c=BARS[(step>>3)%4],i=step%8;if(i==0)c.forEach(f=>tone(f,t,1.9,.022,'triangle'));if(i%4==0)tone(c[0]/2,t,.4,.07);if(i%4==2)hiss(t,.05,6000,.05);
+    const m=TUNE[(i+(step>>5)*3)%8];if(m>=0)tone(c[m]*2,t,.3,.035);step++;nextAt+=beat}}
+setInterval(band,150);
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+document.addEventListener('pointerdown',()=>{if(S.music&&!S.mute)bus()});
 const SC=[262,294,330,392,440,523,587,659,784];
 
 function open(p){S.p=p;L=deal(p);const o=L.words.find(o=>!solved(o))||L.words[0];dir=o.d;cur=o.k.find(k=>!G()[k])||o.k[0];
@@ -320,46 +385,52 @@ function open(p){S.p=p;L=deal(p);const o=L.words.find(o=>!solved(o))||L.words[0]
   zoom=p==2?'India':'World';undone.length=0;say(p==MINE&&L.left.length?'These words did not fit: '+L.left.join(', '):'');draw()}
 function draw(){
   const w=word();dir=w.d;
-  $('tabs').innerHTML=sets().map((s,i)=>`<button data-t="${i}" aria-pressed="${i==S.p}">${s[0]}</button>`).join('')+'<button data-t="new">Make your own</button>';
-  document.querySelectorAll('#board button').forEach(b=>{const k=b.dataset.k,v=G()[k]||'';b.lastChild.textContent=v;b.className=k==cur?'cur':locked(k)?'done':w.k.includes(k)?'word':'';const [r,c]=k.split(',');b.setAttribute('aria-label',`Row ${+r+1}, column ${+c+1}, ${v||'empty'}`)});
-  $('clue').textContent=`${w.n} ${w.d=='a'?'across':'down'}: ${w.c} (${w.w.length} letters)`;
+  $('tabs').innerHTML=sets().map((s,i)=>`<button data-t="${i}" aria-pressed="${i==S.p}">${icon(ICON[i]||ICON[7])}${s[0]}</button>`).join('')+`<button data-t="new">${icon(ICON[8])}Make your own</button>`;
+  document.querySelectorAll('#board button').forEach(b=>{const k=b.dataset.k,v=G()[k]||'';b.lastChild.textContent=v;b.className=k==cur&&!done()?'cur':locked(k)?'ok':w.k.includes(k)?'word':'';const [r,c]=k.split(',');b.setAttribute('aria-label',`Row ${+r+1}, column ${+c+1}, ${v||'empty'}`)});
+  $('ctext').textContent=`${w.n} ${w.d=='a'?'across':'down'}: ${w.c} (${w.w.length} letters)`;
   document.querySelectorAll('[data-w]').forEach(b=>{const o=L.words[b.dataset.w];b.className=(solved(o)?'ok ':'')+(o==w?'on':'')});
   const end=done();$('main').className=end?'done':'';tint();
   $('paints').innerHTML=COL.map(([n,c],i)=>`<button data-c="${i}" style="background:${c}" aria-label="Paint ${n}" aria-pressed="${i==S.col}"></button>`).join('');
   $('zoom').innerHTML=Object.keys(VIEW).map(z=>`<button data-z="${z}" aria-pressed="${z==zoom}">${z}</button>`).join('');
   const got=L.words.filter(solved),off=got.filter(o=>!spot(o.w)).map(o=>nice(o.w));
   $('drops').textContent=(end?'Your map is ready! Pick a colour, then tap a country or the sea.':`${got.length} of ${L.words.length} names found. Finish the crossword to colour the map.`)+(off.length?` Not places on this map: ${off.join(', ')}.`:'');view();
-  $('fresh').hidden=S.p==MINE;$('sound').textContent=S.mute?'Sound is off':'Sound is on';save()}
+  $('fresh').hidden=S.p==MINE;$('sound').textContent=S.mute?'Sound: off':'Sound: on';$('sound').setAttribute('aria-pressed',!S.mute);$('music').textContent=S.music?'Music: on':'Music: off';$('music').setAttribute('aria-pressed',!!S.music);
+  const lk=LOOKS[S.look]||LOOKS[0];$('look').textContent='Look: '+lk[1];document.documentElement.dataset.look=lk[0];
+  $('stars').innerHTML=L.words.map((o,i)=>icon(STAR,i<got.length?'on':'')).join('');save()}
 function type(ch){
-  const w=word(),i=w.k.indexOf(cur);if(!locked(cur)){const before=L.words.filter(solved);G()[cur]=ch;note(SC[i%9]);say('');
+  const w=word(),i=w.k.indexOf(cur);if(!locked(cur)){const before=L.words.filter(solved);G()[cur]=ch;play('letter',i);say('');
     const won=L.words.filter(o=>solved(o)&&!before.includes(o));
-    if(won.length){SC.slice(2,7).forEach((f,j)=>note(f,.1+j*.09,.3));
-      if(L.words.every(solved)){say('You solved the whole puzzle! Now colour your map.');draw();$('main').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
-      say(`${won.map(o=>o.w).join(' and ')}! ${won.some(o=>spot(o.w))?'Look at the map.':'Well done.'}`);
-      if(solved(w)){const o=L.words.find(o=>!solved(o));dir=o.d;cur=o.k.find(k=>!G()[k])||o.k.find(k=>!locked(k));draw();return}}
-    else if(w.k.every(k=>G()[k]))say('So close! Something in this word needs changing.')}
-  cur=w.k.slice(i+1).find(k=>!locked(k))||cur;draw()}
-function back(){const w=word(),i=w.k.indexOf(cur);if(G()[cur]&&!locked(cur))delete G()[cur];else{const p=w.k.slice(0,i).reverse().find(k=>!locked(k));if(p){cur=p;delete G()[p]}}say('');draw()}
+    if(won.length){
+      if(L.words.every(solved)){play('finish');say('You solved the whole puzzle! Now colour your map.','yay');draw();cheer(L.words);party();$('play').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+      say(`${won.map(o=>o.w).join(' and ')}! ${won.some(o=>spot(o.w))?'Look at the map.':'Well done.'}`,'yay');play('word');
+      if(solved(w)){const o=L.words.find(o=>!solved(o));dir=o.d;cur=o.k.find(k=>!G()[k])||o.k.find(k=>!locked(k));draw();cheer(won);return}
+      cur=w.k.slice(i+1).find(k=>!locked(k))||cur;draw();cheer(won);return}
+    else if(w.k.every(k=>G()[k])){say('So close! Something in this word needs changing.','hmm');play('oops')}}
+  const was=cur;cur=w.k.slice(i+1).find(k=>!locked(k))||cur;draw();pop(was)}
+function back(){play('erase');const w=word(),i=w.k.indexOf(cur);if(G()[cur]&&!locked(cur))delete G()[cur];else{const p=w.k.slice(0,i).reverse().find(k=>!locked(k));if(p){cur=p;delete G()[p]}}say('');draw()}
 function rows(){$('rows').innerHTML=Array.from({length:8},(_,i)=>{const d=S.draft?.[i]||['',''];return`<label><input id="w${i}" data-i="${i}" data-j="0" maxlength="10" autocomplete="off" placeholder="Word" aria-label="Word ${i+1}" value="${esc(d[0])}"><input id="c${i}" data-i="${i}" data-j="1" maxlength="80" autocomplete="off" placeholder="Clue" aria-label="Clue ${i+1}" value="${esc(d[1])}"></label>`}).join('')}
 function maker(on){$('maker').hidden=!on;if(on){rows();$('w0').focus()}}
 
 $('keys').innerHTML=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map((r,i)=>`<div>${[...r].map(c=>`<button data-l="${c}">${c}</button>`).join('')}${i==2?'<button class="wide" data-l="back">Erase</button>':''}</div>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-l],[data-t],[data-w],[data-c],[data-z],[data-p]');if(!b)return;const d=b.dataset;
-  if(d.k){if(d.k==cur&&at(cur,'a')&&at(cur,'d'))dir=dir=='a'?'d':'a';cur=d.k;draw()}
+  if(d.k){if(d.k==cur&&at(cur,'a')&&at(cur,'d'))dir=dir=='a'?'d':'a';cur=d.k;play('tap');draw()}
   else if(d.l)d.l=='back'?back():type(d.l);
-  else if(d.t)d.t=='new'?maker(true):(maker(false),open(+d.t));
-  else if(d.w){const o=L.words[d.w];dir=o.d;cur=o.k.find(k=>!G()[k])||o.k[0];draw()}
-  else if(d.c){S.col=+d.c;draw()}
-  else if(d.z){zoom=d.z;draw()}
+  else if(d.t){play('tap');d.t=='new'?maker(true):(maker(false),open(+d.t))}
+  else if(d.w){const o=L.words[d.w];dir=o.d;cur=o.k.find(k=>!G()[k])||o.k[0];play('tap');draw()}
+  else if(d.c){S.col=+d.c;play('letter',S.col);draw()}
+  else if(d.z){zoom=d.z;play('tap');draw()}
   else if(d.p&&done())paint(d.p)});
 document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey)return;
   if(/^[a-z]$/i.test(e.key))type(e.key.toUpperCase());else if(e.key=='Backspace'){e.preventDefault();back()}
   else{const m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!m)return;e.preventDefault();const [r,c]=cur.split(',').map(Number),k=(r+m[0])+','+(c+m[1]);if(L.cells[k]){cur=k;dir=m[0]?'d':'a';draw()}}});
-$('unpaint').onclick=()=>{const l=undone.pop();if(!l)return $('drops').textContent='Nothing to undo.';if(Array.isArray(l[0]))S.a[S.p]=l[0][0];else if(l[1])A()[l[0]]=l[1];else delete A()[l[0]];tint();save();$('drops').textContent='Undone.'};
-$('rest').onclick=()=>{const sea=A().sea||'#7fd0ff',land=COL.slice(0,10).filter(c=>c[1]!=sea);undone.push([[{...A()}]]);document.querySelectorAll('[data-p]').forEach(p=>{const k=p.dataset.p;A()[k]??=k=='sea'?'#7fd0ff':land[Math.random()*land.length|0][1]});tint();save()};
+$('unpaint').onclick=()=>{const l=undone.pop();if(!l)return $('drops').textContent='Nothing to undo.';if(Array.isArray(l[0]))S.a[S.p]=l[0][0];else if(l[1])A()[l[0]]=l[1];else delete A()[l[0]];play('erase');tint();save();$('drops').textContent='Undone.'};
+$('rest').onclick=()=>{play('magic');const sea=A().sea||'#7fd0ff',land=COL.slice(0,10).filter(c=>c[1]!=sea);undone.push([[{...A()}]]);document.querySelectorAll('[data-p]').forEach(p=>{const k=p.dataset.p;A()[k]??=k=='sea'?'#7fd0ff':land[Math.random()*land.length|0][1]});tint();save()};
 $('wipe').onclick=()=>{undone.push([[{...A()}]]);S.a[S.p]={};tint();save()};
 $('hint').onclick=()=>{if(L.words.every(solved))return say('Every word is done!');let w=word();if(solved(w)){w=L.words.find(o=>!solved(o));dir=w.d}cur=w.k.find(k=>G()[k]!=L.cells[k]);type(L.cells[cur])};
-$('sound').onclick=()=>{S.mute=!S.mute;draw();note(523)};
+$('sound').onclick=()=>{S.mute=!S.mute;if(out)out.gain.value=S.mute?0:1;if(S.mute)window.speechSynthesis?.cancel();play('word');draw()};
+$('music').onclick=()=>{S.music=!S.music;if(S.music){S.mute=false;bus();out.gain.value=1}play('tap');draw()};
+$('look').onclick=()=>{S.look=((S.look||0)+1)%LOOKS.length;play('tap');draw()};
+$('hear').hidden=!window.speechSynthesis;$('hear').onclick=()=>{const w=word(),u=new SpeechSynthesisUtterance(w.c.replace(/_+/g,'something')+`. ${w.w.length} letters.`);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)};
 let sure=0,sureN=0;$('fresh').onclick=()=>{if((done()?Object.keys(A()).length:Object.keys(G()).length)&&Date.now()-sureN>4000){sureN=Date.now();return say('Tap New puzzle once more. This crossword and its map will be cleared.')}sureN=0;delete S.g[S.p];delete S.a[S.p];S.n[S.p]=(S.n[S.p]||1)+1;open(S.p)};$('reset').onclick=()=>{if(Date.now()-sure>4000){sure=Date.now();return say('Tap Start again once more to clear this puzzle and its map.')}sure=0;delete S.g[S.p];delete S.a[S.p];open(S.p)};
 $('rows').addEventListener('input',e=>{const t=e.target;S.draft??=[];(S.draft[t.dataset.i]??=['',''])[t.dataset.j]=t.value;save()});
 $('back').onclick=()=>maker(false);

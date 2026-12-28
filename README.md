@@ -11,6 +11,7 @@ Countries, cities, India, rivers and peaks, animals, map words, a mix with ocean
 ## Good to know
 
 - The whole game is one file, `index.html`. There is nothing to install or build.
+- Three looks to choose from, with sound effects and optional music made in the browser, so there are no audio files.
 - Progress is saved only in the player's own browser.
 - The world outline comes from [Apache ECharts](https://echarts.apache.org/) 4.9.0, loaded from jsDelivr. The font is Baloo 2 from Google Fonts.
 - India's borders follow Indian maps. Some of those edges are drawn by hand and are approximate.
