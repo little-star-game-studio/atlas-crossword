@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Atlas crossword</title>
+<meta name="claude:search" content="A children's geography crossword game with a world map. Pick countries, cities, India, rivers and peaks, animals, map words or a mix with oceans and seas. Each solved name appears at its place on the map, and finishing the crossword unlocks colours for painting the countries and the sea. New puzzles on demand, hints, sound and a maker for your own crossword. Teal, sand and coral look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b6673;--deep:#07424c;--pink:#ff6f59;--sun:#ffe14d;--ink:#06303a;--paper:#fffdf6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:500 17px/1.45 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+main,header{max-width:1120px;margin:auto;padding:16px}
+header{padding-bottom:0}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 4px;font-weight:800}
+h2{font-size:24px;line-height:1.1;margin:0 0 8px}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:12px;min-height:44px;padding:4px 14px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#tabs{margin-top:14px}
+#tabs button{background:var(--deep);color:#fff}
+#tabs [aria-pressed=true]{background:var(--sun);color:var(--ink)}
+#play{display:grid;gap:20px;grid-template:"art" "game" "lists"/minmax(0,1fr)}#art{grid-area:art}#game{grid-area:game}#lists{grid-area:lists}
+#board{display:grid;gap:3px;margin:auto;width:100%}
+#board button{min-height:0;aspect-ratio:1;padding:0;border-radius:6px;position:relative;font-size:clamp(16px,3.2vw,25px);line-height:1;background:var(--paper)}
+#board .word{background:#ffd0c4}
+#board .done{background:#8ff0d4}
+#board .cur{background:var(--sun);box-shadow:0 0 0 3px #fff}
+#board i{position:absolute;top:2px;left:3px;font:700 clamp(9px,1.5vw,12px)/1 sans-serif}
+#clue{background:var(--pink);color:var(--ink);border-radius:14px;padding:10px 14px;margin:14px 0 10px;font-weight:700;min-height:70px}
+#msg{min-height:26px;color:var(--sun);font-weight:700}
+#keys{display:grid;gap:5px}
+#keys div{display:flex;gap:4px;justify-content:center}
+#keys button{flex:1 1 0;max-width:52px;padding:0;min-height:46px}
+#keys .wide{flex:1.6 1 0;max-width:80px}
+#map{display:block;width:100%;height:auto;max-height:74vh;border-radius:18px;background:#bfe6ea}
+#map [data-p]{fill:#fff3d6}#map [data-p=sea]{fill:#bfe6ea}
+#land{stroke:#06303a;stroke-width:.7;stroke-linejoin:round}#land *{vector-effect:non-scaling-stroke;fill-rule:evenodd}#land g path{stroke-width:1.4}#land .in{stroke:none}
+.done #map [data-p]{cursor:pointer}
+#names{pointer-events:none}#names text{font-weight:800;fill:#06303a;stroke:#fff;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+#zoom{margin:10px 0;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px;scrollbar-width:thin}#zoom button{flex:none}#zoom button{background:var(--deep);color:#fff;padding:4px 11px}#zoom [aria-pressed=true]{background:#fff;color:var(--ink)}
+#studio{display:none}.done #studio{display:block}.done #keys,.done #clue,.done #hint{display:none}
+#paints{margin:12px 0 16px;gap:12px}
+#paints button{width:44px;padding:0;border-radius:50%;border:3px solid var(--bg)}
+#paints [aria-pressed=true]{box-shadow:0 0 0 4px #fff}
+#lists{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));align-content:start}
+#lists button{display:block;width:100%;text-align:left;background:none;color:#fff;font-weight:500;padding:6px 8px}
+#lists button.ok{color:#8ff0d4}
+#lists button.on{background:var(--deep)}
+#maker{background:var(--deep);border-radius:18px;padding:18px;margin-top:16px}
+#maker label{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr);gap:8px;margin-top:8px}
+#maker input{min-height:46px;border-radius:10px;border:0;background:#fff;color:var(--ink);padding:4px 12px;width:100%}
+#maker .row{margin-top:14px}
+#go{background:var(--sun)}
+[hidden]{display:none!important}
+@media(min-width:680px){main:not(.done) #play{grid-template:"art game" auto "lists game" 1fr/minmax(0,1fr) minmax(0,1fr)}}
+</style></head><body>
+<header><h1>Atlas crossword</h1><p>Solve the words to fill the map with names. Then colour the world your way.</p>
+<div class="row" id="tabs"></div></header>
+<main id="main">
+<section id="maker" hidden><h2>Make your own crossword</h2><p>Write at least 3 words with a clue for each. Words that share letters fit together best.</p>
+<div id="rows"></div><div class="row"><button id="go">Build my puzzle</button><button id="back">Close</button><span id="mmsg" role="status"></span></div></section>
+<div id="play">
+<section id="game"><div id="board"></div><div id="clue"></div><div id="msg" role="status"></div><div id="keys"></div>
+<div class="row" style="margin-top:12px"><button id="hint">Give me a letter</button><button id="fresh">New puzzle</button><button id="sound"></button><button id="reset">Start again</button></div></section>
+<section id="art">
+<svg id="map" role="img" aria-label="World map. Solved names appear on it, and countries can be coloured when the crossword is finished"><rect data-p="sea" x="-600" y="-400" width="1200" height="800"/><g id="land"></g><g id="names"></g></svg>
+<div class="row" id="zoom"></div><p id="drops" role="status"></p>
+<div id="studio"><div class="row" id="paints"></div><div class="row"><button id="unpaint">Undo colour</button><button id="rest">Colour the rest for me</button><button id="wipe">Clear colours</button></div></div></section>
+<div id="lists"></div>
+</div></main>
+<script>
+// The world outline comes from the ECharts map file, which hands its data to registerMap.
+var worldMap;window.echarts={registerMap(n,d){worldMap=d.geoJson||d}};
+</script>
+<script>{
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const POOL=[["Countries", [["AUSTRALIA", "Kangaroos and koalas live here"],
+["BRAZIL", "Most of the Amazon rainforest is here"],
+["CANADA", "Its flag has a red maple leaf"],
+["CHINA", "The Great Wall is here"],
+["CUBA", "A big Caribbean island whose capital is Havana"],
+["EGYPT", "The pyramids and the Sphinx are here"],
+["FRANCE", "The Eiffel Tower is here"],
+["GERMANY", "Famous for fairy-tale castles and pretzels"],
+["GREECE", "The first Olympic Games were held here"],
+["ICELAND", "A land of volcanoes, geysers and puffins"],
+["INDIA", "The Taj Mahal is here"],
+["ITALY", "It is shaped like a boot, and pizza comes from here"],
+["JAMAICA", "Usain Bolt and reggae music come from here"],
+["JAPAN", "Sushi, anime and Mount Fuji"],
+["KENYA", "Its capital is Nairobi, near a lion park"],
+["MADAGASCAR", "Wild lemurs live only here"],
+["MEXICO", "Tacos and the Day of the Dead come from here"],
+["NEPAL", "Its flag is not a rectangle"],
+["NORWAY", "Famous for its deep sea valleys called fjords"],
+["PERU", "Machu Picchu and llamas are here"],
+["RUSSIA", "The biggest country in the world"],
+["SINGAPORE", "A city that is also a country"],
+["SPAIN", "Flamenco dancing comes from here"],
+["THAILAND", "The city of Bangkok is here"],
+["TURKEY", "It sounds like a bird"],
+["BHUTAN", "Its flag shows a white dragon"]]],
+["Cities", [["AMSTERDAM", "The Dutch city of canals and bicycles"],
+["ATHENS", "The Parthenon stands on a hill here"],
+["BANGKOK", "The capital of Thailand"],
+["BARCELONA", "The Spanish city with a famous football club"],
+["BEIJING", "The capital of China"],
+["BERLIN", "The capital of Germany"],
+["CAIRO", "The capital of Egypt"],
+["CHICAGO", "Called the Windy City"],
+["DUBAI", "It has the tallest building in the world"],
+["EDINBURGH", "A Scottish city with a castle on a hill"],
+["ISTANBUL", "A city on two continents"],
+["KATHMANDU", "The capital of Nepal"],
+["KYOTO", "A Japanese city full of temples"],
+["LISBON", "The capital of Portugal"],
+["LONDON", "Big Ben is here"],
+["MADRID", "The capital of Spain"],
+["MOSCOW", "The capital of Russia"],
+["MUMBAI", "The Gateway of India is here"],
+["NAIROBI", "The capital of Kenya"],
+["PARIS", "The Eiffel Tower is here"],
+["ROME", "The Colosseum is here"],
+["SEOUL", "The home of K-pop"],
+["SYDNEY", "Its opera house looks like white sails"],
+["TOKYO", "The capital of Japan"],
+["VENICE", "People travel by boat instead of car"],
+["VIENNA", "The capital of Austria, famous for waltzes"],
+["HAVANA", "The capital of Cuba, with colourful old cars"]]],
+["India", [["AGRA", "The Taj Mahal is in this city"],
+["AMRITSAR", "The Golden Temple is here"],
+["ASSAM", "Famous for tea and one-horned rhinos"],
+["BENGALURU", "India's big technology city"],
+["CHENNAI", "A big city with the long Marina Beach"],
+["DARJEELING", "A hill town with tea and a toy train"],
+["DELHI", "India Gate and the Red Fort are here"],
+["GOA", "The smallest state, famous for beaches"],
+["GUJARAT", "Garba dance and Asiatic lions"],
+["HYDERABAD", "Famous for the Charminar and biryani"],
+["JAIPUR", "The Pink City"],
+["JODHPUR", "The Blue City"],
+["KERALA", "Famous for houseboats on the backwaters"],
+["KOLKATA", "The Howrah Bridge and Durga Puja"],
+["LADAKH", "A high, cold desert in the far north"],
+["LUCKNOW", "The capital of Uttar Pradesh, famous for kebabs"],
+["MADURAI", "The Meenakshi temple is here"],
+["MEGHALAYA", "Its name means home of the clouds"],
+["MUMBAI", "The home of Bollywood"],
+["MYSURU", "A palace here glows with thousands of lights"],
+["NAGPUR", "The Orange City"],
+["ODISHA", "The Sun Temple of Konark is in this state"],
+["PUNJAB", "The land of five rivers and bhangra"],
+["RAJASTHAN", "The desert state of forts and camels"],
+["SHIMLA", "The capital of Himachal Pradesh"],
+["SIKKIM", "The state with Kanchenjunga mountain"],
+["SRINAGAR", "Houseboats float on Dal Lake here"],
+["UDAIPUR", "A city of lakes with a palace in the water"],
+["VARANASI", "People light lamps on its river steps every evening"]]],
+["Rivers and peaks", [["ALPS", "Snowy mountains where Heidi lived"],
+["AMAZON", "The river that carries the most water in the world"],
+["ANDES", "The longest mountain range on land"],
+["DANUBE", "A river that passes through ten countries"],
+["ETNA", "A smoking volcano in Sicily"],
+["EVEREST", "The highest mountain in the world"],
+["FUJI", "A perfect cone-shaped volcano in Japan"],
+["GANGES", "The holy river of India"],
+["GOBI", "A cold desert in Mongolia and China"],
+["GREENLAND", "The biggest island, mostly covered in ice"],
+["HIMALAYAS", "The mountain range with the highest peaks"],
+["INDUS", "A river that gave India its name"],
+["MATTERHORN", "A pointed Swiss mountain, like a chocolate bar shape"],
+["NILE", "The great river of Egypt"],
+["SAHARA", "The largest hot desert in the world"],
+["SEINE", "The river that flows through Paris"],
+["THAMES", "The river that flows through London"],
+["THAR", "The big desert in Rajasthan"],
+["ULURU", "A huge red rock in the middle of Australia"],
+["VESUVIUS", "The volcano that buried Pompeii"],
+["VOLGA", "The longest river in Europe"],
+["YOSEMITE", "A Californian valley with giant cliffs"]]],
+["Animals", [["KANGAROO", "It hops around Australia with a baby in its pouch"],
+["PANDA", "It eats bamboo in the forests of China"],
+["PENGUIN", "A bird that swims in the icy sea around Antarctica"],
+["TIGER", "The national animal of India"],
+["LEMUR", "It has a long striped tail and lives in Madagascar"],
+["LLAMA", "A woolly animal that carries loads in Peru"],
+["CAMEL", "It crosses the Sahara with a hump on its back"],
+["KOALA", "It sleeps in eucalyptus trees in Australia"],
+["ZEBRA", "It has black and white stripes and lives in Africa"],
+["GIRAFFE", "The tallest animal, from the grasslands of Africa"],
+["MOOSE", "A huge deer with wide antlers, found in Canada"],
+["KIWI", "A bird from New Zealand that cannot fly"],
+["SLOTH", "A very slow animal in the trees of Costa Rica"],
+["GORILLA", "The biggest ape, found in Rwanda"],
+["PEACOCK", "The national bird of India"],
+["YAK", "A shaggy animal that lives high in the Himalayas"],
+["JAGUAR", "A spotted big cat of the Amazon"],
+["PUFFIN", "A sea bird with a bright beak, found in Iceland"],
+["ELEPHANT", "The biggest land animal, found in Africa and Asia"]]],
+["Map words", [["ISLAND", "Land with water all around it"],
+["DESERT", "A very dry place with little rain"],
+["RIVER", "Water that flows across land to the sea"],
+["OCEAN", "A huge area of salty water"],
+["EQUATOR", "The imaginary line around the middle of the Earth"],
+["COMPASS", "Its needle points north"],
+["VOLCANO", "A mountain that can throw out hot lava"],
+["CAPITAL", "The city where a country has its government"],
+["CONTINENT", "Asia is one, and so is Africa"],
+["GLOBE", "A round model of the Earth"],
+["NORTH", "The direction at the top of most maps"],
+["SOUTH", "The opposite of north"],
+["EAST", "The sun rises in this direction"],
+["WEST", "The sun sets in this direction"],
+["VALLEY", "Low land between hills"],
+["LAKE", "Water with land all around it"],
+["JUNGLE", "A thick, hot forest full of plants"],
+["BEACH", "Sandy land beside the sea"],
+["BORDER", "The line where two countries meet"],
+["GLACIER", "A slow river of ice"],
+["PASSPORT", "The little book you need to visit another country"]]]];
+const COL=[['pink','#ff5fa2'],['red','#e6323e'],['orange','#ff9a3d'],['yellow','#ffe14d'],['light green','#a5dc5a'],['green','#1fa870'],['light blue','#7fd0ff'],['blue','#2f78e6'],['purple','#9a6be0'],['brown','#b0764a'],['white','#ffffff']];
+// Where each word belongs on the map: latitude, longitude and, if it differs from the word, the label.
+const AT={"AUSTRALIA":[-25,134],"BRAZIL":[-10,-53],"CANADA":[58,-106],"CHINA":[35,104],"CUBA":[22,-79],"EGYPT":[26.5,30],"FRANCE":[46.5,2.5],"GERMANY":[51,10],"GREECE":[39,22],"ICELAND":[65,-18.5],"INDIA":[22,79],"ITALY":[42.8,12.7],"JAMAICA":[18.1,-77.3],"JAPAN":[36.5,138],"KENYA":[0.5,38],"MADAGASCAR":[-19,46.7],"MEXICO":[23.5,-102],"NEPAL":[28.2,84],"NORWAY":[61.5,9],"PERU":[-10,-75.5],"RUSSIA":[60,95],"SINGAPORE":[1.35,103.8],"SPAIN":[40,-4],"THAILAND":[15.5,101],"TURKEY":[39,35],"BHUTAN":[27.5,90.5],"AMSTERDAM":[52.4,4.9],"ATHENS":[38,23.7],"BANGKOK":[13.8,100.5],"BARCELONA":[41.4,2.2],"BEIJING":[39.9,116.4],"BERLIN":[52.5,13.4],"CAIRO":[30,31.2],"CHICAGO":[41.9,-87.6],"DUBAI":[25.2,55.3],"EDINBURGH":[55.95,-3.2],"ISTANBUL":[41,29],"KATHMANDU":[27.7,85.3],"KYOTO":[35,135.8],"LISBON":[38.7,-9.1],"LONDON":[51.5,-0.1],"MADRID":[40.4,-3.7],"MOSCOW":[55.8,37.6],"MUMBAI":[19,72.8],"NAIROBI":[-1.3,36.8],"PARIS":[48.9,2.35],"ROME":[41.9,12.5],"SEOUL":[37.6,127],"SYDNEY":[-33.9,151.2],"TOKYO":[35.7,139.7],"VENICE":[45.4,12.3],"VIENNA":[48.2,16.4],"HAVANA":[23.1,-82.4],"AGRA":[27.2,78],"AMRITSAR":[31.6,74.9],"ASSAM":[26.2,92.9],"BENGALURU":[13,77.6],"CHENNAI":[13.1,80.3],"DARJEELING":[27,88.3],"DELHI":[28.6,77.2],"GOA":[15.4,74],"GUJARAT":[22.7,71.8],"HYDERABAD":[17.4,78.5],"JAIPUR":[26.9,75.8],"JODHPUR":[26.3,73],"KERALA":[10.2,76.5],"KOLKATA":[22.6,88.4],"LADAKH":[34.4,77.2],"LUCKNOW":[26.8,80.9],"MADURAI":[9.9,78.1],"MEGHALAYA":[25.5,91.3],"MYSURU":[12.3,76.6],"NAGPUR":[21.1,79.1],"ODISHA":[20.5,84.5],"PUNJAB":[31,75.4],"RAJASTHAN":[26.6,73.9],"SHIMLA":[31.1,77.2],"SIKKIM":[27.5,88.5],"SRINAGAR":[34.1,74.8],"UDAIPUR":[24.6,73.7],"VARANASI":[25.3,83],"ALPS":[46.5,10],"AMAZON":[-3,-60],"ANDES":[-15,-72],"DANUBE":[45,28],"ETNA":[37.75,15],"EVEREST":[28,87],"FUJI":[35.4,138.7],"GANGES":[25.3,83],"GOBI":[42.5,104],"GREENLAND":[72,-40],"HIMALAYAS":[29,83],"INDUS":[27.7,68.8],"MATTERHORN":[46,7.7],"NILE":[22,31],"SAHARA":[23,10],"SEINE":[49,1.5],"THAMES":[51.5,-0.6],"THAR":[27,71],"ULURU":[-25.3,131],"VESUVIUS":[40.8,14.4],"VOLGA":[50,45.5],"YOSEMITE":[37.8,-119.6],"KANGAROO":[-25,134],"PANDA":[31,103],"PENGUIN":[-56,-20],"TIGER":[22,80],"LEMUR":[-19,46.7],"LLAMA":[-13,-72],"CAMEL":[25,5],"KOALA":[-30,150],"ZEBRA":[-2,35],"GIRAFFE":[-20,22],"MOOSE":[55,-105],"KIWI":[-42,172.5],"SLOTH":[10,-84],"GORILLA":[-2,30],"PEACOCK":[26.5,74],"YAK":[30,88],"JAGUAR":[-5,-60],"PUFFIN":[65,-18.5],"ELEPHANT":[-19,25],"ISLAND":[-19,46.7,"Island: Madagascar"],"DESERT":[23,10,"Desert: Sahara"],"RIVER":[-3,-60,"River: Amazon"],"OCEAN":[5,-150,"Ocean: Pacific"],"EQUATOR":[0,-25],"COMPASS":[-42,-115],"VOLCANO":[37.75,15,"Volcano: Etna"],"CAPITAL":[28.6,77.2,"Capital: Delhi"],"CONTINENT":[2,22,"Continent: Africa"],"GLOBE":[-35,-20],"NORTH":[80,-5],"SOUTH":[-55,20],"EAST":[20,165],"WEST":[20,-165],"VALLEY":[34,74.8,"Valley: Kashmir"],"LAKE":[53.5,108,"Lake: Baikal"],"JUNGLE":[0.5,114,"Jungle: Borneo"],"BEACH":[15.4,74,"Beach: Goa"],"BORDER":[49,-105,"Border: Canada and USA"],"GLACIER":[70,-40,"Glacier: Greenland"],"PASSPORT":[-20,85]};
+const SEA_AT={"PACIFIC":[0,-140,"Pacific Ocean"],"ATLANTIC":[28,-42,"Atlantic Ocean"],"INDIAN":[-18,78,"Indian Ocean"],"ARCTIC":[80,0,"Arctic Ocean"],"SOUTHERN":[-55,60,"Southern Ocean"],"CARIBBEAN":[15,-74,"Caribbean Sea"],"BALTIC":[58,20,"Baltic Sea"],"ARABIAN":[15,65,"Arabian Sea"],"RED":[20,38.5,"Red Sea"],"BLACK":[43.3,34,"Black Sea"],"DEAD":[31.5,35.5,"Dead Sea"],"CASPIAN":[42,51,"Caspian Sea"],"CORAL":[-16,152,"Coral Sea"],"NORTH":[56,3.5,"North Sea"],"AEGEAN":[38.5,25,"Aegean Sea"],"ADRIATIC":[43,15,"Adriatic Sea"],"YELLOW":[36,123,"Yellow Sea"],"BERING":[58,-178,"Bering Sea"],"TASMAN":[-38,161,"Tasman Sea"]};
+// Map views: left, top (minus latitude), width, height, all in degrees.
+const VIEW={World:[-180,-84,360,144],India:[62,-38,42,33],Asia:[40,-60,110,72],Europe:[-26,-72,72,40],Africa:[-26,-39,86,76],'North America':[-170,-76,120,70],'South America':[-100,-14,80,71],Oceania:[108,-4,74,52]};
+const undone=[];let zoom='World';
+let S={p:0,n:{},g:{},a:{},custom:[],mute:false,col:0},L,cur,dir='a',drafting=false,ac;
+
+// Try many word orders and keep the tidiest crossing layout. Fixed seed, so saved letters always fit.
+function layout(list){
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;let best=null;
+  for(let t=0;t<250;t++){
+    const ws=list.map(([w,c])=>({w,c})).map(o=>[rnd(),o]).sort((a,b)=>a[0]-b[0]).map(o=>o[1]);
+    const g={},put=[];let b=[0,0,0,0],cross=0;
+    const get=(r,c)=>g[r+','+c];
+    const add=(o,r,c,d)=>{[...o.w].forEach((ch,i)=>g[d=='a'?r+','+(c+i):(r+i)+','+c]=ch);put.push({...o,r,x:c,d});
+      b=[Math.min(b[0],r),Math.min(b[1],c),Math.max(b[2],d=='d'?r+o.w.length-1:r),Math.max(b[3],d=='a'?c+o.w.length-1:c)]};
+    add(ws[0],0,0,'a');let left=ws.slice(1);
+    for(let pass=0;pass<3;pass++)left=left.filter(o=>{
+      let top=null;
+      for(const k in g)for(let i=0;i<o.w.length;i++)if(g[k]==o.w[i])for(const d of 'ad'){
+        const [R,C]=k.split(',').map(Number),dr=d=='d'?1:0,dc=1-dr,r=R-dr*i,c=C-dc*i,n=o.w.length;
+        if(get(r-dr,c-dc)||get(r+dr*n,c+dc*n))continue;
+        let x=0,ok=true;
+        for(let j=0;j<n&&ok;j++){const a=r+dr*j,e=c+dc*j,v=get(a,e);
+          if(v){if(v!=o.w[j])ok=false;else x++}else if(get(a+dc,e+dr)||get(a-dc,e-dr))ok=false}
+        if(!ok||x==n)continue;
+        const h=Math.max(b[2],r+dr*(n-1))-Math.min(b[0],r)+1,w=Math.max(b[3],c+dc*(n-1))-Math.min(b[1],c)+1;
+        if(h>11||w>11)continue;
+        const sc=x*20-h*w/4;if(!top||sc>top[0])top=[sc,r,c,d,x]}
+      if(!top)return true;add(o,top[1],top[2],top[3]);cross+=top[4];return false});
+    const h=b[2]-b[0]+1,w=b[3]-b[1]+1,sc=put.length*1000+cross*20-h*w-Math.abs(h-w)*2;
+    if(!best||sc>best.sc)best={sc,h,w,left:left.map(o=>o.w),words:put.map(o=>({...o,r:o.r-b[0],x:o.x-b[1]}))};
+  }
+  let n=0;best.cells={};
+  best.words.sort((a,b)=>a.r-b.r||a.x-b.x).forEach((o,i,all)=>{const s=all.find(q=>q!==o&&q.n&&q.r==o.r&&q.x==o.x);o.n=s?s.n:++n;
+    o.k=[...o.w].map((ch,j)=>{const k=o.d=='a'?o.r+','+(o.x+j):(o.r+j)+','+o.x;best.cells[k]=ch;return k})});
+  return best;
+}
+// The mix takes two words from each group, so every puzzle has a country, a city, a river or peak, and a sea.
+const SEAS=`PACIFIC|____ Ocean: the biggest of them all
+ATLANTIC|____ Ocean: it lies between Africa and America
+INDIAN|____ Ocean: it is named after a country
+ARCTIC|____ Ocean: the smallest one, around the North Pole
+SOUTHERN|____ Ocean: the cold one around Antarctica
+CARIBBEAN|____ Sea: warm water around Jamaica, where pirates once sailed
+BALTIC|____ Sea: it lies between Sweden and Estonia
+ARABIAN|____ Sea: you can swim in it at Goa
+RED|____ Sea: it has the colour of a tomato in its name
+BLACK|____ Sea: north of Turkey, named after a dark colour
+DEAD|____ Sea: so salty that people float easily
+CASPIAN|____ Sea: really the largest lake in the world
+CORAL|____ Sea: the Great Barrier Reef is in it
+NORTH|____ Sea: it lies between Britain and Denmark
+AEGEAN|____ Sea: it lies between Greece and Turkey
+ADRIATIC|____ Sea: it lies between Italy and Croatia
+YELLOW|____ Sea: between China and Korea, the colour of a banana
+BERING|____ Sea: it lies between Russia and Alaska
+TASMAN|____ Sea: it lies between Australia and New Zealand`.split('\n').map(l=>l.split('|'));
+const tag=(t,l)=>l.map(([w,c])=>[w,t+': '+c]),MIX=[tag('Country',POOL[0][1]),[...tag('City',POOL[1][1]),...tag('In India',POOL[2][1].filter(o=>!POOL[1][1].some(q=>q[0]==o[0])))],tag('River, peak or wild place',POOL[3][1]),SEAS];
+POOL.push(['Mix everything',MIX.flat(),MIX]);
+const MINE=POOL.length,sets=()=>S.custom.length?[...POOL,['My puzzle',S.custom]]:POOL;
+const MIXED=MINE-1;
+function deal(p){if(p==MINE)return layout(S.custom);let best;S.n[p]??=1;
+  for(let t=0;t<6;t++){let x=(S.n[p]*7919+p*101+t*1307)%2147483646+1;const rnd=()=>(x=x*16807%2147483647)/2147483647;for(let i=0;i<9;i++)rnd();
+    const some=(l,n)=>l.map(o=>[rnd(),o]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(o=>o[1]),l=layout(POOL[p][2]?POOL[p][2].flatMap(g=>some(g,2)):some(POOL[p][1],8));if(!best||l.left.length<best.left.length)best=l;if(!l.left.length)break}
+  return best}
+const G=()=>S.g[S.p]??={},A=()=>S.a[S.p]??={};
+const solved=o=>o.k.every(k=>G()[k]==L.cells[k]);
+const at=(k,d)=>L.words.find(o=>o.d==d&&o.k.includes(k));
+const word=()=>at(cur,dir)||at(cur,dir=='a'?'d':'a');
+const locked=k=>L.words.some(o=>o.k.includes(k)&&solved(o));
+const done=()=>L.words.every(solved);
+const spot=w=>S.p==MIXED?SEA_AT[w]||AT[w]:AT[w],nice=w=>w[0]+w.slice(1).toLowerCase();
+function view(){const v=VIEW[zoom],m=$('map');m.setAttribute('viewBox',v.join(' '));const b=m.getBoundingClientRect();if(!b.width)return;
+  // Labels keep one size on screen. Each tries places around its dot until it is clear of the others.
+  const u=1/Math.min(b.width/v[2],b.height/v[3]),fs=(b.width<420?12:b.width<700?14:18)*u,x0=v[0]+v[2]/2-b.width*u/2,x1=x0+b.width*u,y0=v[1]+v[3]/2-b.height*u/2,y1=y0+b.height*u,boxes=[];
+  const on=L.words.filter(o=>solved(o)&&spot(o.w)).map(o=>{const [la,lo,t]=spot(o.w);return{x:lo,y:-la,t:t||nice(o.w)}}).filter(o=>o.x>x0&&o.x<x1&&o.y>y0&&o.y<y1);
+  on.forEach(o=>boxes.push([o.x-4*u,o.y-4*u,o.x+4*u,o.y+4*u]));
+  $('names').innerHTML=on.map(o=>{const w=o.t.length*fs*.29+3*u,h=fs*.55;let best;
+    for(let k=1;k<9&&!(best&&best[0]==0);k++)for(const [dx,dy] of [[0,-1],[0,1],[1,0],[-1,0],[.8,-1],[-.8,-1],[.8,1],[-.8,1]]){
+      const cx=Math.max(x0+w,Math.min(x1-w,o.x+dx*(w+8*u)+dx*(k-1)*fs)),cy=Math.max(y0+h,Math.min(y1-h,o.y+dy*(h+7*u)+dy*(k-1)*fs*.8)),q=[cx-w,cy-h,cx+w,cy+h];
+      const hit=boxes.reduce((n,z)=>n+Math.max(0,Math.min(q[2],z[2])-Math.max(q[0],z[0]))*Math.max(0,Math.min(q[3],z[3])-Math.max(q[1],z[1])),0);
+      if(!best||hit<best[0])best=[hit,cx,cy,q];if(!hit)break}
+    boxes.push(best[3]);return`<path d="M${o.x} ${o.y}L${best[1]} ${best[2]}" stroke="#06303a" stroke-width="${1.2*u}"/><circle cx="${o.x}" cy="${o.y}" r="${4*u}" fill="#ff6f59" stroke="#06303a" stroke-width="${1.5*u}"/><text x="${best[1]}" y="${best[2]+fs*.33}" font-size="${fs}" stroke-width="${fs*.28}">${esc(o.t)}</text>`}).join('')}
+function tint(){document.querySelectorAll('[data-p]').forEach(p=>p.style.fill=A()[p.dataset.p]||'')}
+function paint(p){undone.push([p,A()[p]]);A()[p]=COL[S.col][1];note(659);tint();$('drops').textContent=`You coloured ${p=='sea'?'the sea':p}.`;save()}
+const say=t=>$('msg').textContent=t;
+function save(){try{localStorage.setItem('atlaswords',JSON.stringify(S))}catch(e){}}
+function note(f,at=0,len=.25){if(S.mute)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(.16,t);v.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+len)}catch(e){}}
+const SC=[262,294,330,392,440,523,587,659,784];
+
+function open(p){S.p=p;L=deal(p);const o=L.words.find(o=>!solved(o))||L.words[0];dir=o.d;cur=o.k.find(k=>!G()[k])||o.k[0];
+  $('board').style.gridTemplateColumns=`repeat(${L.w},minmax(0,1fr))`;$('board').style.maxWidth=L.w*50+'px';
+  let h='';for(let r=0;r<L.h;r++)for(let c=0;c<L.w;c++){const k=r+','+c,s=L.words.find(o=>o.k[0]==k);h+=L.cells[k]?`<button data-k="${k}">${s?`<i>${s.n}</i>`:''}<span></span></button>`:'<span></span>'}
+  $('board').innerHTML=h;
+  $('lists').innerHTML=[['a','Across'],['d','Down']].map(([d,t])=>`<section><h2>${t}</h2>${L.words.filter(o=>o.d==d).map(o=>`<button data-w="${L.words.indexOf(o)}">${o.n}. ${esc(o.c)} (${o.w.length})</button>`).join('')}</section>`).join('');
+  zoom=p==2?'India':'World';undone.length=0;say(p==MINE&&L.left.length?'These words did not fit: '+L.left.join(', '):'');draw()}
+function draw(){
+  const w=word();dir=w.d;
+  $('tabs').innerHTML=sets().map((s,i)=>`<button data-t="${i}" aria-pressed="${i==S.p}">${s[0]}</button>`).join('')+'<button data-t="new">Make your own</button>';
+  document.querySelectorAll('#board button').forEach(b=>{const k=b.dataset.k,v=G()[k]||'';b.lastChild.textContent=v;b.className=k==cur?'cur':locked(k)?'done':w.k.includes(k)?'word':'';const [r,c]=k.split(',');b.setAttribute('aria-label',`Row ${+r+1}, column ${+c+1}, ${v||'empty'}`)});
+  $('clue').textContent=`${w.n} ${w.d=='a'?'across':'down'}: ${w.c} (${w.w.length} letters)`;
+  document.querySelectorAll('[data-w]').forEach(b=>{const o=L.words[b.dataset.w];b.className=(solved(o)?'ok ':'')+(o==w?'on':'')});
+  const end=done();$('main').className=end?'done':'';tint();
+  $('paints').innerHTML=COL.map(([n,c],i)=>`<button data-c="${i}" style="background:${c}" aria-label="Paint ${n}" aria-pressed="${i==S.col}"></button>`).join('');
+  $('zoom').innerHTML=Object.keys(VIEW).map(z=>`<button data-z="${z}" aria-pressed="${z==zoom}">${z}</button>`).join('');
+  const got=L.words.filter(solved),off=got.filter(o=>!spot(o.w)).map(o=>nice(o.w));
+  $('drops').textContent=(end?'Your map is ready! Pick a colour, then tap a country or the sea.':`${got.length} of ${L.words.length} names found. Finish the crossword to colour the map.`)+(off.length?` Not places on this map: ${off.join(', ')}.`:'');view();
+  $('fresh').hidden=S.p==MINE;$('sound').textContent=S.mute?'Sound is off':'Sound is on';save()}
+function type(ch){
+  const w=word(),i=w.k.indexOf(cur);if(!locked(cur)){const before=L.words.filter(solved);G()[cur]=ch;note(SC[i%9]);say('');
+    const won=L.words.filter(o=>solved(o)&&!before.includes(o));
+    if(won.length){SC.slice(2,7).forEach((f,j)=>note(f,.1+j*.09,.3));
+      if(L.words.every(solved)){say('You solved the whole puzzle! Now colour your map.');draw();$('main').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+      say(`${won.map(o=>o.w).join(' and ')}! ${won.some(o=>spot(o.w))?'Look at the map.':'Well done.'}`);
+      if(solved(w)){const o=L.words.find(o=>!solved(o));dir=o.d;cur=o.k.find(k=>!G()[k])||o.k.find(k=>!locked(k));draw();return}}
+    else if(w.k.every(k=>G()[k]))say('So close! Something in this word needs changing.')}
+  cur=w.k.slice(i+1).find(k=>!locked(k))||cur;draw()}
+function back(){const w=word(),i=w.k.indexOf(cur);if(G()[cur]&&!locked(cur))delete G()[cur];else{const p=w.k.slice(0,i).reverse().find(k=>!locked(k));if(p){cur=p;delete G()[p]}}say('');draw()}
+function rows(){$('rows').innerHTML=Array.from({length:8},(_,i)=>{const d=S.draft?.[i]||['',''];return`<label><input id="w${i}" data-i="${i}" data-j="0" maxlength="10" autocomplete="off" placeholder="Word" aria-label="Word ${i+1}" value="${esc(d[0])}"><input id="c${i}" data-i="${i}" data-j="1" maxlength="80" autocomplete="off" placeholder="Clue" aria-label="Clue ${i+1}" value="${esc(d[1])}"></label>`}).join('')}
+function maker(on){$('maker').hidden=!on;if(on){rows();$('w0').focus()}}
+
+$('keys').innerHTML=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map((r,i)=>`<div>${[...r].map(c=>`<button data-l="${c}">${c}</button>`).join('')}${i==2?'<button class="wide" data-l="back">Erase</button>':''}</div>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-l],[data-t],[data-w],[data-c],[data-z],[data-p]');if(!b)return;const d=b.dataset;
+  if(d.k){if(d.k==cur&&at(cur,'a')&&at(cur,'d'))dir=dir=='a'?'d':'a';cur=d.k;draw()}
+  else if(d.l)d.l=='back'?back():type(d.l);
+  else if(d.t)d.t=='new'?maker(true):(maker(false),open(+d.t));
+  else if(d.w){const o=L.words[d.w];dir=o.d;cur=o.k.find(k=>!G()[k])||o.k[0];draw()}
+  else if(d.c){S.col=+d.c;draw()}
+  else if(d.z){zoom=d.z;draw()}
+  else if(d.p&&done())paint(d.p)});
+document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/^[a-z]$/i.test(e.key))type(e.key.toUpperCase());else if(e.key=='Backspace'){e.preventDefault();back()}
+  else{const m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!m)return;e.preventDefault();const [r,c]=cur.split(',').map(Number),k=(r+m[0])+','+(c+m[1]);if(L.cells[k]){cur=k;dir=m[0]?'d':'a';draw()}}});
+$('unpaint').onclick=()=>{const l=undone.pop();if(!l)return $('drops').textContent='Nothing to undo.';if(Array.isArray(l[0]))S.a[S.p]=l[0][0];else if(l[1])A()[l[0]]=l[1];else delete A()[l[0]];tint();save();$('drops').textContent='Undone.'};
+$('rest').onclick=()=>{const sea=A().sea||'#7fd0ff',land=COL.slice(0,10).filter(c=>c[1]!=sea);undone.push([[{...A()}]]);document.querySelectorAll('[data-p]').forEach(p=>{const k=p.dataset.p;A()[k]??=k=='sea'?'#7fd0ff':land[Math.random()*land.length|0][1]});tint();save()};
+$('wipe').onclick=()=>{undone.push([[{...A()}]]);S.a[S.p]={};tint();save()};
+$('hint').onclick=()=>{if(L.words.every(solved))return say('Every word is done!');let w=word();if(solved(w)){w=L.words.find(o=>!solved(o));dir=w.d}cur=w.k.find(k=>G()[k]!=L.cells[k]);type(L.cells[cur])};
+$('sound').onclick=()=>{S.mute=!S.mute;draw();note(523)};
+let sure=0,sureN=0;$('fresh').onclick=()=>{if((done()?Object.keys(A()).length:Object.keys(G()).length)&&Date.now()-sureN>4000){sureN=Date.now();return say('Tap New puzzle once more. This crossword and its map will be cleared.')}sureN=0;delete S.g[S.p];delete S.a[S.p];S.n[S.p]=(S.n[S.p]||1)+1;open(S.p)};$('reset').onclick=()=>{if(Date.now()-sure>4000){sure=Date.now();return say('Tap Start again once more to clear this puzzle and its map.')}sure=0;delete S.g[S.p];delete S.a[S.p];open(S.p)};
+$('rows').addEventListener('input',e=>{const t=e.target;S.draft??=[];(S.draft[t.dataset.i]??=['',''])[t.dataset.j]=t.value;save()});
+$('back').onclick=()=>maker(false);
+$('go').onclick=()=>{const seen=new Set,l=(S.draft||[]).filter(Boolean).map(([w,c])=>[w.toUpperCase().replace(/[^A-Z]/g,''),c.trim()]).filter(([w,c])=>w.length>1&&c&&!seen.has(w)&&seen.add(w));
+  if(l.length<3)return $('mmsg').textContent='Add at least 3 different words, each with a clue.';
+  if(layout(l).words.length<3)return $('mmsg').textContent='These words do not share enough letters. Try changing one.';
+  $('mmsg').textContent='';S.custom=l;delete S.g[MINE];delete S.a[MINE];maker(false);open(MINE)};
+function start(d){try{Object.assign(S,JSON.parse(localStorage.getItem('atlaswords')||'{}'))}catch(e){}if(d&&d.g)Object.assign(S,d);if(!S.v){for(const o of [S.g,S.a])if(o[6]){o[7]=o[6];delete o[6]}if(S.p==6)S.p=7;S.v=2}if(S.v<3){S.a={};S.v=3}if(!COL[S.col])S.col=0;if(!sets()[S.p])S.p=0;open(S.p)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+const watch=new ResizeObserver(()=>L&&view());watch.observe($('map'));
+
+// The outline file packs coordinates as zigzag deltas scaled by 1024. Its short names are written out,
+// and India is drawn as on Indian maps: with Jammu and Kashmir, Ladakh and Arunachal Pradesh.
+window.drawLand=()=>{if(!worldMap)return;
+  const FULL={'Lao PDR':'Laos',Korea:'South Korea','Dem. Rep. Korea':'North Korea',Macedonia:'North Macedonia',Swaziland:'Eswatini','Czech Rep.':'Czechia','S. Sudan':'South Sudan','W. Sahara':'Western Sahara','Dem. Rep. Congo':'the Democratic Republic of the Congo','Central African Rep.':'the Central African Republic','Dominican Rep.':'the Dominican Republic','Eq. Guinea':'Equatorial Guinea','Bosnia and Herz.':'Bosnia and Herzegovina','N. Cyprus':'Cyprus','Solomon Is.':'the Solomon Islands','Falkland Is.':'the Falkland Islands','Timor-Leste':'East Timor',"Côte d'Ivoire":'Ivory Coast','United States':'the United States','United Kingdom':'the United Kingdom','Antigua and Barb.':'Antigua and Barbuda','St. Vin. and Gren.':'Saint Vincent and the Grenadines','Fr. S. Antarctic Lands':'the French Southern Lands','S. Geo. and S. Sandw. Is.':'South Georgia','Br. Indian Ocean Ter.':'the British Indian Ocean Territory','Heard I. and McDonald Is.':'Heard Island','Cayman Is.':'the Cayman Islands','Faeroe Is.':'the Faroe Islands','N. Mariana Is.':'the Northern Mariana Islands','Fr. Polynesia':'French Polynesia','Turks and Caicos Is.':'the Turks and Caicos Islands','U.S. Virgin Is.':'the US Virgin Islands'};
+  const unpack=(t,o)=>{let [x,y]=o,q=[];for(let i=0;i<t.length;i+=2){const a=t.charCodeAt(i)-64,b=t.charCodeAt(i+1)-64;x+=a>>1^-(a&1);y+=b>>1^-(b&1);q.push([x/1024,y/1024])}return q};
+  const has=(q,x,y)=>{let c=false;q.forEach(([a,b],i)=>{const [d,e]=q.at(i-1);if((b>y)!=(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c});return c};
+  const land={China:[],India:[]};
+  for(const f of worldMap.features){const g=f.geometry,one=g.type=='Polygon',P=one?[g.coordinates]:g.coordinates,O=one?[g.encodeOffsets]:g.encodeOffsets;let n=f.properties.name;n=!n||n=='Siachen Glacier'?'India':FULL[n]||n;
+    P.forEach((p,i)=>p.forEach((q,j)=>{const e=typeof q=='string'?unpack(q,O[i][j]):q;(land[n=='China'&&has(e,121,23.7)?'Taiwan':n]??=[]).push(e)}))}
+  land.India.push([[92.05,26.88],[92.73,26.83],[93.31,26.79],[93.61,27.32],[94.07,27.59],[95.11,27.75],[95.74,28.12],[96.2,28.04],[96.96,27.7],[97.35,28.2],[96.6,28.75],[96.4,29.2],[96.1,29.45],[95.4,29.05],[94.7,29.3],[94,29.1],[93.2,28.6],[92.55,28],[91.66,27.77],[91.99,27.47],[92.1,27.3]],
+    [[75.9,36.55],[76.8,36.3],[77.9,36.1],[79,35.95],[79.9,35.85],[80.3,35.4],[80.2,34.7],[79.6,34.45],[78.97,34.23],[78.33,34.61],[78,35.48],[76.9,35.6],[76.1,35.9]]);
+  const d=q=>'M'+q.map(([x,y])=>x.toFixed(2)+' '+(-y).toFixed(2)).join('L')+'Z';
+  // India has several touching pieces, so its fill is laid over its own inner lines.
+  $('land').innerHTML=Object.entries(land).map(([n,q])=>n=='India'?`<g data-p="India">${q.map(e=>`<path d="${d(e)}"/>`).join('')}${q.map(e=>`<path class="in" d="${d(e)}"/>`).join('')}</g>`:`<path data-p="${esc(n)}" d="${q.map(d).join('')}"/>`).join('');tint()};
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js" onload="drawLand()"></script>
+</body></html>
