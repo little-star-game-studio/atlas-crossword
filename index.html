@@ -160,6 +160,8 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 #bubble .row{justify-content:flex-end}#bubble .row button{font-size:19px;padding:4px 20px}
 #cast{display:flex;justify-content:space-between;align-items:end;height:clamp(76px,25vh,270px);padding:0 4%}
 #cast>div{height:100%;transition:transform .2s;transform-origin:50% 100%}#cast .who{height:100%;width:auto}#cast>div:not(.talking){transform:scale(.84)}
+#vox{position:fixed;inset:0;z-index:8;background:#35185c99;display:grid;place-items:center;padding:16px}#vox>div{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:26px;padding:18px;width:min(560px,100%);max-height:100%;overflow:auto;display:grid;gap:14px}
+.vrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:#f3ecff;border-radius:20px;padding:12px}.vrow .who{height:104px;width:86px}.vrow b{display:block;font-size:21px;line-height:1.1}.vrow span{display:block;margin-bottom:8px}.vrow .row{flex-wrap:nowrap;gap:8px}.vrow .row button{padding:3px 12px}
 /* Balloons */
 #fun{background:linear-gradient(#7cc8ff,#d5c2ff 60%,#ffd3ea)}
 #fun .tbar{position:relative;z-index:3}#count{font-weight:800;font-size:24px;background:#fff;border:3px solid var(--ink);border-radius:99px;padding:3px 18px}
@@ -193,6 +195,7 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 <div id="studio"><div id="paints"></div><div class="row"><button id="unpaint">Undo</button><button id="rest">Colour the rest</button><button id="wipe">Clear</button></div></div></div></section>
 <div id="menu" role="dialog" aria-label="Menu" hidden><div><div class="row"><button id="shut" class="go">Back to game</button><button id="fresh">New puzzle</button><button id="reset">Start again</button></div><div class="row set"></div><div id="lists"></div></div></div>
 <div id="msg" role="status"></div><div id="tale" role="dialog" aria-label="Atlas and Mini Cruci" hidden><div class="tbar"><button id="voice"></button><button id="skip">Skip</button></div><div id="stage"></div><div id="bubble"></div><div id="cast"></div></div>
+<div id="vox" role="dialog" aria-label="Choose voices" hidden><div><h2>Choose their voices</h2><p>Tap the arrows to try another voice.</p><div id="vlist" style="display:grid;gap:12px"></div><button id="voxok" class="go">Done</button></div></div>
 <div id="fun" role="dialog" aria-label="Pop the balloons" hidden><div id="sky"></div><div class="tbar"><span id="count"></span><button id="unfun">Skip</button></div><div id="crew"></div></div>
 <div id="party" aria-hidden="true"></div>
 <script>
@@ -653,8 +656,8 @@ const eyes=(a,b,y,r)=>[a,b].map(x=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#
 const limb=(d,c)=>`<path d="${d}" fill="none" stroke-width="11"/><path d="${d}" fill="none" stroke="${c}" stroke-width="5.5"/>`;
 const ATLAS=(c='')=>`<svg class="who ${c}" viewBox="0 0 130 146" aria-hidden="true">${limb('M52 108V130M78 108V130','#55bdf5')}<path d="M38 142Q38 129 52 129H58V142ZM92 142Q92 129 78 129H72V142Z" fill="#ff6fb5"/>${limb('M22 76Q8 84 10 100','#55bdf5')}<g class="wave">${limb('M108 74Q124 66 122 48','#55bdf5')}</g>
 <circle cx="65" cy="68" r="46" fill="#55bdf5"/><path data-land d="M24 50Q30 36 44 34Q54 38 46 46Q38 48 38 56Q28 64 20 62Z" fill="#8edb6a"/><path data-land d="M88 34Q104 42 110 60Q106 70 98 62Q92 52 84 46Z" fill="#8edb6a"/><path data-land d="M24 86Q38 84 44 94Q48 104 46 110Q30 102 24 86Z" fill="#8edb6a"/><path data-land d="M88 92Q98 84 106 86Q98 104 82 111Q78 100 88 92Z" fill="#8edb6a"/>
-${eyes(53,79,64,8.5)}<g fill="#ff9fd0" stroke="none"><circle cx="41" cy="76" r="5"/><circle cx="91" cy="76" r="5"/></g><path class="mouth" d="M53 80Q66 84 79 80Q76 97 66 97Q56 97 53 80Z" fill="#c2345f"/>
-<path d="M38 28Q40 4 65 4Q90 4 92 28Z" fill="#ffd98a"/><path d="M39 21Q65 13 91 21V28H38Z" fill="#ff9a3d"/><path d="M24 30Q65 16 106 30Q65 40 24 30Z" fill="#ffd98a"/></svg>`;
+${eyes(53,79,64,8.5)}<path d="M46 58L41 54M50 55L47 50M86 58L91 54M82 55L85 50" fill="none" stroke-width="2.6"/><g fill="#ff9fd0" stroke="none"><circle cx="41" cy="76" r="5"/><circle cx="91" cy="76" r="5"/></g><path class="mouth" d="M53 80Q66 84 79 80Q76 97 66 97Q56 97 53 80Z" fill="#c2345f"/>
+<path d="M38 28Q40 4 65 4Q90 4 92 28Z" fill="#ffd98a"/><path d="M39 21Q65 13 91 21V28H38Z" fill="#ff9a3d"/><path d="M24 30Q65 16 106 30Q65 40 24 30Z" fill="#ffd98a"/><g fill="#ff6fb5" stroke-width="2"><circle cx="90" cy="11" r="5"/><circle cx="98" cy="17" r="5"/><circle cx="95" cy="26" r="5"/><circle cx="85" cy="26" r="5"/><circle cx="82" cy="17" r="5"/></g><circle cx="90" cy="19" r="4.5" fill="#ffe066" stroke-width="2"/><g fill="#ffe066" stroke-width="2"><circle cx="20" cy="78" r="4"/><circle cx="110" cy="78" r="4"/></g></svg>`;
 const dress=[[49,82,'#fff','C'],[66,82,'#ffe066','R'],[41,99,'#ffe066','U'],[57.5,99,'#fff','C'],[74,99,'#4fe0d6','I']].map(([x,y,f,t])=>`<rect x="${x}" y="${y}" width="15" height="15" rx="3.5" fill="${f}" stroke-width="2"/><text x="${x+7.5}" y="${y+12}" font-size="12" font-weight="800" text-anchor="middle" fill="#35185c" stroke="none">${t}</text>`).join('');
 const CRUCI=(c='')=>`<svg class="who ${c}" viewBox="0 0 130 158" aria-hidden="true"><g fill="#3b2352"><circle cx="32" cy="20" r="14"/><circle cx="98" cy="20" r="14"/><path d="M30 52Q26 12 65 12Q104 12 100 52L106 86Q94 94 86 82H44Q36 94 24 86Z"/></g>${limb('M55 126V144M75 126V144','#d99a6c')}<path d="M42 155Q42 141 54 141H61V155ZM88 155Q88 141 76 141H69V155Z" fill="#9a6be0"/>${limb('M47 86Q30 92 25 108','#d99a6c')}
 <g class="wave">${limb('M83 86Q102 84 108 68','#d99a6c')}<path d="M103 66L115 34L123 37L111 69L104 74Z" fill="#ffe066"/><path d="M115 34L117 28Q122 27 125 31L123 37Z" fill="#ff6fb5"/></g><path d="M48 78H82L102 122Q65 134 28 122Z" fill="#ff6fb5"/>${dress}
@@ -662,34 +665,51 @@ const CRUCI=(c='')=>`<svg class="who ${c}" viewBox="0 0 130 158" aria-hidden="tr
 <path d="M36 50Q34 18 65 18Q96 18 94 50Q84 46 80 34Q64 46 36 50Z" fill="#3b2352"/><path d="M80 34Q84 46 94 50Q96 28 82 21Z" fill="#b48cff"/><g fill="#ff6fb5"><circle cx="42" cy="28" r="5"/><circle cx="88" cy="28" r="5"/></g></svg>`;
 const NAME={a:'Atlas',c:'Mini Cruci'},team=()=>S.team||'superstar';
 // Every line is [who, words]. A third part is something to do before moving on, or answers she can choose from.
-const INTRO=[['a','Hello! I am Atlas. I am round, I am blue, and I have the WHOLE WORLD on my tummy.'],['c','And I am Mini Cruci! My dress is a real crossword. Please do not write on it.'],['a','Big problem! All my place names fell off when I sneezed. Will you help us find them?'],
- ['c','Hooray! Try this one. Tap the letters that glow.','word'],['a','You are a natural! And if a word is too tricky, tap our tiger.','tiger'],['c','Tiger gives you a riddle, then pictures. He never tells tales. Well, only tiger tails!'],
- ['a','When you find all the words, you get to paint me. Go on, tap my green bits!','paint'],['a','Hee hee! That tickles!'],['c','And at the very end there are BALLOONS! Pop these.','pops'],['c','Pop-tastic! So what is our team called?',[['⭐ Star Squad','a','Star Squad! I am getting goosebumps, and I do not even have skin.','Star Squad'],['🐯 Tiger Team','c','Tiger Team! Roaaar! Sorry. I got excited.','Tiger Team']]],['a','Then off we go! Where shall we visit first?']];
-const START=[[[['a','My countries have gone missing again!'],['c','You lost WHOLE COUNTRIES? Check your pockets!'],['a','I am a globe. I do not have pockets!']],[['c','Race you around the world, Atlas!'],['a','I AM the world. I win!']]],
- [[['c','I packed for the city! Sunglasses, snacks and nine pencils.'],['a','Nine pencils?'],['c','One for every crossword emergency.']],[['a','Cities tickle at night. All those tiny lights!'],['c','So you are a disco ball?'],['a','The BEST disco ball.']]],
- [[['c','India! Can we have mangoes, jalebi and a train ride?'],['a','Words first. Then jalebi.'],['c','Type fast, everybody!']],[['a','One city here is pink, one is blue, and one is orange.'],['c','Is this a crossword or my paint box?']]],
- [[['a','Careful, my mountains are pointy.'],['c','Is that why you never wear a woolly hat?'],['a','They make holes in it. Every time.']],[['c','What runs all day but never gets tired?'],['a','You, after too many sweets?'],['c','A river! But also me.']]],
- [[['c','Shhh! I heard a growl. Is it a wild animal?'],['a','That was my tummy. I skipped breakfast.']],[['a','Why can\'t leopards play hide and seek?'],['c','Because they are always SPOTTED!'],['a','Hey! You knew that one.']]],
- [[['a','These words are map secrets. Only explorers know them.'],['c','I am an explorer! I found my other sock this morning.']],[['c','Atlas, which way is north?'],['a','Up on my head, under the hat.']]],
- [[['a','Oh no, everything is mixed up! Countries, cities, seas...'],['c','Just like my pencil case. I love it!']],[['c','Ready, everybody?'],['a','Three... two... one...'],['c','CROSSWORD TIME!']]],
- [[['c','Ooh! A puzzle made by YOU!'],['a','I am nervous. Is it hard? Do not tell me. Tell me!']]]];
-const MID=[[['c','Quick question! Beach or snowy mountain?',[['🏖️ Beach','a','Splash! I will bring the whole ocean.'],['🏔️ Snow','c','Brrr! I will knit Atlas a scarf. A very, VERY long one.']]]],
- [['c','What is a crossword\'s favourite dance?'],['a','Easy! Up, down and ACROSS!']],
- [['a','I need a new look. Crown or sunglasses?',[['👑 Crown','a','Bow down to King Round!'],['😎 Sunglasses','c','Too cool for school, Atlas!']]]],
- [['a','Look at all these names on me!'],['c','You look gorgeous. Very well labelled.']],
- [['c','When we win, shall we sing or dance?',[['🎤 Sing','a','La la laaa! My best note is the high C. Get it? SEA!'],['💃 Dance','a','I only know one move. I spin.']]]],
- [['c','High five!'],['a','Gently! If you push me, I roll away.']],
- [['a','Which snack shall we pack?',[['🍕 Pizza','c','Pizza! Next stop, Italy!'],['🥭 Mango','c','Mango! India has the yummiest ones.']]]],
- [['a','Psst. Who is your favourite, me or Mini Cruci?'],['c','Do not answer that! Keep typing.']],
- [['c','Would you ride a camel or an elephant?',[['🐪 Camel','a','Hold on tight! It is very bumpy.'],['🐘 Elephant','a','Good choice. You get a free shower!']]]],
- [['a','My tummy just rumbled.'],['c','Atlas, that was a VOLCANO.']],
- [['c','I know a joke about a map.'],['a','Is it any good?'],['c','I think it is going somewhere.']],
- [['c','Would you rather fly like a puffin or swim like a turtle?',[['🐦 Fly','a','Wheee! Wave to me from up there!'],['🐢 Swim','c','Blub blub! That is turtle for "great choice".']]]]];
-const HALF=[[['a','Halfway there!'],['c','I can hear the balloons getting excited.']],[['c','Half the words are done!'],['a','Half of me feels amazing. The other half is waiting.']],[['a','You are halfway around the world!'],['c','And I have only eaten three snacks. Four. Five.']]];
-const TICKLE=['Boing! That is my nose. I think.','Did you know I spin once a day? I never get dizzy.','Psst! Tap a picture to start a trip.','I have seven continents and zero pockets.'],GIGGLE=['Tee hee! Mind the pencil!','I dream in crosswords. Last night I got stuck on a pillow.','Psst! Tap a picture to start a trip.','Five letters, very cute, starts with C. It is me!'];
+const INTRO=[['a','Hiii! I am Atlas! I am fully round, and I carry the whole world on my tummy. No big deal, ya!'],['c','And I am Mini Cruci! See my dress? Real crossword! Please don\'t write on it, okay?'],['a','Ayyo, listen, listen! I sneezed, and all my place names fell off. Will you help us find them?'],
+ ['c','Yesss! Super! Come, try this one. Just tap the letters that glow.','word'],['a','Look at you, so smart! And if a word is too tricky, tap our tiger.','tiger'],['c','He gives you a riddle, and then pictures. Such a sweetheart, no?'],
+ ['a','Find all the words, and you get to paint me! Come on, tap my green bits!','paint'],['a','Hee hee! Stop it, ya! That tickles!'],['c','Wait, wait, best part! At the end, there are balloons! Pop, pop, pop!','pops'],['c','Too good! Okay, so what is our team called?',[['⭐ Star Squad','a','Star Squad! Ooh, I love it! So stylish, ya!','Star Squad'],['🐯 Tiger Team','c','Tiger Team! Roaaar! Sorry, sorry. I got excited.','Tiger Team']]],['a','Done! Chalo, let\'s go! Where shall we visit first?']];
+const START=[[[['a','Ayyo! My countries have gone missing again!'],['c','Whole countries? Atlas! Did you check your bag?'],['a','I am a globe, ya. Where will I keep a bag?']],[['c','Race you around the world, Atlas!'],['a','Hello? I AM the world. I win!'],['c','Not fair, ya!']]],
+ [[['c','I am all packed! Sunglasses, snacks and nine pencils.'],['a','Nine pencils? Seriously?'],['c','What if there is a crossword emergency, no?']],[['a','You know, cities tickle at night. So many tiny lights!'],['c','So basically, you are a disco ball?'],['a','The best disco ball, ya!']]],
+ [[['c','India! Can we stop for a masala dosa first? Please, please?'],['a','Words first, dosa next.'],['c','Okay, everybody, type fast!']],[['a','One city is pink, one is blue, and one is orange. Can you find them?'],['c','Wait, is this a crossword or my paint box?']]],
+ [[['a','Careful, ya. My mountains are very pointy.'],['c','Is that why you wear a straw hat?'],['a','Woolly ones get holes. Every single time!']],[['c','Tell me, what runs all day but never gets tired?'],['a','You, after three jalebis?'],['c','A river! Okay fine, also me.']]],
+ [[['c','Shhh! Did you hear that growl? Is it a tiger?'],['a','Sorry, ya. That was my tummy. I skipped breakfast.']],[['a','Why can\'t leopards play hide and seek?'],['c','Because they are always spotted!'],['a','Ayyo, you knew that one!']]],
+ [[['a','These are secret map words. Only real explorers know them.'],['c','I am a real explorer! I found my other sock this morning.']],[['c','Atlas, which way is north?'],['a','Up on my head, ya. Just under the hat!']]],
+ [[['a','Oh no, everything is mixed up! Countries, cities, seas!'],['c','Just like my school bag. I love it!']],[['c','Ready, everybody?'],['a','Three! Two! One!'],['c','Crossword time!']]],
+ [[['c','Ooh! You made this puzzle? So cool, ya!'],['a','I am nervous! Is it hard? No, don\'t tell me. Okay, tell me!']]]];
+const MID=[[['c','Quick, quick question! Beach or snowy mountain?',[['🏖️ Beach','a','Splash! Wait, I will bring the whole ocean.'],['🏔️ Snow','c','Brrr! I will knit Atlas a scarf. A very, very, very long one.']]]],
+ [['c','What is a crossword\'s favourite dance step?'],['a','Easy, ya! Up, down and across!']],
+ [['a','I need a new look. Crown or sunglasses?',[['👑 Crown','a','Thank you, thank you! Queen Atlas is here!'],['😎 Sunglasses','c','Wow, Atlas! Full film star!']]]],
+ [['a','See, see! So many names on me!'],['c','Looking gorgeous, ya! Very well labelled.']],
+ [['c','When we win, shall we sing or dance?',[['🎤 Sing','a','La la laaa! My best note is the high C. Get it? Sea!'],['💃 Dance','a','I know only one step. I spin!']]]],
+ [['c','High five!'],['a','Slowly, ya! One push and I will roll away.']],
+ [['a','Tell, tell! Which snack shall we pack?',[['🍕 Pizza','c','Pizza! Next stop, Italy!'],['🥭 Mango','c','Mango! Best idea ever! But I am not sharing.']]]],
+ [['a','Psst! Who is your favourite? Me or Mini Cruci?'],['c','Atlas! You can\'t ask that, ya!'],['a','Okay, okay. But it is me, no?']],
+ [['c','Would you ride a camel or an elephant?',[['🐪 Camel','a','Hold on tight! It is like an auto on a bumpy road.'],['🐘 Elephant','a','Super choice! You get a free shower also!']]]],
+ [['a','Did you hear my tummy just now?'],['c','Atlas! That was a volcano!']],
+ [['c','I know a joke about a map.'],['a','Is it any good?'],['c','I think it is going somewhere!']],
+ [['c','Fly like a puffin or swim like a turtle?',[['🐦 Fly','a','Wheee! Wave to me from up there!'],['🐢 Swim','c','Blub blub! That is turtle for super choice.']]]]];
+const HALF=[[['a','Halfway there! You are too good, ya!'],['c','I can hear the balloons getting excited!']],[['c','Half the words are done!'],['a','Half of me feels amazing. The other half is waiting!']],[['a','Guess what? You are halfway around the world!'],['c','And I had only three snacks. Okay, four. Fine, five!']]];
+const TICKLE=['Boing! That was my nose, ya!','I spin once every day, and I never get dizzy. Cool, no?','Psst! Tap a picture and let\'s go!','Seven continents, and not one pocket. So unfair!'],GIGGLE=['Hee hee! Careful, mind the pencil!','Last night I dreamt in crosswords. I got stuck on pillow!','Psst! Tap a picture and let\'s go!','Five letters, super cute, starts with C. Me only!'];
 let lines=[],li=0,then,pend=null;
 const chats=()=>S.chat!==false,up=id=>!$(id).hidden;
-function speak(w,t){if(S.mute||S.voice===false||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.pitch=w=='a'?.75:1.55;u.rate=1;speechSynthesis.cancel();speechSynthesis.speak(u)}
+// Voices come from the player's own device. Female Indian voices are tried first; the player can choose others.
+const MALE=/\b(male|man|rishi|aman|ravi|prabhat|kunal|hemant|madhur|daniel|aaron|arthur|gordon|fred|alex|oliver|thomas|george|david|mark|james|guy|ryan|tom|lee|evan|nathan|eric|brian|roger|steffan|andrew|christopher|william|liam|connor|luke|mitchell|abeo|chilemba|sam|wayne|elimu|connor)\b/i,
+ ODD=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|ralph|junior|eddy|reed|rocko|grandpa|grandma|kathy|deranged|hysterical|bruce|agnes|princess/i,
+ HERS=/neerja|veena|isha|sangeeta|tara|heera|aashi|ananya|kavya|lekha|swara|kalpana|ena\b|enc\b|ene\b|female|samantha|karen|moira|tessa|serena|kate|martha|catherine|sonia|libby|zira|susan|allison|ava|zoe|हिन्दी/i;
+const rank=v=>{const l=v.lang.replace('_','-');return(l=='en-IN'?100:l=='hi-IN'?80:l=='en-GB'?30:/AU|IE|ZA/.test(l)?25:20)+(HERS.test(v.name)?30:0)+(/natural|premium|enhanced|neural/i.test(v.name)?25:0)-(MALE.test(v.name)?200:0)};
+const cast=()=>{const n=new Set;return(window.speechSynthesis?.getVoices()||[]).filter(v=>/^(en|hi)/.test(v.lang)&&!ODD.test(v.name)&&rank(v)>0&&!n.has(v.voiceURI)&&n.add(v.voiceURI)).sort((a,b)=>rank(b)-rank(a))};
+function voiceOf(w){const l=cast(),mine=l.find(v=>v.voiceURI==S.who?.[w]);if(mine)return mine;
+  // Two different Indian voices if the device has them. Otherwise they share one, at different pitches.
+  const home=l.filter(v=>/IN$/.test(v.lang));return w=='a'?l[0]:home[1]||l[0]}
+// Each sentence gets its own lift, so that questions rise, surprises jump and asides drop.
+function speak(w,t,must){if(!must&&(S.mute||S.voice===false)||!window.speechSynthesis)return;speechSynthesis.cancel();const v=voiceOf(w),[P,R]=w=='a'?[1.12,1]:[1.27,1.07];
+  t=t.replace(/\b[A-Z]{2,}\b/g,x=>x.toLowerCase()).replace(/Hiii/,'Hi').replace(/Yesss/,'Yes').replace(/Roaaar/,'Roar').replace(/Wheee/,'Whee').replace(/laaa/,'laa').replace(/_+/g,'something');
+  (t.match(/[^.!?]+[.!?]*/g)||[t]).map(x=>x.trim()).filter(x=>/\w/.test(x)).forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x),q=/\?$/.test(x),e=/!$/.test(x),short=x.split(' ').length<4;
+    if(v){u.voice=v;u.lang=v.lang}else u.lang='en-IN';u.pitch=Math.min(2,P+(q?.14:e?.12:-.04)+(short&&e?.1:0)+(i%2?.03:0));u.rate=R+(e&&!short?.06:0)-(short?.05:0)-(!q&&!e?.03:0);speechSynthesis.speak(u)})}
+const SAY={a:'Hi! I am Atlas. Ready to go around the world, ya?',c:'Hello! I am Mini Cruci. Shall we play? Super!'};
+function voices(){const l=cast();$('vlist').innerHTML=l.length?['a','c'].map(w=>{const v=voiceOf(w);return`<div class="vrow">${w=='a'?ATLAS():CRUCI()}<div><b>${NAME[w]}</b><span>${esc(v.name.replace(/\s*\(.*/,''))}${/IN$/.test(v.lang)?', Indian':''} (${l.indexOf(v)+1} of ${l.length})</span><div class="row"><button data-v="${w}-1" aria-label="Previous voice for ${NAME[w]}">◀</button><button data-v="${w}0" class="go">Listen</button><button data-v="${w}1" aria-label="Next voice for ${NAME[w]}">▶</button></div></div></div>`}).join(''):'<p>This device has no voices for web pages, so they will chat in words only.</p>'}
+function swap(d){const w=d[0],n=+d.slice(1),l=cast();if(n){S.who??={};S.who[w]=l[(l.indexOf(voiceOf(w))+n+l.length)%l.length].voiceURI;save();voices()}S.voice=true;if(S.mute)setting('sound');speak(w,SAY[w])}
+if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>{if(up('vox'))voices()})}
 function talk(l,after,mini=true){lines=l;li=0;then=after;$('tale').className=mini?'mini':'';$('tale').hidden=false;line()}
 function quit(){$('tale').hidden=true;window.speechSynthesis?.cancel();const f=then;then=null;f?.()}
 function line(){const [w,t,act]=lines[li],ask=Array.isArray(act),toy=!!act&&!ask;$('tale').classList.toggle('solo',act=='paint');
@@ -712,9 +732,9 @@ let popped=()=>{};
 function burst(b){if(!b||b.classList.contains('popped'))return;b.classList.add('popped');play('pop');popped(b)}
 const split=t=>window.Intl?.Segmenter?[...new Intl.Segmenter().segment(t)].map(x=>x.segment):[...t].filter(c=>c.codePointAt()>8999&&c.codePointAt()!=65039);
 function balloons(){const pic=[...new Set(L.words.flatMap(o=>split(hintOf(o)[0])))].filter(Boolean),N=14;while(pic.length<N)pic.push('⭐','🎈','🎵','🎨');pic.sort(()=>Math.random()-.5);let n=0;
-  const crew=(t,end)=>{$('crew').innerHTML=`${ATLAS()}<div class="talking" role="status">${esc(t)}${end?'<span class="row"><button data-fun="paint" class="go">Paint the map</button></span>':''}</div>${CRUCI()}`;$('crew').className=end?'talking':'';$('count').textContent=`${n} of ${N}`};
+  const crew=(t,end)=>{speak(end?'a':n%2?'c':'a',t);$('crew').innerHTML=`${ATLAS()}<div class="talking" role="status">${esc(t)}${end?'<span class="row"><button data-fun="paint" class="go">Paint the map</button></span>':''}</div>${CRUCI()}`;$('crew').className=end?'talking':'';$('count').textContent=`${n} of ${N}`};
   $('sky').innerHTML=Array.from({length:N},(_,i)=>balloon(PARTY[i%7],pic[i],`--x:${(i*37%82)}%;--t:${(8+Math.random()*4).toFixed(1)}s;--w:${(i*.45-(i<5?3:0)).toFixed(1)}s;--sway:${Math.random()*50-25|0}px;--y:${8+i*17%52}vh`)).join('');
-  popped=()=>{n++;const s={1:'Pop! That one squeaked!',4:'Faster, faster! Ha ha!',7:'You are a balloon ninja!',11:'Nearly all of them!'}[n];if(n==N){play('finish');party();crew(`Hooray for you, ${team()}! Now come and paint me!`,1)}else{$('count').textContent=`${n} of ${N}`;if(s)crew(s)}};
+  popped=()=>{n++;const s={1:'Pop! Ayyo, that one squeaked!',4:'Faster, faster! Come on, ya!',7:'Super! You are a balloon ninja!',11:'Just three more! Pop, pop, pop!'}[n];if(n==N){play('finish');party();crew(`We did it, ${team()}! Now come and paint me, ya!`,1)}else{$('count').textContent=`${n} of ${N}`;if(s)crew(s)}};
   $('fun').hidden=false;crew('Balloon time! Pop them all!')}
 function endFun(v){$('fun').hidden=true;$('sky').innerHTML='';popped=()=>{};show(v)}
 function greet(){if(!chats()||Object.keys(G()).length)return;const s=START[S.p]||START[7];S.si=(S.si||0)+1;talk(s[S.si%s.length])}
@@ -722,10 +742,10 @@ function midway(){const n=L.words.filter(solved).length,t=L.words.length,h=Math.
   const stage=n>=t-2&&t>5?3:n>=h?2:n>=Math.max(1,h-2)&&t>5?1:0;if(!stage||(S.c[k]||0)>=stage)return null;S.c={[k]:stage};
   if(stage==2){S.hi=(S.hi||0)+1;return HALF[S.hi%HALF.length]}S.mi=(S.mi??-1)+1;return MID[S.mi%MID.length]}
 document.addEventListener('pointerdown',e=>burst(e.target.closest('[data-pop]')));
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pop],[data-say],[data-fun],[data-hi]');if(!b)return;const d=b.dataset;if('pop' in d)burst(b);else if(d.say)d.say=='next'?next():answer(+d.say);else if(d.fun)endFun('map');
-  else{const l=d.hi=='a'?TICKLE:GIGGLE,t=l[(S.gi=(S.gi||0)+1)%l.length];play('tap');$('hi').textContent=t;document.querySelectorAll('[data-hi]').forEach(x=>x.classList.toggle('talking',x==b));speak(d.hi,t)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pop],[data-say],[data-fun],[data-hi],[data-v]');if(!b)return;const d=b.dataset;if('pop' in d)burst(b);else if(d.say)d.say=='next'?next():answer(+d.say);else if(d.fun)endFun('map');
+  else{if(d.v)return swap(d.v);const l=d.hi=='a'?TICKLE:GIGGLE,t=l[(S.gi=(S.gi||0)+1)%l.length];play('tap');$('hi').textContent=t;document.querySelectorAll('[data-hi]').forEach(x=>x.classList.toggle('talking',x==b));speak(d.hi,t)}});
 $('skip').onclick=()=>{play('tap');quit()};$('voice').onclick=()=>{S.voice=S.voice===false;$('voice').textContent=S.voice?'Voices: on':'Voices: off';S.voice?speak(lines[li][0],lines[li][1]):speechSynthesis.cancel();save()};
-$('unfun').onclick=()=>endFun('map');$('howto').onclick=()=>{play('tap');intro()};
+$('voxok').onclick=()=>{speechSynthesis?.cancel();$('vox').hidden=true};$('unfun').onclick=()=>endFun('map');$('howto').onclick=()=>{play('tap');intro()};
 function intro(){talk(INTRO,()=>{S.met=1;save()},false)}
 document.querySelectorAll('[data-hi]').forEach(b=>b.innerHTML=b.dataset.hi=='a'?ATLAS():CRUCI());
 
@@ -750,7 +770,7 @@ function draw(){
   const got=L.words.filter(solved),off=got.filter(o=>!spot(o.w)).map(o=>nice(o.w));
   $('drops').textContent=(end?'Pick a colour, then tap a country or the sea.':`Find ${L.words.length-got.length} more to unlock the paints!`)+(off.length?` Not on this map: ${off.join(', ')}.`:'');view();
   $('fresh').hidden=S.p==MINE;
-  const lk=LOOKS[S.look]||LOOKS[0];document.documentElement.dataset.look=lk[0];document.querySelectorAll('.set').forEach(e=>e.innerHTML=[['sound',S.mute?'Sound: off':'Sound: on',!S.mute],['music',S.music?'Music: on':'Music: off',!!S.music],['look','Look: '+lk[1],false],['chat',chats()?'Chats: on':'Chats: off',chats()]].map(([k,t,o])=>`<button data-set="${k}" aria-pressed="${o}">${t}</button>`).join(''));
+  const lk=LOOKS[S.look]||LOOKS[0];document.documentElement.dataset.look=lk[0];document.querySelectorAll('.set').forEach(e=>e.innerHTML=[['sound',S.mute?'Sound: off':'Sound: on',!S.mute],['music',S.music?'Music: on':'Music: off',!!S.music],['look','Look: '+lk[1],false],['chat',chats()?'Chats: on':'Chats: off',chats()],['vox','Choose voices',false]].map(([k,t,o])=>`<button data-set="${k}" aria-pressed="${o}">${t}</button>`).join(''));
   $('stars').innerHTML=L.words.map((o,i)=>icon(STAR,i<got.length?'on':'')).join('');$('stars').setAttribute('aria-label',`${got.length} of ${L.words.length} words found`);fit();save()}
 function type(ch){if(done())return;shut();
   const w=word(),i=w.k.indexOf(cur);if(!locked(cur)){const before=L.words.filter(solved);G()[cur]=ch;play('letter',i);say('');
@@ -777,7 +797,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-h],[data-s
   else if(d.c){S.col=+d.c;play('letter',S.col);draw()}
   else if(d.z){zoom=d.z;play('tap');draw()}
   else if(d.p&&done())paint(d.p)});
-document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey||on()!='play'||!$('menu').hidden||up('tale')||up('fun'))return;
+document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey||on()!='play'||!$('menu').hidden||up('tale')||up('fun')||up('vox'))return;
   if(/^[a-z]$/i.test(e.key))type(e.key.toUpperCase());else if(e.key=='Backspace'){e.preventDefault();back()}
   else{const m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!m)return;e.preventDefault();const [r,c]=cur.split(',').map(Number),k=(r+m[0])+','+(c+m[1]);if(L.cells[k]){cur=k;dir=m[0]?'d':'a';draw()}}});
 $('unpaint').onclick=()=>{const l=undone.pop();if(!l)return $('drops').textContent='Nothing to undo.';if(Array.isArray(l[0]))S.a[S.p]=l[0][0];else if(l[1])A()[l[0]]=l[1];else delete A()[l[0]];play('erase');tint();save();$('drops').textContent='Undone.'};
@@ -785,11 +805,11 @@ $('rest').onclick=()=>{play('magic');const sea=A().sea||'#7fd0ff',land=COL.slice
 $('wipe').onclick=()=>{undone.push([[{...A()}]]);S.a[S.p]={};tint();save()};
 function letter(){let w=word();if(done())return;if(solved(w)){w=L.words.find(o=>!solved(o));dir=w.d}cur=w.k.find(k=>G()[k]!=L.cells[k]);type(L.cells[cur])}
 $('hint').onclick=()=>{if(done())return;play('tap');help(false)};
-function setting(k){if(k=='sound'){S.mute=!S.mute;if(out)out.gain.value=S.mute?0:1;if(S.mute)window.speechSynthesis?.cancel();play('word')}else if(k=='music'){S.music=!S.music;if(S.music){S.mute=false;bus();out.gain.value=1}play('tap')}else if(k=='chat'){S.chat=!chats();play('tap')}else{S.look=((S.look||0)+1)%LOOKS.length;play('tap')}draw()}
+function setting(k){if(k=='sound'){S.mute=!S.mute;if(out)out.gain.value=S.mute?0:1;if(S.mute)window.speechSynthesis?.cancel();play('word')}else if(k=='music'){S.music=!S.music;if(S.music){S.mute=false;bus();out.gain.value=1}play('tap')}else if(k=='chat'){S.chat=!chats();play('tap')}else if(k=='vox'){play('tap');$('menu').hidden=true;$('vox').hidden=false;voices();return}else{S.look=((S.look||0)+1)%LOOKS.length;play('tap')}draw()}
 $('prev').onclick=()=>hop(-1);$('next').onclick=()=>hop(1);
 $('toHome').onclick=$('toHome2').onclick=()=>{play('tap');show('home')};$('toMap').onclick=()=>{play('tap');show('map')};$('toPlay').onclick=$('resume').onclick=()=>{play('tap');show('play')};
 $('more').onclick=()=>{play('tap');$('fresh').textContent='New puzzle';$('reset').textContent='Start again';sure=sureN=0;$('menu').hidden=false};$('shut').onclick=()=>$('menu').hidden=true;$('menu').onclick=e=>{if(e.target==$('menu'))$('menu').hidden=true};
-$('hear').hidden=!window.speechSynthesis;$('hear').onclick=()=>{const w=word(),u=new SpeechSynthesisUtterance(!done()&&$('riddle')?$('riddle').textContent.replace(/_+/g,'something'):w.c.replace(/_+/g,'something')+`. ${w.w.length} letters.`);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)};
+$('hear').hidden=!window.speechSynthesis;$('hear').onclick=()=>{const w=word(),t=!done()&&$('riddle')?$('riddle').textContent:w.c+`. ${w.w.length} letters.`;speak('c',t,true)};
 let sure=0,sureN=0;
 function fresh(){delete S.g[S.p];delete S.a[S.p];S.n[S.p]=(S.n[S.p]||1)+1;open(S.p);show('play');greet()}
 $('fresh').onclick=()=>{if(Object.keys(G()).length&&!sureN){sureN=1;return $('fresh').textContent='Sure? Tap again'}fresh()};
