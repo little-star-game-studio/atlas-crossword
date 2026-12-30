@@ -160,8 +160,14 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 #bubble .row{justify-content:flex-end}#bubble .row button{font-size:19px;padding:4px 20px}
 #cast{display:flex;justify-content:space-between;align-items:end;height:clamp(76px,25vh,270px);padding:0 4%}
 #cast>div{height:100%;transition:transform .2s;transform-origin:50% 100%}#cast .who{height:100%;width:auto}#cast>div:not(.talking){transform:scale(.84)}
-#vox{position:fixed;inset:0;z-index:8;background:#35185c99;display:grid;place-items:center;padding:16px}#vox>div{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:26px;padding:18px;width:min(560px,100%);max-height:100%;overflow:auto;display:grid;gap:14px}
-.vrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:#f3ecff;border-radius:20px;padding:12px}.vrow .who{height:104px;width:86px}.vrow b{display:block;font-size:21px;line-height:1.1}.vrow span{display:block;margin-bottom:8px}.vrow .row{flex-wrap:nowrap;gap:8px}.vrow .row button{padding:3px 12px}
+#nform{display:grid;gap:12px;justify-items:center;width:min(420px,100%)}#nick{font:800 26px "Baloo 2",sans-serif;color:var(--ink);text-align:center;width:100%;border:3px solid var(--ink);border-radius:20px;padding:6px 12px;background:#fff}#nform .row{justify-content:center}
+@media(max-height:480px) and (max-width:560px){#tale.naming:not(.mini){grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:6px}#tale.naming:not(.mini) :is(.tbar,#stage,#bubble){grid-area:auto}#tale.naming :is(#cast,label,#bubble b){display:none}#tale.naming #bubble p{font-size:18px}#tale.naming #nform{gap:8px}}
+.tbar{flex-wrap:wrap;gap:8px}.tbar button[hidden]{display:none}#tale:not(.mini) #skip{margin-left:auto}
+#turn{order:3;flex:1 0 100%;position:relative;overflow:hidden;text-align:center;font-weight:800;font-size:19px;background:#fff;border:3px solid var(--ink);border-radius:99px;padding:3px 14px 7px}#turn[hidden]{display:none}#turn i{position:absolute;left:0;bottom:0;height:5px;background:var(--pink);transition:width .4s}#turn.you{background:var(--sun)}
+#tale.cover :is(.tbar,#bubble,#cast){display:none}#tale.cover{grid-template:minmax(0,1fr)/minmax(0,560px)}#tale.cover #stage{gap:16px}#tale.cover p{font-size:clamp(20px,3.4vw,26px);font-weight:700;line-height:1.2;text-wrap:balance}#tale.cover .ck{font-weight:800;font-size:clamp(34px,8vw,56px);line-height:1}#tale.cover .duo{display:flex;gap:24px;justify-content:center}#tale.cover .duo svg{height:min(30vh,230px);width:auto}#tale.cover .row{justify-content:center}
+.pick [data-t]{animation:pick 1.2s ease-in-out infinite alternate}.pick [data-t]:nth-child(even){animation-delay:.6s}@keyframes pick{to{transform:translateY(-6px) rotate(1deg)}}@media(prefers-reduced-motion:reduce){.pick [data-t]{animation:none;outline:4px solid var(--sun)}}
+@media(max-height:620px) and (orientation:portrait){#tale:not(.mini):not(.cover) #cast{height:100px}#tale:not(.mini) #bubble{padding:8px 14px 10px;gap:4px}#tale:not(.mini) #bubble p{font-size:18px}#stage{gap:8px}#stage .clue{font-size:18px;padding:3px 14px}#stage .big{height:min(26vh,150px)}}
+@media(orientation:landscape) and (max-height:480px){#turn{order:0;flex:1 1 0;font-size:17px;white-space:nowrap}#tale.cover:not(.mini) #stage{grid-area:auto;gap:8px}#tale.cover:not(.mini){grid-template:minmax(0,1fr)/minmax(0,640px);justify-content:center}}
 /* Balloons */
 #fun{background:linear-gradient(#7cc8ff,#d5c2ff 60%,#ffd3ea)}
 #fun .tbar{position:relative;z-index:3}#count{font-weight:800;font-size:24px;background:#fff;border:3px solid var(--ink);border-radius:99px;padding:3px 18px}
@@ -193,9 +199,8 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 <svg id="map" role="img" aria-label="World map. Solved names appear on it, and countries can be coloured when the crossword is finished"><rect data-p="sea" x="-600" y="-400" width="1200" height="800"/><g id="land"></g><g id="names"></g></svg>
 <div id="tools"><div class="row" id="zoom"></div><button id="resume" class="go">Back to my crossword</button>
 <div id="studio"><div id="paints"></div><div class="row"><button id="unpaint">Undo</button><button id="rest">Colour the rest</button><button id="wipe">Clear</button></div></div></div></section>
-<div id="menu" role="dialog" aria-label="Menu" hidden><div><div class="row"><button id="shut" class="go">Back to game</button><button id="fresh">New puzzle</button><button id="reset">Start again</button></div><div class="row set"></div><div id="lists"></div></div></div>
-<div id="msg" role="status"></div><div id="tale" role="dialog" aria-label="Atlas and Mini Cruci" hidden><div class="tbar"><button id="voice"></button><button id="skip">Skip</button></div><div id="stage"></div><div id="bubble"></div><div id="cast"></div></div>
-<div id="vox" role="dialog" aria-label="Choose voices" hidden><div><h2>Choose their voices</h2><p>Tap the arrows to try another voice.</p><div id="vlist" style="display:grid;gap:12px"></div><button id="voxok" class="go">Done</button></div></div>
+<div id="menu" role="dialog" aria-label="Menu" hidden><div><div class="row"><button id="shut" class="go">Back to game</button><button id="fresh">Next game</button><button id="reset">Start again</button></div><div class="row set"></div><div id="lists"></div></div></div>
+<div id="msg" role="status"></div><div id="tale" role="dialog" aria-label="Atlas and Mini Cruci" hidden><div class="tbar"><button id="voice"></button><button id="pause">Pause</button><div id="turn" role="status"></div><button id="skip">Skip</button></div><div id="stage"></div><div id="bubble"></div><div id="cast"></div></div>
 <div id="fun" role="dialog" aria-label="Pop the balloons" hidden><div id="sky"></div><div class="tbar"><span id="count"></span><button id="unfun">Skip</button></div><div id="crew"></div></div>
 <div id="party" aria-hidden="true"></div>
 <script>
@@ -571,13 +576,211 @@ ADRIATIC|____ Sea: it lies between Italy and Croatia
 YELLOW|____ Sea: between China and Korea, the colour of a banana
 BERING|____ Sea: it lies between Russia and Alaska
 TASMAN|____ Sea: it lies between Australia and New Zealand`.split('\n').map(l=>l.split('|'));
-const tag=(t,l)=>l.map(([w,c])=>[w,t+': '+c]),MIX=[tag('Country',POOL[0][1]),[...tag('City',POOL[1][1]),...tag('In India',POOL[2][1].filter(o=>!POOL[1][1].some(q=>q[0]==o[0])))],tag('Wild place',POOL[3][1]),SEAS];
+// More words: group, then word, clue, pictures, riddle and place. The first lists are kept so that puzzles already begun still open.
+const FIRST=POOL.map(p=>[...p[1]]);let grp=0;`#0
+ARGENTINA|The tango dance comes from here|💃⚽🥩|Messi's home! People here love football, and dancing the tango.|-35,-65
+BELGIUM|Famous for chocolates and waffles|🧇🍫🍟|Yummy waffles, fancy chocolates, and the home of Tintin!|50.6,4.6
+CHILE|A long, thin country beside the Andes|🏔️🌶️🏜️|It is long and skinny like a noodle, and sounds like a spicy pepper!|-33,-71
+COLOMBIA|This country in South America is famous for coffee and emeralds|☕💚🦋|Shakira was born here! It grows coffee and has shiny green emeralds.|4,-73
+DENMARK|LEGO was invented here|🧱🧜‍♀️🚲|Home of LEGO bricks, and of The Little Mermaid story!|56,9.5
+ETHIOPIA|This country in Africa is where coffee was first found|☕🏃⛰️|A story says dancing goats discovered coffee here!|9,39.5
+FINLAND|Santa's village is in the north of this country|🎅🦌🧖|Say hello to Santa, and then warm up in a sauna!|64,26
+FIJI|An island country in the South Pacific, with only four letters|🏝️🥥🐠|Sunny islands, coconuts and a tiny name. Three of them have dots!|-17.8,178
+GHANA|A West African country that grows lots of cocoa|🍫🥁⭐|Its flag has a black star, and its cocoa beans become chocolate!|8,-1.2
+HUNGARY|Budapest is its capital|🧩🍲🎻|The Rubik's Cube was invented here. The name sounds like you need a snack!|47,19.5
+INDONESIA|Komodo dragons live in this country of many islands|🦎🌋🏝️|Real dragons live here! Well, very big lizards. Bali is here too.|-2,118
+IRELAND|A green island famous for shamrocks and leprechauns|☘️🌈🎻|Follow the rainbow to find a leprechaun and a pot of gold!|53.2,-8
+MALAYSIA|The Petronas Twin Towers are here|🏙️🌴🦧|Two very tall twin towers are joined by a bridge in the sky here!|4,102
+MALDIVES|Tiny, flat islands in the Indian Ocean, south-west of India|🏝️🐠🤿|You can sleep in a little house standing on the blue sea!|3.2,73.2
+MONGOLIA|People here live in round tents and ride horses|🐎⛺🦅|Ride a horse across the grass, and sleep in a round tent called a ger.|46.5,104
+MOROCCO|This country in North Africa has the city of Marrakesh|🕌🐪🍲|Get lost in a colourful market, and then ride a camel in the sand!|32,-6
+NIGERIA|More people live here than in any other African country|🥁🎬⚽|It has the most people in Africa, and it makes lots of movies!|9.5,8
+PAKISTAN|Its capital is Islamabad|🏏⛰️🥭|India's neighbour, which also loves cricket and mangoes!|30,69.5
+POLAND|The scientist Marie Curie was born here|🔬🥟🏰|Marie Curie was born here. Its dumplings are called pierogi!|52,19
+PORTUGAL|The country next to Spain, whose capital is Lisbon|⚽🥧🌊|Ronaldo's home! Explorers sailed from here to India.|39.6,-8
+SWEDEN|Pippi Longstocking and ABBA come from here|👧🎤🛋️|Home of Pippi Longstocking, and the shop with meatballs and furniture!|62,15
+SWITZERLAND|Famous for watches, chocolate and the Alps|⌚🍫🎿|Heidi's home! Snowy mountains, cowbells and yummy chocolate.|46.8,8.2
+TANZANIA|Mount Kilimanjaro is in this country|🏔️🦁🦓|Africa's tallest mountain is here, with lions and zebras close by!|-6.5,35
+UGANDA|Mountain gorillas live in the misty forests here|🦍🌳🌧️|Climb through a misty forest here to meet a gorilla family!|1.3,32.3
+UKRAINE|Its flag is blue and yellow|🌻🥚💙|Its flag looks like blue sky over a yellow field of sunflowers.|49,31
+VIETNAM|This country in Asia is shaped like the letter S|🍜🛵🏮|Slurp a bowl of noodle soup called pho in this S-shaped country!|16,107.5
+ZAMBIA|It shares Victoria Falls with Zimbabwe|🌊🌈🐘|A giant waterfall roars at its edge. Its name starts with Z!|-14,27.5
+NAMIBIA|A very old desert meets the sea in this African country|🏜️🌊🦏|Giant orange sand dunes roll right down to the sea here!|-22,17
+AUSTRIA|Mozart was born here|🎼🎹⛷️|Mozart's home! Do not mix it up with the land of kangaroos!|47.5,14
+NETHERLANDS|The land of windmills and tulips|🌷🚲🧀|Windmills, tulips, wooden shoes and lots and lots of bicycles!|52.2,5.5
+ECUADOR|The Galapagos Islands belong to this country|🐢🌎🍌|It is named after the line around the middle of the Earth!|-1.5,-78.5
+#1
+AUCKLAND|The biggest city in New Zealand|⛵🥝🌋|New Zealand's biggest city is called the City of Sails.|-36.8,174.8
+BUDAPEST|Hungary's capital, on the river Danube|♨️🌉🏰|Two old towns, Buda and Pest, joined up to make one city!|47.5,19
+BRUSSELS|The capital of Belgium|🥬🍟🧇|A little green vegetable is named after this city. Eat your sprouts!|50.85,4.35
+CASABLANCA|A big city in Morocco whose name means white house|🏠🤍🕌|In Spanish, its name means white house!|33.6,-7.6
+COLOMBO|The biggest city in Sri Lanka|🫖🐘🏏|Sip some tea by the sea in Sri Lanka's biggest city.|6.9,79.9
+COPENHAGEN|The statue of the Little Mermaid is here|🧜‍♀️🚲🎡|A small mermaid sits on a rock in this city, looking out to sea.|55.7,12.6
+DUBLIN|The capital of Ireland|☘️🎻📚|Everybody wears green here on Saint Patrick's Day!|53.35,-6.26
+FLORENCE|An Italian city full of art, where you can see Michelangelo's David|🎨🖌️🍨|A dream city for painters! It is also a girl's name.|43.8,11.25
+GENEVA|A Swiss city by a lake, with a very tall fountain|⛲⌚🍫|A giant fountain shoots water high above the lake in this Swiss city.|46.2,6.15
+HANOI|The capital of Vietnam|🍜🛵🎭|Watch puppets dance on water in this capital, and dodge the scooters!|21,105.8
+HELSINKI|The capital of Finland|🧖❄️⛸️|Finland's capital. In winter, even the sea here can freeze!|60.2,24.9
+JAKARTA|A giant city on the island of Java|🏙️🚗🍛|Millions of people live in this city on the island of Java.|-6.2,106.8
+LIMA|The capital of Peru|🫘🦙🌊|Peru's capital has the same name as a bean!|-12,-77
+MANILA|The capital of the Philippines|🌅🚌🥭|Colourful buses called jeepneys zoom around this capital!|14.6,121
+MELBOURNE|An Australian city famous for its big tennis tournament|🎾🚋☕|Tennis stars fly to this Australian city every January.|-37.8,145
+MILAN|Italy's fashion city|👗👠🍝|Models walk the catwalk in this stylish Italian city!|45.5,9.2
+MUNICH|A big city in the south of Germany|🥨🚗⚽|Giant pretzels! And BMW cars are made in this German city.|48.1,11.6
+OSAKA|A Japanese city famous for street food|🐙🏯🍢|Try octopus balls called takoyaki in this Japanese food city!|34.7,135.5
+OSLO|The capital of Norway, with only four letters|⛷️🛶🏅|Norway's capital gives out the Nobel Peace Prize. Only four letters!|59.9,10.75
+PRAGUE|This Czech city has a very old, very clever clock|🕰️🏰🌉|Little figures come out of a very old clock here every hour!|50.1,14.4
+SHANGHAI|The biggest city in China|🏙️🥟🚄|China's biggest city has a super fast train that floats on magnets!|31.2,121.5
+STOCKHOLM|Sweden's capital, built on many islands|🏝️👑⛴️|Sweden's capital is spread over fourteen islands!|59.3,18.1
+TORONTO|The CN Tower stands in this Canadian city|🗼🏒🍁|Canada's biggest city has a tower with a glass floor. Don't look down!|43.7,-79.4
+VANCOUVER|A city in the west of Canada, between mountains and the sea|🌲🏔️🐋|You can ski and swim in the sea on the same day in this Canadian city!|49.3,-123.1
+WARSAW|The capital of Poland|🎹🧜‍♀️🥟|Poland's capital has a mermaid with a sword as its symbol!|52.2,21
+ZURICH|The biggest city in Switzerland|💰🍫⌚|Switzerland's biggest city starts with the last letter of the alphabet.|47.4,8.5
+MIAMI|A sunny beach city in Florida|🏖️🌴🕶️|Palm trees, pink sunsets and beach parties in Florida!|25.8,-80.2
+BOSTON|An American city where people threw tea into the harbour|🫖🚢🦆|Long ago, angry people threw boxes and boxes of tea into the sea here!|42.36,-71.06
+DHAKA|The capital of Bangladesh|🛺🐟🌧️|Thousands of painted rickshaws ring their bells in this capital.|23.8,90.4
+#2
+BHOPAL|The capital of Madhya Pradesh, called the City of Lakes|🏞️🕌🐅|Madhya Pradesh's capital has big lakes right in the middle!|23.26,77.4
+BIHAR|The Buddha found wisdom under a tree in this state|🌳🧘📚|The Buddha sat under a special tree in this state.|25.6,85.5
+COIMBATORE|A Tamil Nadu city famous for making cotton cloth|🧵👕🏭|Lots of cotton is spun into cloth in this Tamil Nadu city.|11,77
+CHANDIGARH|One city that is the capital of both Punjab and Haryana|🪨🌹🏛️|It has a magical garden with statues made from broken plates!|30.7,76.8
+DEHRADUN|The capital of Uttarakhand|⛰️🏫🍚|Many famous boarding schools are in this city near the hills.|30.3,78
+GANGTOK|The capital of Sikkim|🏔️🚡🍜|Ride a cable car over Sikkim's capital, and eat hot momos!|27.3,88.6
+HAMPI|Old stone temples and a stone chariot stand here in Karnataka|🛕🪨🛞|A chariot made of stone stands among giant boulders here!|15.3,76.5
+HARIDWAR|People float little lamps on the Ganga here|🪔🌊🛕|Hundreds of tiny lamps float down the Ganga here every evening.|29.95,78.16
+INDORE|Often named the cleanest city in India|🧹🥣✨|It wins prizes for being clean, and it loves poha for breakfast!|22.7,75.86
+JAISALMER|The golden city in the Thar Desert|🏰🐪🌅|A golden fort that looks like a giant sandcastle! Camels wait outside.|26.9,70.9
+KANPUR|A city on the Ganga that is famous for leather|👞🐄🏭|This Uttar Pradesh city makes lots of leather shoes and bags.|26.45,80.3
+KARNATAKA|Bengaluru is the capital of this state|🐘☕🛕|Masala dosa, Mysuru Palace and coffee hills are all in this state!|14.5,75.7
+KOCHI|A port city in Kerala with big Chinese fishing nets|🎣🚢🌴|Giant fishing nets dip into the sea in this Kerala city.|9.95,76.26
+KONARK|The Sun Temple in Odisha is here|☀️🛞🛕|A temple built like a giant chariot for the Sun, with stone wheels!|19.9,86.1
+MANALI|A snowy hill town in Himachal Pradesh|⛷️🏔️❄️|Build a snowman in this hill town in Himachal!|32.24,77.19
+MANIPUR|A lake with floating islands is in this north-east state|🦌🏝️💃|Dancing deer live on a floating park in this state!|24.7,93.9
+NAGALAND|The Hornbill Festival is held in this state|🪶🥁🎉|A big festival here is named after a bird with a huge beak!|26,94.5
+NAINITAL|A hill town in Uttarakhand around a lake|🛶⛰️🌲|Row a boat on a lake shaped like an eye in this hill town.|29.4,79.46
+OOTY|A hill town in Tamil Nadu with a little toy train|🚂🍫🌲|Take the toy train up to this cool hill town. It starts with double O!|11.4,76.7
+PUNE|A big Maharashtra city full of colleges|🎓🏰🚲|Mumbai's neighbour is full of students. It has only four letters!|18.5,73.86
+PUDUCHERRY|Once a French town, on the coast near Tamil Nadu|🥐🏖️💛|Yellow houses, French street names and croissants by the Indian sea!|11.9,79.8
+RISHIKESH|People come here to do yoga beside the Ganga|🧘🛶🌉|The yoga town! Walk over a swinging bridge or go rafting.|30.1,78.3
+SURAT|A Gujarat city where diamonds are cut|💎🧵✨|Most of the world's diamonds are cut and polished in this city!|21.2,72.8
+TRIPURA|Its capital is Agartala|🏯🎋🌿|This small state is almost wrapped up by Bangladesh.|23.8,91.3
+UTTARAKHAND|The river Ganga begins in this mountain state|🏔️🌊🐅|This long name belongs to the state where the Ganga is born.|30,79.3
+MIZORAM|Its capital is Aizawl|🎋💃⛰️|Dancers here hop in and out of clapping bamboo sticks!|23.3,92.8
+RANCHI|The capital of Jharkhand, and the home town of MS Dhoni|🏏🌊🌳|Dhoni learned to hit big sixes in this city of waterfalls!|23.35,85.33
+WAYANAD|Green hills in Kerala with coffee, spices and elephants|🐘☕🌿|Elephants walk past coffee and spice farms in these Kerala hills.|11.7,76.1
+#3
+KILIMANJARO|The tallest mountain in Africa|🏔️🐘❄️|It has snow on top, even though it is near the equator!|-3.07,37.35
+MISSISSIPPI|A long American river with four letter S's in its name|🚢🎷🐊|Can you spell it? Four S's, four I's and two P's!|32.3,-91
+NIAGARA|Giant waterfalls between Canada and the USA|🌊🌈🧥|Put on a raincoat! The boat here goes right up to the waterfalls.|43.1,-79.1
+KALAHARI|A desert in southern Africa where meerkats live|🏜️🦡☀️|Meerkats stand up tall to look around this African desert.|-23,22
+RHINE|This river flows past many castles in Germany|🏰🚢🍇|Sail past castle after castle on this German river.|50.5,7.6
+YANGTZE|The longest river in Asia|🐉🚢🌉|China's longest river. It starts with Y!|30.5,112
+CONGO|This river flows through Africa's biggest rainforest|🌳🦍🛶|This mighty African river sounds like a drum you play with your hands!|-2,18
+ZAMBEZI|This African river tumbles over Victoria Falls|🌊🦛🌈|Hippos swim in this river before it crashes over Victoria Falls.|-16,30
+EUPHRATES|A river of ancient Mesopotamia, beside the Tigris|📜🏺🌾|People wrote on clay tablets long ago beside this river.|34.5,41
+TIGRIS|Baghdad stands on this river|🐯🧞🏺|Its name sounds like a big stripy cat! It flows through Baghdad.|33.5,44.5
+MEKONG|This river flows through Laos, Cambodia and Vietnam|🛶🍉🐟|People sell fruit from boats at floating markets on this river!|15,105.5
+YAMUNA|The Taj Mahal stands beside this river|🕌🌊🦚|This river sees the Taj Mahal every single day!|27,78.2
+GODAVARI|The longest river in south India|🌊🛕🌾|It is so long that people call it the Ganga of the south.|18.8,79
+KAVERI|This river flows from Karnataka through Tamil Nadu|🌾☕🌊|It begins in the coffee hills of Coorg, and waters the rice fields.|11.3,78
+NARMADA|This river flows west past white marble cliffs|🚣🤍🗿|Boats float between marble cliffs on this river. A giant statue is beside it!|22.3,76
+BRAHMAPUTRA|This big river flows through Assam|🦏🏝️🫖|It flows from Tibet to Assam, past rhinos and tea gardens.|26.5,92.5
+PYRENEES|Mountains between France and Spain|⛰️🚴🐻|Cyclists puff up these mountains between France and Spain!|42.7,0.5
+ROCKIES|Big mountains in North America|🏔️🐻🎿|Grizzly bears live in these mountains, and the name sounds full of stones!|44,-111
+URALS|Mountains in Russia between Europe and Asia|⛰️🇷🇺💎|These Russian mountains are the wall between Europe and Asia.|60,59.5
+ATACAMA|A very dry desert in Chile|🏜️🔭⭐|It hardly ever rains here, so it is perfect for looking at stars!|-24,-69.2
+SERENGETI|Wide grassland where millions of wildebeest travel|🦁🦓🌾|Just like The Lion King! Millions of animals march across this grassland.|-2.3,34.8
+GALAPAGOS|Islands where giant tortoises live|🐢🦎🏝️|Giant tortoises, and birds with bright blue feet, live on these islands!|-0.7,-90.5
+BALI|A small Indonesian island with temples and beaches|🏝️🛕🐒|Cheeky monkeys and pretty temples on an island with four letters.|-8.4,115.2
+HAWAII|American islands with surfers and volcanoes|🏄🌺🌋|Say "Aloha!" Dance the hula and surf the waves here.|20.8,-156.3
+SICILY|The big island that Italy's boot seems to kick|🥾🍋🌋|Italy looks like a boot, and this island is the ball!|37.6,14.1
+KRAKATOA|A volcano in Indonesia with a super loud eruption in 1883|🌋💥👂|Ka-boom! People heard this volcano thousands of kilometres away.|-6.1,105.4
+EVERGLADES|A huge wetland in Florida, full of alligators|🐊🌿🚤|Zoom over the wet grass in a fan boat. Watch out for alligators!|25.5,-80.8
+BORNEO|A huge island where orangutans live|🦧🌳🌧️|Orangutans swing through the rainforest on this giant island.|1,114
+TASMANIA|An island in the south of Australia with a famous little devil|😈🏝️🐾|A little black animal called a devil lives on this island. It screams!|-42,146.6
+DENALI|The tallest mountain in North America|🏔️🐻❄️|This snowy giant stands in Alaska, among the bears.|63.1,-151
+#4
+OSTRICH|The biggest bird in the world, but it cannot fly|🥚🏃🪶|I am a bird, but I run instead of flying. My eggs are huge!|-28,22
+CHEETAH|The fastest animal on land|💨🐾🏁|Ready, steady, gone! I have spots, and I win every race.|-2,36
+LION|The big cat with a mane|👑🦁🌾|I am called the king of the jungle, but I live on the grass!|-8,33
+LEOPARD|A spotted big cat that naps in trees|🐆🌳😴|I have spots, I climb trees, and I am no good at hide and seek!|8,80.5
+HIPPO|A huge animal that loves to stay in the river|🦛💦😮|I spend all day in the water, and I have a really giant yawn!|-14,31
+RHINO|A big grey animal with a horn on its nose|🦏🌿🛡️|I am like a grey tank with a horn on my nose. Find me in Assam!|26.6,93.4
+WALRUS|A sea animal with a moustache and two long tusks|🦷🧊🥸|I have long teeth and a big moustache, and I lie on the ice!|78,20
+REINDEER|They pull Santa's sleigh|🦌🎅🛷|I work one night a year. My friend has a red nose!|67,24
+WOLF|It looks like a big dog, and howls at night|🐺🌕🌲|Awoooo! I tried to blow down the three little pigs' houses.|45,-110
+BEAVER|It builds dams with sticks and big teeth|🪵🦫🏗️|I chew down trees with my teeth, and build dams across rivers!|52,-78
+RACCOON|It looks as if it is wearing a black mask|🦝🗑️🌙|I look like a little robber, and I love your dustbin!|39,-84
+BISON|A huge, hairy animal of the American plains|🦬🌾💨|I look like a cow in a giant woolly coat!|44,-103
+TOUCAN|A rainforest bird with a giant colourful beak|🌈🐦🍓|My beak is as bright as a paint box, and almost as big as me!|-4,-60
+ANACONDA|One of the biggest snakes in the world|🐍🤗💦|I am a super long snake, and my hugs are far too tight!|-16,-57
+PIRANHA|A river fish with very sharp teeth|🐟🦷😬|I am a small fish with a scary smile. Keep your toes out!|-6,-64
+ARMADILLO|It has its own armour, and some kinds roll into a ball|🛡️⚽🐾|I carry my own armour, and some of my family roll into a ball!|31,-99
+IGUANA|A lizard with spikes along its back|🦎🌴☀️|I look like a tiny dragon, and I love to lie in the sun.|15,-88
+TORTOISE|A slow animal that carries its house on its back|🐢🏠🏆|Slow and steady wins the race! Just ask the hare.|-9.4,46.3
+PLATYPUS|It has a beak like a duck, but it is not a bird|🦆🥚🦫|A duck's beak, a beaver's tail, and I lay eggs. What am I?|-33,150
+EMU|A big Australian bird that cannot fly, with three letters|🪶🏃🥚|I am tall and feathery. I run fast in Australia, and I have three letters!|-27,122
+WOMBAT|A chubby Australian animal that digs burrows|🟫💩🕳️|I am round and furry, and my poo is shaped like cubes. Really!|-42,146.5
+MEERKAT|A small animal that stands up to keep watch|👀🏜️🧍|I stand up on two legs and look around. Timon is one of us!|-25,21
+CHIMPANZEE|A very clever ape that uses sticks as tools|🍌🧠🌳|I am one of your closest animal cousins, and I use sticks to catch termites!|0,16
+ORANGUTAN|An orange ape that lives in the trees of Asia|🦧🧡🌳|I have long orange hair, and I make a new bed in the trees every night.|1,114
+COBRA|A snake that spreads its hood|🐍👑😮|When I am cross, I stand up and open my hood. Hisss!|20,77
+MONGOOSE|A quick little animal that can fight a snake|🐾🐍⚡|I am small, but I am not scared of snakes. Rikki-Tikki-Tavi is one of us!|13,77
+FLAMINGO|A pink bird that stands on one leg|💗🦩🦐|I am pink because of my food, and I stand on one leg!|-0.4,36
+FALCON|The fastest bird, when it dives|🦅💨👀|I dive faster than a race car! The birds had better watch out.|24,54
+FOX|An orange animal with a bushy tail, known for being sly|🦊🍇🌙|I have a bushy orange tail, and I could not reach the sour grapes!|52,-1
+HEDGEHOG|A little animal covered in spikes|🦔🍂⚽|I roll into a spiky ball when I am scared. Sonic is one of us!|48,8
+CROCODILE|A big reptile with a long mouth and lots of teeth|🐊🦷💧|I float like a log. Never smile back at me!|-12.5,132
+HYENA|An animal that sounds as if it is laughing|😂🐾🌙|Ha ha ha! I sound as if somebody told me a joke.|-19,23
+#5
+MOUNTAIN|Very high land, bigger than a hill|⛰️🧗❄️|I am very, very tall, and I often wear a hat of snow.
+HILL|Raised land, smaller than a mountain|🌄🪣👧|Jack and Jill went up me to get some water!
+CLIFF|A steep wall of rock, often beside the sea|🪨🌊😱|I am a steep, rocky drop. Stay away from the edge!
+CAVE|A dark, hollow place in rock, where bats sleep|🦇🔦🐻|Bats and bears sleep in me. Bring a torch!
+WATERFALL|A river pouring over a high edge|💦🌈🏞️|I am a river that jumps off a cliff!
+FOREST|A big area full of trees|🌲🌳🐿️|Red Riding Hood walked through me. I am full of trees!
+PENINSULA|Land with water on three sides|🗺️🌊👉|I am nearly an island, but one side of me is joined to land. South India is part of one!
+DELTA|The place where a river splits up and meets the sea|🔺🌾🌊|I am a triangle of mud where a river ends. The Sundarbans is one!
+LAGOON|Calm, shallow water cut off from the sea by sand or coral|🏝️💙🐠|I am a calm blue pool beside the sea. Mermaids would love me!
+REEF|Colourful coral under the sea|🪸🐠🤿|Nemo lives in me! I am built by tiny coral animals.
+BAY|A place where the sea curves into the land|🌊⛵🏖️|The sea takes a big bite out of the land, and makes me. Bengal has a huge one!
+COAST|The land beside the sea|🏖️🌊🦀|I am where the land and the sea hold hands.
+HARBOUR|A safe place where ships rest|⚓🚢🛟|Ships come to me to rest, away from the big waves.
+BRIDGE|It helps you cross over a river|🌉🚗🎵|London's one is falling down in the song!
+CANAL|A river made by people, for boats|🚤🏘️🛠️|I look like a river, but people dug me. Venice has many of me!
+COUNTRY|India is one, and Japan is one|🗺️🏳️👑|I have my own flag, and an atlas has nearly two hundred of me!
+CITY|A very big town|🏙️🚦🚕|I have tall buildings, traffic jams and only four letters.
+VILLAGE|A small place with few houses, often near farms|🏡🐄🌾|I am much smaller than a town. My morning alarm is a rooster!
+FLAG|A piece of cloth with a country's colours|🏳️🎨💨|I dance in the wind, and I wear my country's colours.
+LEGEND|The box on a map that tells you what its signs mean|🔑🗺️📖|I explain the little pictures on a map. I am also a very old story!
+SCALE|It tells you how far things really are on a map|📏🗺️🐟|I turn centimetres on a map into real kilometres. Fish have me too!
+ATLAS|A book full of maps|📚🗺️🌍|I am a book of maps, and also your round friend with the hat!
+POLE|There is a North one and a South one|🐧🧊🎅|I am at the very top or the very bottom of the world. Brrr!
+TROPIC|One of two lines on a globe: Cancer or Capricorn|☀️🌴📏|I am a line near the hot part of the world. One of me crosses India!
+LATITUDE|Lines that tell you how far north or south you are|↕️🌐📏|I am a set of lines that go around the globe like belts.
+LONGITUDE|Lines that run from the North Pole to the South Pole|🌐↔️🍊|I am a set of long lines from pole to pole, like the pieces of an orange.
+SWAMP|Wet, muddy land with trees and plants|🐊🟢🐸|I am muddy and squelchy, and Shrek lives in me!
+OASIS|A place with water in the middle of a desert|🌴💧🐪|Thirsty camels are so happy to see me in the desert!
+STREAM|A small, narrow river|💧🐟🪨|I am a baby river. You could jump over me!
+PLATEAU|High land that is flat on top|🏔️🟰🪑|I am high like a mountain, but flat like a table.
+CANYON|A deep valley with steep, rocky sides|🏜️🪨🦅|A river cut me very deep into the rock. The Grand one is in America!
+PORT|A town where ships load and unload|🚢📦⚓|Big ships bring boxes to me from all over the world.
+SUMMIT|The very top of a mountain|🚩🏔️🧗|Climbers put their flag on me and shout "Hooray!"`.split('\n').forEach(l=>{if(l[0]=='#')return grp=+l[1];const [w,c,e,h,at]=l.split('|');POOL[grp][1].push([w,c]);HINT[w]=[e,h];if(at)AT[w]=at.split(',').map(Number)});
+const tag=(t,l)=>l.map(([w,c])=>[w,t+': '+c]),MIX=[tag('Country',POOL[0][1]),[...tag('City',POOL[1][1]),...tag('In India',POOL[2][1].filter(o=>!POOL[1][1].some(q=>q[0]==o[0])))],tag('Wild place',POOL[3][1]),SEAS],MIX0=[tag('Country',FIRST[0]),[...tag('City',FIRST[1]),...tag('In India',FIRST[2].filter(o=>!FIRST[1].some(q=>q[0]==o[0])))],tag('Wild place',FIRST[3]),SEAS];
 POOL.push(['Mix everything',MIX.flat(),MIX]);
 const MINE=POOL.length,sets=()=>S.custom.length?[...POOL,['My puzzle',S.custom]]:POOL;
 const MIXED=MINE-1;
-function deal(p){if(p==MINE)return layout(S.custom);let best;S.n[p]??=1;
+const pick=(p,ws)=>ws.map(w=>POOL[p][1].find(o=>o[0]==w)).filter(Boolean);
+// Each game takes words this player has not had yet. When a group runs out, it starts again, leaving out the last game's words.
+function deal(p){if(p==MINE)return layout(S.custom);S.w??={};S.seen??={};S.n[p]??=1;if(S.w[p])return layout(pick(p,S.w[p]));
+  if(Object.keys(S.g[p]||{}).length){const l=deal0(p);S.w[p]=l.from;S.seen[p]=[...l.from];return l}
+  const groups=POOL[p][2]||[POOL[p][1]],n=groups.length>1?2:8,last=S.last?.[p]||[];let seen=S.seen[p]||[],best,from;
+  for(const g of groups)if(g.filter(o=>!seen.includes(o[0])).length<n)seen=seen.filter(w=>last.includes(w)||!g.some(o=>o[0]==w));
+  for(let t=0;t<14;t++){const list=groups.flatMap(g=>g.filter(o=>!seen.includes(o[0])).map(o=>[Math.random(),o]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(o=>o[1])),l=layout(list);if(!best||l.left.length<best.left.length)best=l,from=list.map(o=>o[0]);if(!l.left.length)break}
+  S.w[p]=from;(S.last??={})[p]=best.words.map(o=>o.w);S.seen[p]=[...seen,...S.last[p]];return best}
+function deal0(p){let best;
   for(let t=0;t<6;t++){let x=(S.n[p]*7919+p*101+t*1307)%2147483646+1;const rnd=()=>(x=x*16807%2147483647)/2147483647;for(let i=0;i<9;i++)rnd();
-    const some=(l,n)=>l.map(o=>[rnd(),o]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(o=>o[1]),l=layout(POOL[p][2]?POOL[p][2].flatMap(g=>some(g,2)):some(POOL[p][1],8));if(!best||l.left.length<best.left.length)best=l;if(!l.left.length)break}
+    const some=(l,n)=>l.map(o=>[rnd(),o]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(o=>o[1]),ls=p==MIXED?MIX0.flatMap(g=>some(g,2)):some(FIRST[p],8),l=layout(ls);l.from=ls.map(o=>o[0]);if(!best||l.left.length<best.left.length)best=l;if(!l.left.length)break}
   return best}
 const G=()=>S.g[S.p]??={},A=()=>S.a[S.p]??={};
 const solved=o=>o.k.every(k=>G()[k]==L.cells[k]);
@@ -663,11 +866,13 @@ const CRUCI=(c='')=>`<svg class="who ${c}" viewBox="0 0 130 158" aria-hidden="tr
 <g class="wave">${limb('M83 86Q102 84 108 68','#d99a6c')}<path d="M103 66L115 34L123 37L111 69L104 74Z" fill="#ffe066"/><path d="M115 34L117 28Q122 27 125 31L123 37Z" fill="#ff6fb5"/></g><path d="M48 78H82L102 122Q65 134 28 122Z" fill="#ff6fb5"/>${dress}
 <path d="M38 50Q38 26 65 26Q92 26 92 50Q92 76 65 78Q38 76 38 50Z" fill="#d99a6c"/>${eyes(53,77,54,7.5)}<g fill="#ff8f8f" stroke="none"><circle cx="45" cy="65" r="4"/><circle cx="85" cy="65" r="4"/></g><path class="mouth" d="M56 65H74Q73 74 65 74Q57 74 56 65Z" fill="#c2345f"/>
 <path d="M36 50Q34 18 65 18Q96 18 94 50Q84 46 80 34Q64 46 36 50Z" fill="#3b2352"/><path d="M80 34Q84 46 94 50Q96 28 82 21Z" fill="#b48cff"/><g fill="#ff6fb5"><circle cx="42" cy="28" r="5"/><circle cx="88" cy="28" r="5"/></g></svg>`;
-const NAME={a:'Atlas',c:'Mini Cruci'},team=()=>S.team||'superstar';
+const NAME={a:'Atlas',get c(){return S.name||'Mini Cruci'}},fill=t=>t.replaceAll('{n}',NAME.c),team=()=>S.team||'superstar';
 // Every line is [who, words]. A third part is something to do before moving on, or answers she can choose from.
-const INTRO=[['a','Hiii! I am Atlas! I am fully round, and I carry the whole world on my tummy. No big deal, ya!'],['c','And I am Mini Cruci! See my dress? Real crossword! Please don\'t write on it, okay?'],['a','Ayyo, listen, listen! I sneezed, and all my place names fell off. Will you help us find them?'],
- ['c','Yesss! Super! Come, try this one. Just tap the letters that glow.','word'],['a','Look at you, so smart! And if a word is too tricky, tap our tiger.','tiger'],['c','He gives you a riddle, and then pictures. Such a sweetheart, no?'],
- ['a','Find all the words, and you get to paint me! Come on, tap my green bits!','paint'],['a','Hee hee! Stop it, ya! That tickles!'],['c','Wait, wait, best part! At the end, there are balloons! Pop, pop, pop!','pops'],['c','Too good! Okay, so what is our team called?',[['⭐ Star Squad','a','Star Squad! Ooh, I love it! So stylish, ya!','Star Squad'],['🐯 Tiger Team','c','Tiger Team! Roaaar! Sorry, sorry. I got excited.','Tiger Team']]],['a','Done! Chalo, let\'s go! Where shall we visit first?']];
+const HELLO=[['a','Hiii, you are back! Tell me, tell me, what do your friends call you?','name']],HEY=['a','{n}! Ooh, super name! It suits you, ya!'],
+ INTRO=[['a','Hello, Cruci! Welcome, welcome! I am Atlas, and I carry the whole world on my tummy!'],['c','Hiii, Atlas! See my dress? Real crossword! Please don\'t write on it, okay?'],['a','Ooh, I love it! So stylish! Tell me, what do your friends call you?','name'],
+ ['a','So, this is our game! I sneezed, and all my place names fell off. We have to find them!'],['c','Easy, ya! Read the clue and tap the letters. Try this one!','word'],['a','Look at you, so smart! If a word is too tricky, tap our tiger. He gives hints!','tiger'],
+ ['c','And when all the words are done, we get to paint! Tap Atlas!','paint'],['a','Hee hee! Stop it, ya! That tickles!'],['c','Wait, wait, best part! Balloons at the end! Pop, pop, pop!','pops'],['c','Too good! Okay, so what is our team called?',[['⭐ Star Squad','a','Star Squad! Ooh, I love it! So stylish, ya!','Star Squad'],['🐯 Tiger Team','c','Tiger Team! Roaaar! Sorry, sorry. I got excited.','Tiger Team']]],
+ ['a','That\'s it! Now you know everything. Pick a picture, and let\'s play!']];
 const START=[[[['a','Ayyo! My countries have gone missing again!'],['c','Whole countries? Atlas! Did you check your bag?'],['a','I am a globe, ya. Where will I keep a bag?']],[['c','Race you around the world, Atlas!'],['a','Hello? I AM the world. I win!'],['c','Not fair, ya!']]],
  [[['c','I am all packed! Sunglasses, snacks and nine pencils.'],['a','Nine pencils? Seriously?'],['c','What if there is a crossword emergency, no?']],[['a','You know, cities tickle at night. So many tiny lights!'],['c','So basically, you are a disco ball?'],['a','The best disco ball, ya!']]],
  [[['c','India! Can we stop for a masala dosa first? Please, please?'],['a','Words first, dosa next.'],['c','Okay, everybody, type fast!']],[['a','One city is pink, one is blue, and one is orange. Can you find them?'],['c','Wait, is this a crossword or my paint box?']]],
@@ -683,7 +888,7 @@ const MID=[[['c','Quick, quick question! Beach or snowy mountain?',[['🏖️ Be
  [['c','When we win, shall we sing or dance?',[['🎤 Sing','a','La la laaa! My best note is the high C. Get it? Sea!'],['💃 Dance','a','I know only one step. I spin!']]]],
  [['c','High five!'],['a','Slowly, ya! One push and I will roll away.']],
  [['a','Tell, tell! Which snack shall we pack?',[['🍕 Pizza','c','Pizza! Next stop, Italy!'],['🥭 Mango','c','Mango! Best idea ever! But I am not sharing.']]]],
- [['a','Psst! Who is your favourite? Me or Mini Cruci?'],['c','Atlas! You can\'t ask that, ya!'],['a','Okay, okay. But it is me, no?']],
+ [['a','Psst! Who is your favourite? Me or my best friend here?'],['c','Atlas! You can\'t ask that, ya!'],['a','Okay, okay. But it is me, no?']],
  [['c','Would you ride a camel or an elephant?',[['🐪 Camel','a','Hold on tight! It is like an auto on a bumpy road.'],['🐘 Elephant','a','Super choice! You get a free shower also!']]]],
  [['a','Did you hear my tummy just now?'],['c','Atlas! That was a volcano!']],
  [['c','I know a joke about a map.'],['a','Is it any good?'],['c','I think it is going somewhere!']],
@@ -702,26 +907,42 @@ function voiceOf(w){const l=cast(),mine=l.find(v=>v.voiceURI==S.who?.[w]);if(min
   // Two different Indian voices if the device has them. Otherwise they share one, at different pitches.
   const home=l.filter(v=>/IN$/.test(v.lang));return w=='a'?l[0]:home[1]||l[0]}
 // Each sentence gets its own lift, so that questions rise, surprises jump and asides drop.
-function speak(w,t,must){if(!must&&(S.mute||S.voice===false)||!window.speechSynthesis)return;speechSynthesis.cancel();const v=voiceOf(w),[P,R]=w=='a'?[1.12,1]:[1.27,1.07];
+// Every scripted line is a recording, kept in small packs that load when they are needed. Only home-made puzzles use the device's voice.
+let vid=0,src=null,talking=[];const VOX={},packs={},clips={};window.vox=p=>Object.assign(VOX,p);
+const pack=n=>packs[n]??=new Promise(ok=>{const e=document.createElement('script');e.src=`voice/${n}.js`;e.onload=()=>ok(1);e.onerror=()=>{delete packs[n];ok(0)};document.head.append(e)}),
+ packOf=o=>{const sea=/^_+ (Sea|Ocean):/.test(o.c);return HINT[(sea?'~':'')+o.w]&&(sea?'sea-':'w-')+o.w},wordPacks=()=>{pack('chat');L.words.map(packOf).forEach(n=>n&&pack(n))};
+const still=()=>{vid++;if(src){src.onended=null;try{src.stop()}catch(e){}src=null}window.speechSynthesis?.cancel()};
+async function speak(w,t,must,fin){still();if(!must&&(S.mute||S.voice===false))return;const id=vid,k=w+t;try{const c=bus();if(!VOX[k])await Promise.all(Object.values(packs));if(id!=vid)return;if(!VOX[k]){if(must)device(w,t);return}
+  const b=clips[k]??=await new Promise((ok,no)=>c.decodeAudioData(Uint8Array.from(atob(VOX[k]),x=>x.charCodeAt()).buffer,ok,no));if(id!=vid)return;src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.onended=()=>{if(id==vid){src=null;fin?.()}};src.start()}catch(e){}}
+function device(w,t,fin){if(!window.speechSynthesis)return;speechSynthesis.cancel();talking=[];t=fill(t);const v=voiceOf(w),[P,R]=w=='a'?[1.12,1]:[1.27,1.07];
   t=t.replace(/\b[A-Z]{2,}\b/g,x=>x.toLowerCase()).replace(/Hiii/,'Hi').replace(/Yesss/,'Yes').replace(/Roaaar/,'Roar').replace(/Wheee/,'Whee').replace(/laaa/,'laa').replace(/_+/g,'something');
-  (t.match(/[^.!?]+[.!?]*/g)||[t]).map(x=>x.trim()).filter(x=>/\w/.test(x)).forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x),q=/\?$/.test(x),e=/!$/.test(x),short=x.split(' ').length<4;
+  (t.match(/[^.!?]+[.!?]*/g)||[t]).map(x=>x.trim()).filter(x=>/\w/.test(x)).forEach((x,i,all)=>{const u=new SpeechSynthesisUtterance(x);talking.push(u);if(fin&&i==all.length-1)u.onend=fin;const q=/\?$/.test(x),e=/!$/.test(x),short=x.split(' ').length<4;
     if(v){u.voice=v;u.lang=v.lang}else u.lang='en-IN';u.pitch=Math.min(2,P+(q?.14:e?.12:-.04)+(short&&e?.1:0)+(i%2?.03:0));u.rate=R+(e&&!short?.06:0)-(short?.05:0)-(!q&&!e?.03:0);speechSynthesis.speak(u)})}
-const SAY={a:'Hi! I am Atlas. Ready to go around the world, ya?',c:'Hello! I am Mini Cruci. Shall we play? Super!'};
-function voices(){const l=cast();$('vlist').innerHTML=l.length?['a','c'].map(w=>{const v=voiceOf(w);return`<div class="vrow">${w=='a'?ATLAS():CRUCI()}<div><b>${NAME[w]}</b><span>${esc(v.name.replace(/\s*\(.*/,''))}${/IN$/.test(v.lang)?', Indian':''} (${l.indexOf(v)+1} of ${l.length})</span><div class="row"><button data-v="${w}-1" aria-label="Previous voice for ${NAME[w]}">◀</button><button data-v="${w}0" class="go">Listen</button><button data-v="${w}1" aria-label="Next voice for ${NAME[w]}">▶</button></div></div></div>`}).join(''):'<p>This device has no voices for web pages, so they will chat in words only.</p>'}
-function swap(d){const w=d[0],n=+d.slice(1),l=cast();if(n){S.who??={};S.who[w]=l[(l.indexOf(voiceOf(w))+n+l.length)%l.length].voiceURI;save();voices()}S.voice=true;if(S.mute)setting('sound');speak(w,SAY[w])}
-if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>{if(up('vox'))voices()})}
-function talk(l,after,mini=true){lines=l;li=0;then=after;$('tale').className=mini?'mini':'';$('tale').hidden=false;line()}
-function quit(){$('tale').hidden=true;window.speechSynthesis?.cancel();const f=then;then=null;f?.()}
-function line(){const [w,t,act]=lines[li],ask=Array.isArray(act),toy=!!act&&!ask;$('tale').classList.toggle('solo',act=='paint');
+// In the opening, each line moves on when it has been said, or when there has been time to read it.
+let flow=false,held=false,turn=0,tick;
+const TURN={name:'Your turn! Or keep it secret',word:'Your turn! Tap the letters',tiger:'Your turn! Tap the tiger',paint:'Your turn! Tap Atlas',pops:'Your turn! Pop the balloons'};
+const quietly=()=>{turn++;clearTimeout(tick);still()};
+function run(){quietly();const id=turn,[w,t,act]=lines[li],read=1300+fill(t).length*65,go=ms=>{if(id!=turn)return;clearTimeout(tick);tick=setTimeout(()=>{if(id==turn&&up('tale'))next(true)},ms)};if(held)return;
+  const loud=!S.mute&&S.voice!==false&&VOX[w+t];speak(w,t,false,act?null:()=>go(450));if(!act)go(loud?read*2+2500:read)}
+function hold(h){held=h;$('pause').textContent=h?'Play':'Pause';h?quietly():run()}
+function cover(){flow=true;$('tale').className='cover';$('tale').hidden=false;$('stage').onclick=null;$('stage').innerHTML=`<div class="ck">How to play</div><div class="duo">${ATLAS()}${CRUCI()}</div><p>Atlas and Mini Cruci will show you. It takes about a minute, and then the game starts!</p><div class="row"><button class="go" id="begin">▶ Start</button><button id="later">Skip to the game</button></div>`;$('begin').onclick=begin;$('later').onclick=()=>{then=ready;quit()}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&flow&&up('tale')&&!$('tale').classList.contains('cover'))hold(true)});
+function talk(l,after,mini=true){flow=!mini;held=false;$('pause').textContent='Pause';lines=l;li=0;then=after;$('tale').className=mini?'mini':'';$('tale').hidden=false;line()}
+function quit(){$('tale').hidden=true;quietly();flow=false;const f=then;then=null;f?.()}
+function line(){const [w,t,act]=lines[li],ask=Array.isArray(act),toy=!!act&&!ask;$('tale').classList.toggle('solo',act=='paint');$('tale').classList.toggle('naming',act=='name');
   $('cast').innerHTML=['a','c'].map(k=>`<div data-who="${k}" class="${k==w?'talking':''}">${k=='a'?ATLAS():CRUCI()}</div>`).join('');
-  $('bubble').className=w;$('bubble').innerHTML=`<b>${NAME[w]}</b><p>${esc(t)}</p><div class="row">${ask?act.map((o,i)=>`<button data-say="${i}" class="go">${o[0]}</button>`).join(''):toy?'':`<button data-say="next" class="go">${li==lines.length-1?"Let's go!":'Next'}</button>`}</div>`;
-  $('voice').hidden=!window.speechSynthesis;$('voice').textContent=S.voice===false?'Voices: off':'Voices: on';$('stage').innerHTML='';if(toy)TOY[act]();speak(w,t)}
-function next(){play('tap');li++;li<lines.length?line():quit()}
+  $('bubble').className=w;$('bubble').innerHTML=`<b>${NAME[w]}</b><p>${esc(fill(t))}</p><div class="row">${ask?act.map((o,i)=>`<button data-say="${i}" class="go">${o[0]}</button>`).join(''):toy||flow?'':`<button data-say="next" class="go">${li==lines.length-1?"Let's go!":'Next'}</button>`}</div>`;
+  $('voice').textContent=S.voice===false?'Voices: off':'Voices: on';$('stage').innerHTML='';if(toy)TOY[act]();$('pause').hidden=!flow||!!act;$('turn').hidden=!flow;$('turn').className=act?'you':'';$('turn').innerHTML=`<span>${ask?'👉 Your turn! Pick a team':toy?'👉 '+TURN[act]:'👀 How to play: just watch'}</span><i style="width:${Math.round((li+1)/lines.length*100)}%"></i>`;if(flow){if(act&&held)held=false;run()}else speak(w,t)}
+function next(auto){if(!auto)play('tap');li++;li<lines.length?line():quit()}
 function answer(i){const o=lines[li][2][i];if(o[3])S.team=o[3];lines=lines.toSpliced?lines.toSpliced(li+1,0,[o[1],o[2]]):[...lines.slice(0,li+1),[o[1],o[2]],...lines.slice(li+1)];save();next()}
 // The how-to-play toys. Each one moves the story on when it is finished.
 const won=()=>{const at=li;play('word');setTimeout(()=>{if(up('tale')&&li==at)next()},1100)};
 const balloon=(c,e,s='')=>`<button class="bal" data-pop style="${s}" aria-label="Balloon"><svg viewBox="0 0 80 116" aria-hidden="true"><path d="M40 92Q34 102 41 114" fill="none"/><path d="M40 4C14 4 6 26 10 46Q16 74 36 86L32 94H48L44 86Q64 74 70 46C74 26 66 4 40 4Z" fill="${c}"/><path d="M22 34Q22 20 34 15" fill="none" stroke="#fff" stroke-width="5"/></svg><span>${e}</span></button>`,PARTY=['#ff6fb5','#ffe066','#4fe0d6','#9fd8ff','#b9ec6a','#ffab73','#c9a2ff'];
+const clean=t=>t.replace(/[^\p{L}\p{M}' -]/gu,'').replace(/\s+/g,' ').trim().slice(0,14).trim(),hey=()=>{$('hi').textContent=S.name?`Hi ${S.name}! Where shall we go?`:'Where shall we go today?'};
 const TOY={
+  name(){$('stage').innerHTML=`<form id="nform"><label for="nick" class="clue">My friends call me</label><input id="nick" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Any fun name!"><div class="row"><button type="submit" class="go">Ta-da!</button><button type="button" id="noname">It's a secret!</button></div></form>`;$('stage').onclick=null;const i=$('nick');i.value=S.name||'';if(matchMedia('(hover:hover)').matches)i.focus();
+    const go=n=>{S.name=n;save();hey();i.blur();lines=[...lines.slice(0,li+1),n?HEY:['a','Ooh, a secret! I love secrets! Mini Cruci it is, ya!'],...lines.slice(li+1)];next()};
+    $('nform').onsubmit=e=>{e.preventDefault();const n=clean(i.value);if(n)go(n);else{play('oops');i.value='';i.focus()}};$('noname').onclick=()=>go('')},
   word(n=0){$('stage').innerHTML=`<div class="clue">It says meow!</div><div class="dt">${[...'CAT'].map((c,i)=>`<span class="${i<n?'ok':''}">${i<n?c:''}</span>`).join('')}</div><div class="dt">${[...'TCOA'].map(c=>`<button data-toy="${c}" class="${n<3&&c=='CAT'[n]?'tapme':''}">${c}</button>`).join('')}</div>`;
     $('stage').onclick=e=>{const c=e.target.closest('[data-toy]')?.dataset.toy;if(!c||n>2)return;if(c=='CAT'[n]){play('letter',n*2);TOY.word(n+1);if(n==2)won()}else play('oops')}},
   tiger(){$('stage').innerHTML=`<button class="cat tapme" aria-label="Tiger">${$('hint').querySelector('svg').outerHTML}</button>`;$('stage').onclick=e=>{if(!e.target.closest('.cat'))return;$('stage').onclick=null;$('stage').innerHTML='<div class="clue">It chases mice and naps all day.</div><div class="pics">🐱🥛🐭</div>';won()}},
@@ -732,21 +953,24 @@ let popped=()=>{};
 function burst(b){if(!b||b.classList.contains('popped'))return;b.classList.add('popped');play('pop');popped(b)}
 const split=t=>window.Intl?.Segmenter?[...new Intl.Segmenter().segment(t)].map(x=>x.segment):[...t].filter(c=>c.codePointAt()>8999&&c.codePointAt()!=65039);
 function balloons(){const pic=[...new Set(L.words.flatMap(o=>split(hintOf(o)[0])))].filter(Boolean),N=14;while(pic.length<N)pic.push('⭐','🎈','🎵','🎨');pic.sort(()=>Math.random()-.5);let n=0;
-  const crew=(t,end)=>{speak(end?'a':n%2?'c':'a',t);$('crew').innerHTML=`${ATLAS()}<div class="talking" role="status">${esc(t)}${end?'<span class="row"><button data-fun="paint" class="go">Paint the map</button></span>':''}</div>${CRUCI()}`;$('crew').className=end?'talking':'';$('count').textContent=`${n} of ${N}`};
+  const crew=(t,end)=>{speak(end?'a':n%2?'c':'a',t);$('crew').innerHTML=`${ATLAS()}<div class="talking" role="status">${esc(t)}${end?'<span class="row"><button data-fun="paint" class="go">Paint the map</button>'+(S.p==MINE?'':'<button data-fun="next">Next game</button>')+'</span>':''}</div>${CRUCI()}`;$('crew').className=end?'talking':'';$('count').textContent=`${n} of ${N}`};
   $('sky').innerHTML=Array.from({length:N},(_,i)=>balloon(PARTY[i%7],pic[i],`--x:${(i*37%82)}%;--t:${(8+Math.random()*4).toFixed(1)}s;--w:${(i*.45-(i<5?3:0)).toFixed(1)}s;--sway:${Math.random()*50-25|0}px;--y:${8+i*17%52}vh`)).join('');
   popped=()=>{n++;const s={1:'Pop! Ayyo, that one squeaked!',4:'Faster, faster! Come on, ya!',7:'Super! You are a balloon ninja!',11:'Just three more! Pop, pop, pop!'}[n];if(n==N){play('finish');party();crew(`We did it, ${team()}! Now come and paint me, ya!`,1)}else{$('count').textContent=`${n} of ${N}`;if(s)crew(s)}};
   $('fun').hidden=false;crew('Balloon time! Pop them all!')}
-function endFun(v){$('fun').hidden=true;$('sky').innerHTML='';popped=()=>{};show(v)}
-function greet(){if(!chats()||Object.keys(G()).length)return;const s=START[S.p]||START[7];S.si=(S.si||0)+1;talk(s[S.si%s.length])}
+function endFun(v){still();$('fun').hidden=true;$('sky').innerHTML='';popped=()=>{};show(v)}
+function greet(){wordPacks();if(!chats()||Object.keys(G()).length)return;const s=START[S.p]||START[7];S.si=(S.si||0)+1;talk(s[S.si%s.length])}
 function midway(){const n=L.words.filter(solved).length,t=L.words.length,h=Math.ceil(t/2);S.c??={};const k=S.p+':'+(S.n[S.p]||1);if(!chats()||done())return null;
   const stage=n>=t-2&&t>5?3:n>=h?2:n>=Math.max(1,h-2)&&t>5?1:0;if(!stage||(S.c[k]||0)>=stage)return null;S.c={[k]:stage};
   if(stage==2){S.hi=(S.hi||0)+1;return HALF[S.hi%HALF.length]}S.mi=(S.mi??-1)+1;return MID[S.mi%MID.length]}
 document.addEventListener('pointerdown',e=>burst(e.target.closest('[data-pop]')));
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pop],[data-say],[data-fun],[data-hi],[data-v]');if(!b)return;const d=b.dataset;if('pop' in d)burst(b);else if(d.say)d.say=='next'?next():answer(+d.say);else if(d.fun)endFun('map');
-  else{if(d.v)return swap(d.v);const l=d.hi=='a'?TICKLE:GIGGLE,t=l[(S.gi=(S.gi||0)+1)%l.length];play('tap');$('hi').textContent=t;document.querySelectorAll('[data-hi]').forEach(x=>x.classList.toggle('talking',x==b));speak(d.hi,t)}});
-$('skip').onclick=()=>{play('tap');quit()};$('voice').onclick=()=>{S.voice=S.voice===false;$('voice').textContent=S.voice?'Voices: on':'Voices: off';S.voice?speak(lines[li][0],lines[li][1]):speechSynthesis.cancel();save()};
-$('voxok').onclick=()=>{speechSynthesis?.cancel();$('vox').hidden=true};$('unfun').onclick=()=>endFun('map');$('howto').onclick=()=>{play('tap');intro()};
-function intro(){talk(INTRO,()=>{S.met=1;save()},false)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pop],[data-say],[data-fun],[data-hi]');if(!b)return;const d=b.dataset;if('pop' in d)burst(b);else if(d.say)d.say=='next'?next():answer(+d.say);else if(d.fun=='next'){endFun('play');fresh()}else if(d.fun)endFun('map');
+  else{const l=d.hi=='a'?TICKLE:GIGGLE,t=l[(S.gi=(S.gi||0)+1)%l.length];play('tap');$('hi').textContent=t;document.querySelectorAll('[data-hi]').forEach(x=>x.classList.toggle('talking',x==b));speak(d.hi,t)}});
+$('skip').onclick=()=>{play('tap');quit()};$('voice').onclick=()=>{S.voice=S.voice===false;$('voice').textContent=S.voice?'Voices: on':'Voices: off';if(flow)run();else S.voice?speak(lines[li][0],lines[li][1]):still();save()};$('pause').onclick=()=>hold(!held);$('bubble').onclick=e=>{if(flow&&!held&&!lines[li][2]&&!e.target.closest('button'))next()};
+$('unfun').onclick=()=>endFun('map');$('howto').onclick=begin;
+const ready=()=>{pack('chat');S.met=1;S.name??='';save();if(on()=='home'){document.body.classList.add('pick');$('hi').textContent=`Your turn${S.name?', '+S.name:''}! Tap a picture to start.`}};
+async function begin(){play('tap');bus();await Promise.race([pack('intro'),new Promise(ok=>setTimeout(ok,2500))]);intro()}
+function intro(){talk(INTRO,ready,false)}
+function hello(){talk(HELLO,()=>{S.name??='';save()},false)}
 document.querySelectorAll('[data-hi]').forEach(b=>b.innerHTML=b.dataset.hi=='a'?ATLAS():CRUCI());
 
 function open(p){pend=null;S.p=p;L=deal(p);const o=L.words.find(o=>!solved(o))||L.words[0];dir=o.d;cur=o.k.find(k=>!G()[k])||o.k[0];
@@ -758,11 +982,11 @@ function open(p){pend=null;S.p=p;L=deal(p);const o=L.words.find(o=>!solved(o))||
 function draw(){
   const w=word();dir=w.d;const end=done(),n=L.words.filter(solved).length;S.k??={};S.k[S.p]=[n,L.words.length];document.body.classList.toggle('done',end);
   const wrong=w.k.every(k=>G()[k])&&!solved(w)?w.k.filter(k=>G()[k]!=L.cells[k]):[];
-  $('tabs').innerHTML=sets().map((s,i)=>{const k=S.k[i];return`<button data-t="${i}">${icon(ICON[i]||ICON[7],'pic')}${s[0]}${k&&k[0]?`<small>${k[0]==k[1]?'All done!':k[0]+' of '+k[1]}</small>`:''}</button>`}).join('')+`<button data-t="new">${icon(ICON[8],'pic')}Make your own</button>`;
+  $('tabs').innerHTML=sets().map((s,i)=>{const k=S.k[i];return`<button data-t="${i}">${icon(ICON[i]||ICON[7],'pic')}${s[0]}${k&&k[0]?`<small>${k[0]==k[1]?(i==MINE?'All done!':`Play game ${(S.n[i]||1)+1}!`):k[0]+' of '+k[1]}</small>`:''}</button>`}).join('')+`<button data-t="new">${icon(ICON[8],'pic')}Make your own</button>`;
   document.querySelectorAll('#board button').forEach(b=>{const k=b.dataset.k,v=G()[k]||'';b.lastChild.textContent=v;b.className=k==cur&&!end?'cur':locked(k)?'ok':wrong.includes(k)?'bad':w.k.includes(k)?'word':'';const [r,c]=k.split(',');b.setAttribute('aria-label',`Row ${+r+1}, column ${+c+1}, ${v||'empty'}`)});
   $('ctext').textContent=`${w.n} ${w.d=='a'?'across':'down'}. ${w.c}`;
   $('slots').innerHTML=w.k.map((k,i)=>`<button data-k="${k}" data-s="1" class="${k==cur&&!end?'cur':locked(k)?'ok':wrong.includes(k)?'bad':''}" aria-label="Letter ${i+1}, ${G()[k]||'empty'}">${G()[k]||''}</button>`).join('');
-  if(end)sheet(`<div class="duo">${ATLAS()}${CRUCI()}</div><p class="big">You solved it all!</p><div class="row"><button data-h="pop" class="go">Pop the balloons!</button><button data-h="paint">Paint my map</button>`+(S.p==MINE?'':'<button data-h="fresh">New puzzle</button>')+'</div>');
+  if(end)sheet(`<div class="duo">${ATLAS()}${CRUCI()}</div><p class="big">You solved it all!</p><div class="row"><button data-h="pop" class="go">Pop the balloons!</button>`+(S.p==MINE?'':'<button data-h="fresh">Next game</button>')+`<button data-h="paint">Paint my map</button>`+'</div>');
   document.querySelectorAll('[data-w]').forEach(b=>{const o=L.words[b.dataset.w];b.className=(solved(o)?'ok ':'')+(o==w?'on':'')});
   tint();
   $('paints').innerHTML=COL.map(([n,c],i)=>`<button data-c="${i}" style="background:${c}" aria-label="Paint ${n}" aria-pressed="${i==S.col}"></button>`).join('');
@@ -770,7 +994,7 @@ function draw(){
   const got=L.words.filter(solved),off=got.filter(o=>!spot(o.w)).map(o=>nice(o.w));
   $('drops').textContent=(end?'Pick a colour, then tap a country or the sea.':`Find ${L.words.length-got.length} more to unlock the paints!`)+(off.length?` Not on this map: ${off.join(', ')}.`:'');view();
   $('fresh').hidden=S.p==MINE;
-  const lk=LOOKS[S.look]||LOOKS[0];document.documentElement.dataset.look=lk[0];document.querySelectorAll('.set').forEach(e=>e.innerHTML=[['sound',S.mute?'Sound: off':'Sound: on',!S.mute],['music',S.music?'Music: on':'Music: off',!!S.music],['look','Look: '+lk[1],false],['chat',chats()?'Chats: on':'Chats: off',chats()],['vox','Choose voices',false]].map(([k,t,o])=>`<button data-set="${k}" aria-pressed="${o}">${t}</button>`).join(''));
+  const lk=LOOKS[S.look]||LOOKS[0];document.documentElement.dataset.look=lk[0];document.querySelectorAll('.set').forEach(e=>e.innerHTML=[['sound',S.mute?'Sound: off':'Sound: on',!S.mute],['music',S.music?'Music: on':'Music: off',!!S.music],['look','Look: '+lk[1],false],['chat',chats()?'Chats: on':'Chats: off',chats()]].map(([k,t,o])=>`<button data-set="${k}" aria-pressed="${o}">${t}</button>`).join(''));
   $('stars').innerHTML=L.words.map((o,i)=>icon(STAR,i<got.length?'on':'')).join('');$('stars').setAttribute('aria-label',`${got.length} of ${L.words.length} words found`);fit();save()}
 function type(ch){if(done())return;shut();
   const w=word(),i=w.k.indexOf(cur);if(!locked(cur)){const before=L.words.filter(solved);G()[cur]=ch;play('letter',i);say('');
@@ -792,12 +1016,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-h],[data-s
   else if(d.set)setting(d.set);
   else if(d.k){shut();if(d.k==cur&&!d.s&&at(cur,'a')&&at(cur,'d'))dir=dir=='a'?'d':'a';cur=d.k;play('tap');draw()}
   else if(d.l)d.l=='back'?back():type(d.l);
-  else if(d.t){play('tap');if(d.t=='new')maker();else{open(+d.t);show('play');greet()}}
+  else if(d.t){play('tap');if(d.t=='new')maker();else{open(+d.t);if(done()&&S.p!=MINE)fresh();else{show('play');greet()}}}
   else if(d.w){const o=L.words[d.w];dir=o.d;cur=o.k.find(k=>!G()[k])||o.k[0];shut();show('play');play('tap')}
   else if(d.c){S.col=+d.c;play('letter',S.col);draw()}
   else if(d.z){zoom=d.z;play('tap');draw()}
   else if(d.p&&done())paint(d.p)});
-document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey||on()!='play'||!$('menu').hidden||up('tale')||up('fun')||up('vox'))return;
+document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey||on()!='play'||!$('menu').hidden||up('tale')||up('fun'))return;
   if(/^[a-z]$/i.test(e.key))type(e.key.toUpperCase());else if(e.key=='Backspace'){e.preventDefault();back()}
   else{const m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!m)return;e.preventDefault();const [r,c]=cur.split(',').map(Number),k=(r+m[0])+','+(c+m[1]);if(L.cells[k]){cur=k;dir=m[0]?'d':'a';draw()}}});
 $('unpaint').onclick=()=>{const l=undone.pop();if(!l)return $('drops').textContent='Nothing to undo.';if(Array.isArray(l[0]))S.a[S.p]=l[0][0];else if(l[1])A()[l[0]]=l[1];else delete A()[l[0]];play('erase');tint();save();$('drops').textContent='Undone.'};
@@ -805,13 +1029,13 @@ $('rest').onclick=()=>{play('magic');const sea=A().sea||'#7fd0ff',land=COL.slice
 $('wipe').onclick=()=>{undone.push([[{...A()}]]);S.a[S.p]={};tint();save()};
 function letter(){let w=word();if(done())return;if(solved(w)){w=L.words.find(o=>!solved(o));dir=w.d}cur=w.k.find(k=>G()[k]!=L.cells[k]);type(L.cells[cur])}
 $('hint').onclick=()=>{if(done())return;play('tap');help(false)};
-function setting(k){if(k=='sound'){S.mute=!S.mute;if(out)out.gain.value=S.mute?0:1;if(S.mute)window.speechSynthesis?.cancel();play('word')}else if(k=='music'){S.music=!S.music;if(S.music){S.mute=false;bus();out.gain.value=1}play('tap')}else if(k=='chat'){S.chat=!chats();play('tap')}else if(k=='vox'){play('tap');$('menu').hidden=true;$('vox').hidden=false;voices();return}else{S.look=((S.look||0)+1)%LOOKS.length;play('tap')}draw()}
+function setting(k){if(k=='sound'){S.mute=!S.mute;if(out)out.gain.value=S.mute?0:1;if(S.mute)still();play('word')}else if(k=='music'){S.music=!S.music;if(S.music){S.mute=false;bus();out.gain.value=1}play('tap')}else if(k=='chat'){S.chat=!chats();play('tap')}else{S.look=((S.look||0)+1)%LOOKS.length;play('tap')}draw()}
 $('prev').onclick=()=>hop(-1);$('next').onclick=()=>hop(1);
 $('toHome').onclick=$('toHome2').onclick=()=>{play('tap');show('home')};$('toMap').onclick=()=>{play('tap');show('map')};$('toPlay').onclick=$('resume').onclick=()=>{play('tap');show('play')};
-$('more').onclick=()=>{play('tap');$('fresh').textContent='New puzzle';$('reset').textContent='Start again';sure=sureN=0;$('menu').hidden=false};$('shut').onclick=()=>$('menu').hidden=true;$('menu').onclick=e=>{if(e.target==$('menu'))$('menu').hidden=true};
-$('hear').hidden=!window.speechSynthesis;$('hear').onclick=()=>{const w=word(),t=!done()&&$('riddle')?$('riddle').textContent:w.c+`. ${w.w.length} letters.`;speak('c',t,true)};
+$('more').onclick=()=>{play('tap');$('fresh').textContent='Next game';$('reset').textContent='Start again';sure=sureN=0;$('menu').hidden=false};$('shut').onclick=()=>$('menu').hidden=true;$('menu').onclick=e=>{if(e.target==$('menu'))$('menu').hidden=true};
+$('hear').onclick=()=>{const w=word(),t=!done()&&$('riddle')?$('riddle').textContent:w.c+`. ${w.w.length} letters.`;speak('c',t.replace(/^(Country|City|In India|Wild place): /,''),true)};
 let sure=0,sureN=0;
-function fresh(){delete S.g[S.p];delete S.a[S.p];S.n[S.p]=(S.n[S.p]||1)+1;open(S.p);show('play');greet()}
+function fresh(){delete S.g[S.p];delete S.w?.[S.p];S.n[S.p]=(S.n[S.p]||1)+1;open(S.p);show('play');greet()}
 $('fresh').onclick=()=>{if(Object.keys(G()).length&&!sureN){sureN=1;return $('fresh').textContent='Sure? Tap again'}fresh()};
 $('reset').onclick=()=>{if(!sure){sure=1;return $('reset').textContent='Sure? Tap again'}delete S.g[S.p];delete S.a[S.p];open(S.p);show('play')};
 $('rows').addEventListener('input',e=>{const t=e.target;S.draft??=[];(S.draft[t.dataset.i]??=['',''])[t.dataset.j]=t.value;save()});
@@ -820,7 +1044,7 @@ $('go').onclick=()=>{const seen=new Set,l=(S.draft||[]).filter(Boolean).map(([w,
   if(l.length<3)return $('mmsg').textContent='Add at least 3 different words, each with a clue.';
   if(layout(l).words.length<3)return $('mmsg').textContent='These words do not share enough letters. Try changing one.';
   $('mmsg').textContent='';S.custom=l;delete S.g[MINE];delete S.a[MINE];open(MINE);show('play');greet()};
-function start(d){try{Object.assign(S,JSON.parse(localStorage.getItem('atlaswords')||'{}'))}catch(e){}if(d&&d.g)Object.assign(S,d);if(!S.v){for(const o of [S.g,S.a])if(o[6]){o[7]=o[6];delete o[6]}if(S.p==6)S.p=7;S.v=2}if(S.v<3){S.a={};S.v=3}if(!COL[S.col])S.col=0;if(!sets()[S.p])S.p=0;open(S.p);if(!S.met)intro()}
+function start(d){try{Object.assign(S,JSON.parse(localStorage.getItem('atlaswords')||'{}'))}catch(e){}if(d&&d.g)Object.assign(S,d);if(!S.v){for(const o of [S.g,S.a])if(o[6]){o[7]=o[6];delete o[6]}if(S.p==6)S.p=7;S.v=2}if(S.v<3){S.a={};S.v=3}if(!COL[S.col])S.col=0;if(!sets()[S.p])S.p=0;open(S.p);hey();pack(S.met?'chat':'intro');if(S.met&&S.name===undefined)pack('intro');document.addEventListener('click',e=>{if(e.target.closest('[data-t]')){document.body.classList.remove('pick');hey()}});if(!S.met)cover();else if(S.name===undefined)hello()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 const watch=new ResizeObserver(()=>L&&view());watch.observe($('map'));new ResizeObserver(fit).observe($('field'));
 

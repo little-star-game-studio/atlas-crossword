@@ -6,7 +6,11 @@ A geography crossword game for children. Solve the clues, watch each name appear
 
 ## How it plays
 
-Atlas, a silly globe, and Mini Cruci, a girl in a crossword dress, open with a short story that teaches the game by playing it. They chat now and then during a puzzle, and every chat can be skipped or turned off. They speak with the device's own voices, female Indian English first where there is one, and players can choose others. A tiger gives riddles and picture hints. Each puzzle ends with balloons to pop and a map to paint.
+Atlas, a silly globe, and Mini Cruci, a girl in a crossword dress, open with a short story that teaches the game by playing it. They chat now and then during a puzzle, and every chat can be skipped or turned off. The opening plays by itself and says when to watch and when to tap.
+
+Every category has at least six games before a word comes back. The game remembers, on the player's own device, which words they have had.
+
+The voices are computer-made recordings in `voice/`, created with [Goonj](https://huggingface.co/BH-Builds/goonj-1-82M) (Apache 2.0). Puzzles that players make themselves are read by the device's own voice. A tiger gives riddles and picture hints. Each puzzle ends with balloons to pop and a map to paint.
 
 The crossword, clue and keyboard always fit on one screen, on phones and tablets, upright or sideways.
 
