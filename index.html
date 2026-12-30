@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Atlas crossword</title>
 <meta name="claude:search" content="A children's geography crossword game with a world map. Pick countries, cities, India, rivers and peaks, animals, map words or a mix with oceans and seas. Each solved name appears at its place on the map, and finishing the crossword unlocks colours for painting the countries and the sea. New puzzles on demand, hints, sound and a maker for your own crossword. Sticker-book look in lilac, pink, aqua and yellow, with a tiger guide, sounds and optional music.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Solve the clues, watch the names pop up on the map, then paint the whole world! Free to play.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Little Star Game Studio">
@@ -17,104 +17,184 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:light;--ink:#35185c;--text:#35185c;--bg:#d5c2ff;--blob:#c6adff;--pink:#ff6fb5;--aqua:#4fe0d6;--sun:#ffe066;--peach:#ffab73;--sky:#7cc8ff;--lime:#b9ec6a;--paper:#fff}
+:root{color-scheme:light;--ink:#35185c;--text:#35185c;--bg:#d5c2ff;--blob:#c6adff;--pink:#ff6fb5;--aqua:#4fe0d6;--sun:#ffe066;--peach:#ffab73;--sky:#7cc8ff;--lime:#b9ec6a}
 :root[data-look=mint]{--bg:#a6f0de;--blob:#8be5d0}
 :root[data-look=show]{--bg:#3a1c7d;--blob:#4b2a99;--text:#fff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--text);font:500 17px/1.4 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:500 17px/1.3 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--blob);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Cpath d='M58 22l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3ZM150 176h62a19 19 0 0 0 0-38 29 29 0 0 0-55-6 22 22 0 0 0-7 44ZM60 176l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2ZM206 30a16 16 0 1 0 .1 0Z'/%3E%3C/svg%3E");-webkit-mask:var(--m) 0 0/300px;mask:var(--m) 0 0/300px}
-main,header{max-width:1120px;margin:auto;padding:16px}
-header{padding-bottom:0}
-h1{font-size:clamp(36px,7vw,58px);line-height:1;margin:0;font-weight:800;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink)}
-h2{font-size:22px;line-height:1.1;margin:0 0 6px}
-p{margin:0}
+[hidden]{display:none!important}
+h1{font-size:clamp(38px,8vw,68px);line-height:1;margin:0;font-weight:800;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink)}
+h2{font-size:22px;line-height:1.1;margin:0 0 6px}p{margin:0}
 button,input{font:inherit;color:var(--ink)}
-button{border:2.5px solid var(--ink);border-radius:16px;min-height:46px;padding:3px 14px;background:#fff;font-weight:700;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
-button:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+button{border:2.5px solid var(--ink);border-radius:16px;min-height:46px;padding:3px 14px;background:#fff;font-weight:700;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 0 var(--ink);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 :focus-visible{outline:4px solid var(--sky);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.top{justify-content:space-between;gap:14px 20px}
-.top p{font-weight:700;margin-top:12px}
-#set button{min-height:44px;font-size:15px;padding:2px 12px}
-#set [aria-pressed=true]{background:var(--sun)}
-#tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:10px;margin-top:18px}
-#tabs button{--c:var(--pink);background:#fff;padding:7px 4px 5px;font-size:14px;line-height:1.1;display:grid;justify-items:center;align-content:start;gap:4px}
-#tabs svg{width:38px;height:38px;fill:var(--c);stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.go{background:var(--sun)}
+.ico{display:block;width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+/* One screen at a time */
+.screen{display:none}
+[data-view=home] #home,[data-view=make] #make{display:block}
+#home,#make{max-width:980px;margin:auto;padding:20px 16px 32px}
+[data-view=play] #play,[data-view=map] #atlas{display:grid}
+[data-view=play],[data-view=map]{overflow:hidden;position:fixed;inset:0;height:100vh;height:100dvh}
+#play,#atlas{height:100%;padding:8px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:8px}
+/* Choose */
+#home header p{font-weight:700;font-size:19px;margin:12px 0 18px}
+#tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+#tabs button{--c:var(--pink);background:var(--c);border-width:3px;border-radius:24px;box-shadow:0 6px 0 var(--ink);padding:14px 8px 12px;font-size:19px;font-weight:800;line-height:1.1;display:grid;justify-items:center;align-content:center;gap:8px;min-height:148px}
+#tabs svg.pic{width:62px;height:62px;fill:#fff;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#tabs small{font-size:15px;font-weight:700;background:#fff;border-radius:99px;padding:1px 12px}
 #tabs button:nth-child(5n+2){--c:var(--sky)}#tabs button:nth-child(5n+3){--c:var(--peach)}#tabs button:nth-child(5n+4){--c:var(--aqua)}#tabs button:nth-child(5n){--c:var(--lime)}
-#tabs [aria-pressed=true]{background:var(--c);transform:translateY(4px);box-shadow:0 0 0 var(--ink)}#tabs [aria-pressed=true] svg{fill:#fff}
-#play{display:grid;gap:22px;grid-template:"art" "game" "lists"/minmax(0,1fr)}#art{grid-area:art}#game{grid-area:game}#lists{grid-area:lists}
-#board{display:grid;gap:4px;margin:auto;width:100%}
-#board button{min-height:0;aspect-ratio:1;padding:0;border-width:2px;border-radius:9px;position:relative;font-size:clamp(17px,3.2vw,27px);font-weight:800;line-height:1;box-shadow:0 2px 0 var(--ink)}
+#how{margin-top:22px}.set{margin-top:12px}.set [aria-pressed=true]{background:var(--sun)}
+/* Play */
+#play{grid-template:"bar" auto "field" minmax(0,1fr) "panel" auto/minmax(0,1fr)}
+.bar{grid-area:bar;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.ic{width:54px;min-height:48px;padding:2px;display:grid;justify-items:center;align-content:center;font-size:12px;line-height:1;box-shadow:0 3px 0 var(--ink)}
+.ic .ico{width:24px;height:24px}
+#stars{display:flex;justify-content:center}#stars svg{flex:0 1 32px;height:auto;fill:#fff;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}#stars .on{fill:var(--sun)}
+#field{grid-area:field;display:grid;overflow:auto;place-items:safe center;padding:3px}
+#board{display:grid;gap:var(--g,3px);margin:auto}
+#board>*{width:var(--s);height:var(--s)}
+#board button{min-height:0;padding:0;border-width:2px;border-radius:24%;position:relative;font-size:calc(var(--s)*.6);font-weight:800;line-height:1;box-shadow:none}
 #board button:active{transform:none}
-#board .word{background:#ffd3ea}
-#board .ok{background:var(--aqua)}
-#board .cur{background:var(--sun);box-shadow:0 0 0 3px var(--pink)}
-#board i{position:absolute;top:2px;left:3px;font:700 clamp(9px,1.5vw,12px)/1 "Baloo 2",sans-serif}
-#board .pop{animation:pop .22s}#board .win{animation:win .5s both}
-@keyframes pop{40%{transform:scale(1.18)}}
-@keyframes win{40%{transform:translateY(-10px) rotate(-6deg);background:var(--sun)}}
-#clue{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pink);color:var(--ink);border:2.5px solid var(--ink);border-radius:18px;padding:9px 10px 9px 16px;margin:16px 0 12px;font-weight:700;font-size:18px;line-height:1.25;min-height:70px}
-#hear{font-size:15px;padding:2px 12px}
-#talk{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:12px}
-#tiger{overflow:visible;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-#tiger .f{display:none}#tiger[data-mood=calm] .calm,#tiger[data-mood=yay] .yay,#tiger[data-mood=hmm] .hmm{display:inline}
-#tiger[data-mood=yay]{animation:hop .45s 2}#tiger[data-mood=hmm]{animation:tilt .5s}
-@keyframes hop{50%{transform:translateY(-12px) rotate(5deg)}}@keyframes tilt{50%{transform:rotate(-10deg)}}
-#msg{position:relative;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:18px;padding:9px 14px;font-weight:700;min-height:62px;display:flex;align-items:center;line-height:1.25}
-#msg::before{content:"";position:absolute;left:-10px;top:50%;width:16px;height:16px;background:#fff;border:solid var(--ink);border-width:0 0 2.5px 2.5px;transform:translateY(-50%) rotate(45deg)}
-#keys{display:grid;gap:8px}
-#keys div{display:flex;gap:5px;justify-content:center}
-#keys button{flex:1 1 0;max-width:52px;padding:0;min-height:46px;border-radius:12px;font-size:20px}
+#board .word{background:#ffb8dc}#board .ok{background:var(--aqua)}#board .bad{background:var(--peach)}
+#board .cur{background:var(--sun);box-shadow:0 0 0 3px var(--pink);z-index:1}
+#board i{position:absolute;top:1px;left:3px;font:700 max(8px,calc(var(--s)*.25))/1 "Baloo 2",sans-serif}
+#panel{grid-area:panel;width:100%;max-width:680px;margin:auto;display:grid;gap:8px}
+#clue{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+#ctext{display:flex;align-items:center;min-height:58px;background:var(--pink);color:var(--ink);border:2.5px solid var(--ink);border-radius:18px;padding:5px 12px;font-weight:700;font-size:clamp(16px,2.5vw,21px);line-height:1.15}
+#hint{width:62px;height:62px;padding:3px 2px 2px;background:var(--sun);display:grid;justify-items:center;align-content:center;font-size:13px;line-height:1}
+#hint svg{width:40px;height:40px;overflow:visible;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+#hear{width:48px;min-height:58px;padding:0;display:grid;place-items:center}
+#strip{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center}
+#strip>button{padding:0;display:grid;place-items:center;min-height:44px}
+#slots{display:flex;gap:3px;justify-content:center}
+#slots button{flex:0 1 48px;min-height:0;height:44px;padding:0;border-radius:10px;font-size:clamp(20px,5vw,30px);font-weight:800;line-height:1;box-shadow:none}
+#slots button:active{transform:none}
+#slots .cur{background:var(--sun);box-shadow:0 0 0 3px var(--pink)}#slots .ok{background:var(--aqua)}#slots .bad{background:var(--peach);animation:tilt .4s}
+#pad{position:relative}
+#keys{display:grid;gap:6px}#keys div{display:flex;gap:4px;justify-content:center}
+#keys button{flex:1 1 0;max-width:62px;padding:0;min-height:0;height:clamp(40px,6.6vh,62px);border-radius:12px;font-size:clamp(20px,3vw,26px);box-shadow:0 3px 0 var(--ink)}
+#keys button:active{background:var(--sun)}
 #keys div:nth-child(1) button{background:#ffd3ea}#keys div:nth-child(2) button{background:#fff0b0}#keys div:nth-child(3) button{background:#c3f5f0}
-#keys button.wide{flex:1.7 1 0;max-width:84px;font-size:16px;background:var(--peach)}
-#acts{margin-top:16px}#hint{background:var(--sun)}#fresh{background:var(--aqua)}
-#map{display:block;width:100%;height:auto;max-height:74vh;border:3px solid var(--ink);border-radius:22px;background:#a5e4ff}
-#map [data-p]{fill:#fff7df}#map [data-p=sea]{fill:#a5e4ff}
+#keys div button.wide:nth-child(n){flex:1.7 1 0;max-width:100px;font-size:16px;background:var(--peach)}
+#sheet{position:absolute;inset:auto 0 0;min-height:100%;z-index:3;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:10px 12px 12px;display:grid;gap:8px;align-content:center;justify-items:center;text-align:center;box-shadow:0 5px 0 var(--ink);animation:up .22s}
+#sheet p{font-size:clamp(18px,2.7vw,23px);font-weight:700;line-height:1.2;text-wrap:balance}
+#sheet .big{font-size:clamp(24px,4vw,32px);font-weight:800}
+.pics{font-size:clamp(34px,6vw,50px);line-height:1.1;letter-spacing:8px;margin-right:-8px}
+#sheet .row{justify-content:center;gap:8px}#sheet .row button{font-size:16px;padding:3px 12px}
+.card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:center;width:100%}
+.card svg{display:block;width:100%;height:132px;border:2.5px solid var(--ink);border-radius:16px;background:#a5e4ff}
+.card .new{fill:var(--pink)}.card>div{display:grid;gap:8px;justify-items:center}
+#msg{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:8;width:max-content;max-width:min(92vw,520px);background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:8px 18px;font-weight:700;text-align:center;box-shadow:0 4px 0 var(--ink)}
+#msg:empty{display:none}
+/* Paint */
+#atlas{grid-template:"bar" auto "map" minmax(0,1fr) "tools" auto/minmax(0,1fr)}
+#atlas .bar{grid-template-columns:auto minmax(0,1fr) auto}#drops{font-weight:700;text-align:center;line-height:1.15}
+#map{grid-area:map;display:block;width:100%;height:100%;border:3px solid var(--ink);border-radius:22px;background:#a5e4ff}
+#tools{grid-area:tools;display:grid;gap:8px;justify-items:center}
+[data-p]{fill:#fff7df}[data-p=sea]{fill:#a5e4ff}
 #land{stroke:var(--ink);stroke-width:.7;stroke-linejoin:round}#land *{vector-effect:non-scaling-stroke;fill-rule:evenodd}#land g path{stroke-width:1.4}#land .in{stroke:none}
 .done #map [data-p]{cursor:pointer}
 #names{pointer-events:none}#names text{font-weight:800;fill:var(--ink);stroke:#fff;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
-#stars{display:flex;gap:4px;margin:12px 0 2px}#stars svg{width:30px;height:30px;fill:#fff;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}#stars .on{fill:var(--sun)}#stars .new{animation:hop .5s}
-#drops{font-weight:700}
-#zoom{margin:8px 0;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:4px 4px 10px;scrollbar-width:thin}
-#zoom button{flex:none;font-size:15px;padding:2px 12px;min-height:44px}#zoom [aria-pressed=true]{background:var(--sky)}
-#studio{display:none}.done #studio{display:block}.done #keys,.done #clue,.done #hint{display:none}
-#paints{margin:14px 0 18px;gap:12px}
-#paints button{width:48px;min-height:48px;padding:0;border-radius:50%}
-#paints [aria-pressed=true]{transform:translateY(-5px) scale(1.12);box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ink)}
-#lists{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));align-content:start}
-#lists section{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:20px;padding:12px 10px}
-#lists h2{padding-left:8px}
-#lists button{display:block;width:100%;text-align:left;background:none;border:0;box-shadow:none;border-radius:12px;font-weight:500;font-size:16px;line-height:1.25;padding:6px 8px}
-#lists button.ok{color:#08705f;text-decoration:line-through;text-decoration-thickness:2px}
-#lists button.on{background:#ffd3ea}
-#maker{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:22px;padding:18px;margin-bottom:20px}
+#zoom{gap:8px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:3px 3px 8px;scrollbar-width:none}
+#zoom button{flex:none;font-size:15px;padding:2px 12px;min-height:44px;box-shadow:0 3px 0 var(--ink)}#zoom [aria-pressed=true]{background:var(--sky)}
+#studio{display:none}.done #studio{display:grid;gap:10px;justify-items:center}.done #resume{display:none}
+#paints{display:grid;grid-template-columns:repeat(11,minmax(0,48px));gap:8px;padding:4px}
+#paints button{aspect-ratio:1;min-height:0;padding:0;border-radius:50%}
+#paints [aria-pressed=true]{transform:scale(1.12);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+#studio .row{justify-content:center;gap:8px}#studio .row button{font-size:15px;padding:2px 12px}
+/* Menu */
+#menu{position:fixed;inset:0;z-index:7;background:#35185c99;display:grid;place-items:center;padding:16px}
+#menu>div{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:26px;padding:18px;width:min(620px,100%);max-height:100%;overflow:auto;display:grid;gap:14px}
+#menu .set{margin:0}
+#lists{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+#lists button{display:block;width:100%;text-align:left;background:none;border:0;box-shadow:none;border-radius:12px;font-weight:500;line-height:1.2;padding:6px 8px}
+#lists button.ok{color:#08705f;text-decoration:line-through;text-decoration-thickness:2px}#lists button.on{background:#ffd3ea}
+/* Make your own */
+#maker{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:18px}
 #maker label{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr);gap:8px;margin-top:8px}
-#maker input{min-height:46px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;padding:4px 12px;width:100%}
-#maker .row{margin-top:16px}
-#go{background:var(--sun)}
+#maker input{min-height:46px;border-radius:12px;border:2.5px solid var(--ink);background:#fff;padding:4px 12px;width:100%}#maker .row{margin-top:16px}
+#board .pop{animation:pop .22s}#board .win{animation:win .5s both}
+@keyframes pop{40%{transform:scale(1.18)}}@keyframes win{40%{transform:translateY(-10px) rotate(-6deg);background:var(--sun)}}
+@keyframes tilt{30%{transform:rotate(-9deg)}70%{transform:rotate(9deg)}}@keyframes up{from{transform:translateY(24px);opacity:0}}@keyframes hop{50%{transform:translateY(-6px)}}
+.hop{animation:hop .4s 3}
 #party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 #party svg{position:absolute;top:-40px;width:26px;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;animation:fall 2.6s ease-in both}
 @keyframes fall{to{transform:translate(var(--x),108vh) rotate(var(--r))}}
-[hidden]{display:none!important}
-@media(max-width:480px){#set{display:grid;grid-template-columns:repeat(3,auto);width:100%;gap:8px}#set button{font-size:14px;padding:2px 6px}#lists section{padding:10px 6px}#tabs button{font-size:13px}#board{gap:3px}#board button{border-width:1.5px;border-radius:7px}}
-@media(min-width:680px){main:not(.done) #play{grid-template:"art game" auto "lists game" 1fr/minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){#home{padding-top:16px}#tabs{grid-template-columns:1fr 1fr;gap:12px}#tabs button{min-height:128px;font-size:18px}.set{display:grid;grid-template-columns:1fr 1fr;gap:10px}.set button{font-size:14px;padding:2px 4px}#paints{grid-template-columns:repeat(6,46px)}#board button{border-width:1.5px}}
+@media(max-height:600px) and (orientation:portrait){#play{gap:6px}#panel{gap:6px}#ctext,#hear{min-height:52px}#hint{height:54px}#hint svg{width:32px;height:32px}#slots button,#strip>button{height:36px;min-height:36px}.ic{min-height:42px}}
+/* Sideways: crossword on the left, everything she taps on the right */
+@media(orientation:landscape){
+ #play{grid-template:"bar bar" auto "field panel" minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr);column-gap:18px}#panel{max-width:560px;gap:clamp(6px,2vh,18px)}#keys button{height:clamp(34px,8.5vh,66px)}
+ #paints{grid-template-columns:repeat(11,minmax(0,44px))}}
+@media(orientation:landscape) and (max-height:480px){#ctext,#hear{min-height:46px}#ctext{font-size:16px}#hint{height:50px}#hint svg{width:28px;height:28px}#slots button,#strip>button{height:34px;min-height:34px}.ic{min-height:38px;font-size:10px}.ic .ico{width:20px;height:20px}.card svg{height:92px}#zoom{padding-bottom:4px}#paints{grid-template-columns:repeat(11,34px)}#studio .row button,#zoom button{min-height:38px}}
+@media(min-width:760px) and (min-height:600px){#slots button{flex-basis:62px;height:60px;border-radius:14px;font-size:36px}#strip>button{height:56px}#hint{width:76px;height:76px;font-size:15px}#hint svg{width:50px;height:50px}#ctext,#hear{min-height:70px}#hear{width:58px}#panel{gap:12px}.ic{width:66px;min-height:58px;font-size:14px}#tabs button{min-height:176px;font-size:22px}#tabs svg.pic{width:80px;height:80px}.card svg{height:180px}}
+/* Atlas and Mini Cruci */
+.who{display:block;overflow:visible;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.who .mouth{transform-box:fill-box;transform-origin:50% 0}.who .wave{transform-box:fill-box;transform-origin:0 100%}
+.talking .mouth{animation:yap .22s 7 alternate}.talking .who{animation:bob .45s 3}.talking .wave{animation:wave .4s 4 alternate}
+@keyframes yap{to{transform:scaleY(.35)}}@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}@keyframes wave{to{transform:rotate(16deg)}}
+#hello{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:14px 0 18px}
+#hello button{background:none;border:0;box-shadow:none;padding:0}#hello .who{height:clamp(92px,15vw,150px);width:auto}
+#hello p{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:10px 14px;font-weight:700;font-size:clamp(17px,2.6vw,24px);line-height:1.15;text-align:center;margin:0}
+#tale,#fun{position:fixed;inset:0;z-index:6;color:var(--ink);padding:max(10px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom));overflow:hidden}
+#tale{display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,680px);justify-content:center;gap:8px;background:linear-gradient(#7cc8ff,#ffd3ea 70%,#b9ec6a 70%)}
+#tale.mini{background:#35185cd9}
+.tbar{display:flex;justify-content:space-between;align-items:start}.tbar button{min-height:44px}
+#stage{display:grid;place-items:center;align-content:center;gap:12px;overflow:hidden;text-align:center}
+#stage .clue{background:var(--pink);border:3px solid var(--ink);border-radius:18px;padding:6px 18px;font-weight:800;font-size:22px}
+.dt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.dt>*{width:clamp(54px,15vw,78px);height:clamp(54px,15vw,78px);font-size:clamp(28px,8vw,44px);font-weight:800;line-height:1;display:grid;place-items:center;padding:0;border-radius:18px}
+.dt span{background:#fff;border:3px solid var(--ink)}.dt span.ok{background:var(--aqua);animation:pop .25s}.dt button{background:#ffd3ea}
+.tapme{animation:tapme .7s infinite alternate;background:var(--sun)!important}@keyframes tapme{to{transform:scale(1.13);box-shadow:0 0 0 6px #ffffffb0,0 4px 0 var(--ink)}}
+#stage .cat{width:120px;height:120px;border-radius:32px;padding:10px;background:var(--sun)}#stage .cat svg{width:100%;height:100%;overflow:visible;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+#stage .big{height:min(34vh,300px);width:auto;cursor:pointer}#stage .big [data-land]{animation:glow .7s infinite alternate}@keyframes glow{to{fill-opacity:.45}}
+.solo #cast [data-who=a]{visibility:hidden}
+#bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:12px 16px 14px;box-shadow:0 5px 0 var(--ink);display:grid;gap:8px;margin-bottom:12px}
+#bubble::after{content:"";position:absolute;bottom:-13px;left:16%;width:20px;height:20px;background:#fff;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+#bubble.c::after{left:auto;right:16%}
+#bubble b{font-weight:800;font-size:15px;justify-self:start;border-radius:99px;padding:0 12px;background:var(--sky)}#bubble.c b{background:var(--pink);justify-self:end}
+#bubble p{font-size:clamp(20px,3.4vw,28px);font-weight:700;line-height:1.18;text-wrap:balance}
+#bubble .row{justify-content:flex-end}#bubble .row button{font-size:19px;padding:4px 20px}
+#cast{display:flex;justify-content:space-between;align-items:end;height:clamp(76px,25vh,270px);padding:0 4%}
+#cast>div{height:100%;transition:transform .2s;transform-origin:50% 100%}#cast .who{height:100%;width:auto}#cast>div:not(.talking){transform:scale(.84)}
+/* Balloons */
+#fun{background:linear-gradient(#7cc8ff,#d5c2ff 60%,#ffd3ea)}
+#fun .tbar{position:relative;z-index:3}#count{font-weight:800;font-size:24px;background:#fff;border:3px solid var(--ink);border-radius:99px;padding:3px 18px}
+.bal{border:0;background:none;box-shadow:none;padding:0;min-height:0;width:clamp(86px,15vw,124px);position:relative;touch-action:none}.bal:active{transform:none;box-shadow:none}
+.bal svg{display:block;width:100%;overflow:visible;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.bal span{position:absolute;left:0;right:0;top:20%;font-size:clamp(34px,6vw,50px);line-height:1;text-align:center}
+.bal.popped{pointer-events:none}.bal.popped svg{animation:burst .22s both}.bal.popped span{animation:fly .8s both}
+@keyframes burst{to{transform:scale(1.5);opacity:0}}@keyframes fly{40%{transform:scale(1.9) rotate(12deg);opacity:1}to{transform:translateY(-70px) scale(1.2);opacity:0}}
+#sky .bal{position:absolute;top:0;left:var(--x);animation:rise var(--t) linear var(--w) infinite both}#sky .bal.popped{animation-play-state:paused}
+@keyframes rise{from{transform:translateY(104vh)}50%{transform:translate(var(--sway),45vh)}to{transform:translateY(-170px)}}
+#crew{position:absolute;inset:auto 10px 6px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:end;pointer-events:none;z-index:2}#crew .who{height:clamp(70px,17vh,170px);width:auto}
+#crew div{align-self:center;justify-self:center;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:8px 14px;font-weight:700;font-size:clamp(17px,2.7vw,24px);line-height:1.15;text-align:center;display:grid;gap:8px;justify-items:center}#crew button{pointer-events:auto}
+#sheet .duo{display:flex;gap:26px;justify-content:center}#sheet .duo .who{height:clamp(60px,11vh,110px);width:auto}
+@media(orientation:landscape) and (max-height:480px){#tale:not(.mini){grid-template:"b b" auto "s t" minmax(0,1fr) "c c" auto/minmax(0,1fr) minmax(0,1fr);justify-content:stretch}#tale:not(.mini) .tbar{grid-area:b}#tale:not(.mini) #stage{grid-area:s}#tale:not(.mini) #bubble{grid-area:t;align-self:end}#tale:not(.mini) #cast{grid-area:c}#tale #bubble:not(.c)::after{left:30px}#stage .clue{font-size:18px;padding:3px 14px}#stage .big{height:150px}#stage .bal{width:70px}#bubble{padding:6px 12px 8px;gap:3px}#bubble .row button{min-height:38px;font-size:16px}#stage .cat{width:76px;height:76px}.dt>*{width:46px;height:46px;font-size:26px}#stage{gap:6px}.tbar button{min-height:38px}}
+@media(prefers-reduced-motion:reduce){#sky .bal{transform:translateY(var(--y))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<header><div class="row top"><div><h1>Atlas crossword</h1><p>Solve the words to fill the map with names. Then colour the world your way.</p></div><div class="row" id="set"><button id="sound"></button><button id="music"></button><button id="look"></button></div></div>
-<div id="tabs"></div></header>
-<main id="main">
-<section id="maker" hidden><h2>Make your own crossword</h2><p>Write at least 3 words with a clue for each. Words that share letters fit together best.</p>
-<div id="rows"></div><div class="row"><button id="go">Build my puzzle</button><button id="back">Close</button><span id="mmsg" role="status"></span></div></section>
-<div id="play">
-<section id="game"><div id="board"></div><div id="clue"><span id="ctext"></span><button id="hear">Read it</button></div>
-<div id="talk"><svg id="tiger" viewBox="0 0 80 80" data-mood="calm" aria-hidden="true"><path fill="#ffab4a" d="M10 32L8 10L28 18Q40 13 52 18L72 10L70 32Q78 75 40 76Q2 75 10 32Z"/><path fill="#fff" d="M40 50Q18 48 23 63Q40 78 57 63Q62 48 40 50Z"/><path fill="none" d="M40 17V28M31 19L33 27M49 19L47 27M13 58L21 57M67 58L59 57"/><path fill="none" stroke-width="5" d="M7 40Q4 2 40 2Q76 2 73 40"/><rect x="0" y="34" width="13" height="22" rx="6" fill="#ff6fb5"/><rect x="67" y="34" width="13" height="22" rx="6" fill="#ff6fb5"/><path fill="#35185c" d="M36 52H44L40 57Z"/><g class="f calm" fill="none"><path d="M28 36V42M52 36V42M40 57Q34 66 29 61M40 57Q46 66 51 61"/></g><g class="f yay"><path fill="none" d="M23 42Q28 34 33 42M47 42Q52 34 57 42"/><path fill="#ff6fb5" d="M31 59H49Q48 71 40 71Q32 71 31 59Z"/></g><g class="f hmm" fill="none"><path d="M28 37V42M52 37V42M23 33L31 31M57 29L49 31M33 65Q40 60 47 65"/></g></svg><div id="msg" role="status"></div></div><div id="keys"></div>
-<div class="row" id="acts"><button id="hint">Give me a letter</button><button id="fresh">New puzzle</button><button id="reset">Start again</button></div></section>
-<section id="art">
+</style></head><body data-view="home">
+<section id="home" class="screen"><header><h1>Atlas crossword</h1></header><div id="hello"><button data-hi="a" aria-label="Atlas"></button><p id="hi" role="status">Where shall we go today?</p><button data-hi="c" aria-label="Mini Cruci"></button></div><div id="tabs"></div><div class="row" id="how"><button id="howto" class="go">How to play</button></div><div class="row set"></div></section>
+<section id="make" class="screen"><div id="maker"><h2>Make your own crossword</h2><p>Write at least 3 words with a clue for each. Words that share letters fit together best.</p>
+<div id="rows"></div><div class="row"><button id="go" class="go">Build my puzzle</button><button id="back">Close</button><span id="mmsg" role="status"></span></div></div></section>
+<main id="play" class="screen">
+<div class="bar"><button class="ic" id="toHome"><svg class="ico" viewBox="0 0 32 32"><path d="M4 16L16 5L28 16M8 14V27H24V14"/></svg>Home</button><div id="stars" role="img"></div><button class="ic" id="toMap"><svg class="ico" viewBox="0 0 32 32"><path d="M16 4a12 12 0 1 0 .1 0ZM4 16H28M16 4Q7 16 16 28M16 4Q25 16 16 28"/></svg>Map</button><button class="ic" id="more"><svg class="ico" viewBox="0 0 32 32"><path d="M5 8H27M5 16H27M5 24H27"/></svg>Menu</button></div>
+<div id="field"><div id="board"></div></div>
+<div id="panel"><div id="clue"><button id="hint"><svg viewBox="0 0 80 80" aria-hidden="true"><path fill="#ffab4a" d="M10 32L8 10L28 18Q40 13 52 18L72 10L70 32Q78 75 40 76Q2 75 10 32Z"/><path fill="#fff" d="M40 50Q18 48 23 63Q40 78 57 63Q62 48 40 50Z"/><path fill="none" d="M40 17V28M31 19L33 27M49 19L47 27M13 58L21 57M67 58L59 57"/><path fill="none" stroke-width="5" d="M7 40Q4 2 40 2Q76 2 73 40"/><rect x="0" y="34" width="13" height="22" rx="6" fill="#ff6fb5"/><rect x="67" y="34" width="13" height="22" rx="6" fill="#ff6fb5"/><path fill="#35185c" d="M36 52H44L40 57Z"/><g fill="none"><path d="M28 36V42M52 36V42M40 57Q34 66 29 61M40 57Q46 66 51 61"/></g></svg><b>Hint</b></button><span id="ctext"></span><button id="hear" aria-label="Read it to me"><svg class="ico" viewBox="0 0 32 32"><path d="M4 12H10L18 5V27L10 20H4ZM23 11Q27 16 23 21M26 6Q34 16 26 26"/></svg></button></div>
+<div id="strip"><button id="prev" aria-label="Previous word"><svg class="ico" viewBox="0 0 32 32"><path d="M20 6L10 16L20 26"/></svg></button><div id="slots"></div><button id="next" aria-label="Next word"><svg class="ico" viewBox="0 0 32 32"><path d="M12 6L22 16L12 26"/></svg></button></div>
+<div id="pad"><div id="keys"></div><div id="sheet" role="status" hidden></div></div></div>
+</main>
+<section id="atlas" class="screen">
+<div class="bar"><button class="ic" id="toPlay"><svg class="ico" viewBox="0 0 32 32"><path d="M20 6L10 16L20 26"/></svg>Back</button><p id="drops" role="status"></p><button class="ic" id="toHome2"><svg class="ico" viewBox="0 0 32 32"><path d="M4 16L16 5L28 16M8 14V27H24V14"/></svg>Home</button></div>
 <svg id="map" role="img" aria-label="World map. Solved names appear on it, and countries can be coloured when the crossword is finished"><rect data-p="sea" x="-600" y="-400" width="1200" height="800"/><g id="land"></g><g id="names"></g></svg>
-<div id="stars" aria-hidden="true"></div><p id="drops" role="status"></p><div class="row" id="zoom"></div>
-<div id="studio"><div class="row" id="paints"></div><div class="row"><button id="unpaint">Undo colour</button><button id="rest">Colour the rest for me</button><button id="wipe">Clear colours</button></div></div></section>
-<div id="lists"></div>
-</div></main><div id="party" aria-hidden="true"></div>
+<div id="tools"><div class="row" id="zoom"></div><button id="resume" class="go">Back to my crossword</button>
+<div id="studio"><div id="paints"></div><div class="row"><button id="unpaint">Undo</button><button id="rest">Colour the rest</button><button id="wipe">Clear</button></div></div></div></section>
+<div id="menu" role="dialog" aria-label="Menu" hidden><div><div class="row"><button id="shut" class="go">Back to game</button><button id="fresh">New puzzle</button><button id="reset">Start again</button></div><div class="row set"></div><div id="lists"></div></div></div>
+<div id="msg" role="status"></div><div id="tale" role="dialog" aria-label="Atlas and Mini Cruci" hidden><div class="tbar"><button id="voice"></button><button id="skip">Skip</button></div><div id="stage"></div><div id="bubble"></div><div id="cast"></div></div>
+<div id="fun" role="dialog" aria-label="Pop the balloons" hidden><div id="sky"></div><div class="tbar"><span id="count"></span><button id="unfun">Skip</button></div><div id="crew"></div></div>
+<div id="party" aria-hidden="true"></div>
 <script>
 // The world outline comes from the ECharts map file, which hands its data to registerMap.
 var worldMap;window.echarts={registerMap(n,d){worldMap=d.geoJson||d}};
@@ -266,6 +346,169 @@ const POOL=[["Countries", [["AUSTRALIA", "Kangaroos and koalas live here"],
 ["GLACIER", "A slow river of ice"],
 ["PASSPORT", "The little book you need to visit another country"]]]];
 const COL=[['pink','#ff5fa2'],['red','#e6323e'],['orange','#ff9a3d'],['yellow','#ffe14d'],['light green','#a5dc5a'],['green','#1fa870'],['light blue','#7fd0ff'],['blue','#2f78e6'],['purple','#9a6be0'],['brown','#b0764a'],['white','#ffffff']];
+// Tiger hints: the word, picture hints, a riddle. A ~ marks a sea, so North Sea and north differ.
+const HINT=Object.fromEntries(`AUSTRALIA|🦘🐨🏄|House of the kangaroos! It is so big that it is a continent too.
+BRAZIL|⚽🦜🎉|Football stars, colourful parrots and a giant carnival party.
+CANADA|🍁🏒🥞|People here love ice hockey, and pour maple syrup on pancakes.
+CHINA|🐼🐉🥟|House of the giant pandas! Dragons dance in the streets at New Year.
+CUBA|🚗🎺🏝️|Colourful old cars drive around this island while salsa music plays.
+EGYPT|🐪👑🏜️|House of the mummies! Its kings were called pharaohs.
+FRANCE|🥐🧀🗼|Land of croissants and stinky cheese. Say "Bonjour!"
+GERMANY|🥨🏰🐻|Gummy bears were invented here. Say "Guten Tag!"
+GREECE|🏛️🫒⚡|Home of Zeus, Hercules and lots of old stories about gods.
+ICELAND|🌋❄️♨️|Its name starts with something frozen, but it has hot volcanoes too.
+INDIA|🐯🪔🏏|House of the Bengal tiger! People here love cricket and light lamps for Diwali.
+ITALY|🍕🍝👢|House of pizza and pasta! On a map it looks ready to kick a ball.
+JAMAICA|🏃🎶🏝️|Island of super-fast runners. It even sent a bobsleigh team to the snow!
+JAPAN|🍣🌸🚄|Land of cherry blossoms, bullet trains and Pokémon.
+KENYA|🦁🦓🚙|Go on safari here to see lions, zebras and lots of wildebeest.
+MADAGASCAR|🐒🏝️🌳|A funny film about a lion, a zebra, a giraffe and a hippo has this name.
+MEXICO|🌮🌵🎉|Land of tacos, cactus plants and paper piñatas full of sweets.
+NEPAL|🏔️🧗🙏|Climbers come here to go up the tallest mountain of all.
+NORWAY|⛷️🌌🛶|Vikings once sailed from here, and green lights dance in its winter sky.
+PERU|🦙⛰️🥔|House of the llamas! The Inca people built a city high in its mountains.
+RUSSIA|🪆🐻❄️|Dolls that hide inside other dolls come from this giant, snowy country.
+SINGAPORE|🦁🏙️🌳|Its nickname is the Lion City, and it has giant metal trees that light up.
+SPAIN|💃🥘🎸|People stamp and clap to dance here. Say "Hola!"
+THAILAND|🐘🛺🍜|Land of elephants, golden temples and noodles called pad thai.
+TURKEY|🦃🎈🧿|Hot-air balloons float over rocks here called fairy chimneys.
+BHUTAN|🐉⛰️😊|The Land of the Thunder Dragon. It measures how happy its people are!
+AMSTERDAM|🚲🌷🛶|This city has more bicycles than people!
+ATHENS|🏛️🦉🫒|It is named after a Greek goddess whose special bird was an owl.
+BANGKOK|🛺🛕🍜|Zoom past golden temples here in a three-wheeled tuk-tuk.
+BARCELONA|⚽🦎🏖️|A colourful mosaic lizard sits in a park here. Messi played for its team!
+BEIJING|🏯🐼🥟|An emperor's huge palace, called the Forbidden City, is here.
+BERLIN|🐻🧱🎨|A long wall once split this city in two. Its symbol is a bear.
+CAIRO|🐪🕌🏜️|The pyramids are just a short drive from this busy city.
+CHICAGO|🌬️🫘🍕|A giant shiny bean sits in a park here, and the pizza is very deep.
+DUBAI|🏙️🌴⛷️|It has an island shaped like a palm tree, and a ski slope inside a mall!
+EDINBURGH|🏰🎭🌋|Listen for bagpipes! This city's castle sits on a very old volcano.
+ISTANBUL|🕌🐈🌉|Cross a bridge here and you go from Europe to Asia.
+KATHMANDU|🏔️🛕🎒|Many climbers land here before they walk to Mount Everest.
+KYOTO|⛩️🦊👘|Walk through thousands of orange gates here, past stone foxes.
+LISBON|🚋🌊🥧|Little yellow trams climb its hills, and the custard tarts are yummy.
+LONDON|🚌👑🎡|Ride a red double-decker bus past the King's palace.
+MADRID|⚽🐻🌳|Real ____ is a famous football team from here.
+MOSCOW|🏰❄️🍦|A church here has domes that look like swirly ice creams.
+MUMBAI|🎬🌊🛺|City of film stars, vada pav and very busy trains.
+NAIROBI|🦒🥞🦁|At one hotel here, giraffes poke their heads in at breakfast!
+PARIS|🥐🗼🎨|The Mona Lisa smiles at visitors in a museum here.
+ROME|🏟️🍨⛲|Gladiators once fought here. Throw a coin in the fountain and make a wish!
+SEOUL|🎤🎶💜|BTS and Blackpink work here. It sounds like the word "soul".
+SYDNEY|🎆🌉🦘|Watch the New Year fireworks light up a giant bridge in Australia.
+TOKYO|🗼🍣🚦|One of the busiest road crossings in the world is in this giant city.
+VENICE|🛶🎭🌉|Its streets are made of water, and people wear fancy masks at carnival.
+VIENNA|🎻🎹🍰|City of music! Mozart lived and played here.
+HAVANA|🚗🎺🌴|A pop song by Camila Cabello has this city's name.
+AGRA|🕌👑🤍|An emperor built a white marble wonder here for his queen.
+AMRITSAR|✨🙏🍛|A shining temple here gives free meals to thousands of people every day.
+ASSAM|🍵🦏🌧️|House of the one-horned rhino! Your morning tea may come from here.
+BENGALURU|💻🌳🥞|Lots of computer people work here, and masala dosa is a favourite snack.
+CHENNAI|🌊🏏🦁|The Super Kings cricket team plays in this seaside city.
+DARJEELING|🚂🍵🏔️|A tiny train puffs up the hills here, past gardens of tea.
+DELHI|🏰🛺👑|India's President lives here. The metro trains go everywhere!
+GOA|🏖️🥥🐚|Holiday time! Sand, sea and only three letters.
+GUJARAT|🦁💃🪁|House of the Asiatic lion! Kites fill its sky every January.
+HYDERABAD|🍛🕌🦪|Its nickname is the City of Pearls, and the biryani is yummy.
+JAIPUR|💗🏰🌬️|A palace here has hundreds of little windows to catch the wind.
+JODHPUR|💙🏰🏜️|Bright blue houses sit below a giant fort here.
+KERALA|🥥🐘🛶|Land of coconuts, spices and long snake boat races.
+KOLKATA|🚋🍬🌉|Old trams ring their bells here, and people love rasgulla sweets.
+LADAKH|🏔️🐂💙|Yaks and monks live here, near a very blue lake called Pangong.
+LUCKNOW|🍀⏰🍢|Two words are hiding in it. One means good fortune. The other means "right away"!
+MADURAI|🛕🌈🌼|Its temple towers are covered in thousands of painted statues.
+MEGHALAYA|☁️🌧️🌉|One of the rainiest places on Earth, with bridges made of living roots.
+MYSURU|🏰💡🐘|Elephants in fancy clothes parade here at Dasara.
+NAGPUR|🍊🐯📍|Juicy fruit comes from here, right in the middle of India.
+ODISHA|🛕☀️🐢|Thousands of baby turtles hatch on the beaches here.
+PUNJAB|🥁🌾🚜|Hear the dhol drums! Golden wheat fields grow all around.
+RAJASTHAN|🐪🏰👑|Ride a camel here! Its name means land of kings.
+SHIMLA|🏔️🚂🍎|A cool hill town where families go to escape the summer heat.
+SIKKIM|🏔️🌸🎋|House of the red panda! It is a tiny state next to Nepal.
+SRINAGAR|🛶🌷🏔️|A giant tulip garden blooms here every spring.
+UDAIPUR|🚤🏰💧|Take a boat to a white palace that seems to float.
+VARANASI|🪔🛶🌅|One of the oldest cities in the world, beside the river Ganga.
+ALPS|⛷️🏔️🐄|Skiers zoom down these mountains in Switzerland and France.
+AMAZON|🐍🌴🦜|Pink dolphins and piranhas swim in this South American river.
+ANDES|🏔️🦙🦅|Llamas and giant condors live high in these mountains.
+DANUBE|💙🎻🚢|A famous waltz calls this river blue and beautiful.
+ETNA|🌋🔥🍋|Four letters and lots of lava! It is in Italy.
+EVEREST|🏔️🧗🥇|You cannot climb any higher than this!
+FUJI|🗻🌸🍎|A crunchy kind of apple has the same name.
+GANGES|🙏🪔🐬|In India, people call this river Ganga.
+GOBI|🐫🦖🏜️|Dinosaur eggs were found in this desert. In Hindi it sounds like cauliflower!
+GREENLAND|🧊❄️🛷|It has a colour in its name, but most of it is white!
+HIMALAYAS|🏔️❄️🐐|Its name means home of snow.
+INDUS|🏺🌊🏔️|This river's name starts just like India's.
+MATTERHORN|🏔️🍫⛷️|The end of its name is something a rhino has on its nose.
+NILE|🐊⛵🌴|Crocodiles swim in this very long African river.
+SAHARA|🏜️🐪☀️|Sand, sand and more sand! It is almost as big as the USA.
+SEINE|🚤🗼🎨|Boats float past the Eiffel Tower on this river.
+THAMES|🌉🚢👑|Tower Bridge opens up to let tall ships sail along it.
+THAR|🐪🏜️🎶|Ride a camel over its sand dunes near Jaisalmer.
+ULURU|🪨🌅🦘|It glows red at sunset, and its name has three letter Us.
+VESUVIUS|🌋🏛️🍕|This volcano is near Naples, the home of pizza.
+VOLGA|🚢🐟❄️|This very long river flows through Russia.
+YOSEMITE|🧗🌲🐻|A grumpy cartoon cowboy is called ____ Sam.
+KANGAROO|🦘👶|Boing, boing! Its baby is called a joey.
+PANDA|🐼🎋|Black, white, round and very sleepy. Kung Fu ____!
+PENGUIN|🐧❄️|It waddles, and it looks dressed up for a party.
+TIGER|🐯🧡|Orange with black stripes. Hey, that's me!
+LEMUR|🌴👑🏝️|King Julien in the film Madagascar is one of these.
+LLAMA|🦙⛰️|It hums, it spits, and it starts with a double letter.
+CAMEL|🐪🏜️|People call it the ship of the desert.
+KOALA|🐨🌿|People call it a bear, but it isn't one. It naps for most of the day!
+ZEBRA|🦓🌾|It looks like a horse in pyjamas.
+GIRAFFE|🦒🌳|Its neck is as long as a grown-up is tall!
+MOOSE|🦌🌲🍁|It rhymes with goose, but it has giant antlers.
+KIWI|🥝🐦|It has the same name as a fuzzy green fruit.
+SLOTH|🦥🌿|It moves so slowly that green algae grows in its fur!
+GORILLA|🦍🍃|It beats its chest like a drum.
+PEACOCK|🦚💙|It opens its tail like a giant shiny fan.
+YAK|🐂🏔️|Only three letters, but lots and lots of hair.
+JAGUAR|🐆🌴🚗|A fancy car has the same name.
+PUFFIN|🐦🌊🐟|It looks like a little penguin with a clown's beak, but it can fly.
+ELEPHANT|🐘💦|It has a nose so long that it works like a hand.
+ISLAND|🏝️🌊⛵|Pirates bury treasure on one. You need a boat to get there.
+DESERT|🏜️🌵🐪|Careful! Add one more S and it becomes a pudding.
+RIVER|🏞️🛶🐟|It runs all day, but it has no legs.
+OCEAN|🌊🐳🐙|Whales and octopuses call it home. There are five of them.
+EQUATOR|🌍➖☀️|It is like a belt around the Earth's tummy.
+COMPASS|🧭🥾|Explorers use it so that they don't get lost.
+VOLCANO|🌋🔥|A mountain with a very hot temper!
+CAPITAL|🏛️⭐🔠|New Delhi is India's. Big letters are called this too.
+CONTINENT|🌍🌏🌎|There are seven of these giant pieces of land.
+GLOBE|🌍👆|Spin it, stop it with your finger, and see where you land!
+NORTH|🧭⬆️🎅|Santa lives at this pole.
+SOUTH|🧭⬇️🐧|Penguins live nearer to this pole.
+EAST|🌅🧭➡️|Look this way to say good morning to the sun.
+WEST|🌇🧭⬅️|Look this way to say good night to the sun.
+VALLEY|⛰️🏡⛰️|It sits between two hills, like jam in a sandwich.
+LAKE|🦆🚣💧|It is like a giant puddle, with ducks and boats.
+JUNGLE|🐒🌴🐍|Mowgli and Baloo live here.
+BEACH|🏖️🏰🐚|Build a castle here and collect shells.
+BORDER|🚧🗺️🛂|It can be a wall, a river or just a line. It also means the edge of a picture.
+GLACIER|🧊🏔️🐌|It is made of ice, and it moves even slower than a snail.
+PASSPORT|🛂✈️📘|It gets a stamp when you visit a new place.
+~PACIFIC|🌊🏄🗺️|Its name means peaceful. Surfers in Hawaii ride its waves.
+~ATLANTIC|🚢🧊🌊|The Titanic sank in this ocean.
+~INDIAN|🐠🏝️🌊|The Maldives islands sit in this ocean.
+~ARCTIC|🐻‍❄️🧊❄️|House of the polar bears! Brrr.
+~SOUTHERN|🐧🧊⬇️|Its name comes from a direction. Penguins swim here.
+~CARIBBEAN|🏴‍☠️🏝️🦜|Captain Jack Sparrow and his pirates sail here in the films.
+~BALTIC|🚢❄️🌊|Golden amber stones wash up on its cold beaches.
+~ARABIAN|🧞🏖️🌙|Think of Aladdin and the ____ Nights!
+~RED|🍅🍓🐞|A strawberry, a ladybird, a stop sign. What colour?
+~BLACK|🖤🌙🎱|The colour of the sky at night.
+~DEAD|🧂🛟📖|The opposite of alive. You can float here and read a book!
+~CASPIAN|📖🦁👑|A prince in the Narnia books has this name.
+~CORAL|🐠🤿🐢|Nemo lives in a reef made of this.
+~NORTH|🧭⬆️🌊|The opposite of south.
+~AEGEAN|⛵🏛️🏝️|Greek islands with white and blue houses sit in it.
+~ADRIATIC|🛶🍕🌊|Venice is beside this sea.
+~YELLOW|🍌🌻🐤|The colour of sunflowers and baby chicks.
+~BERING|🦀🚢❄️|It sounds a bit like "bear ring".
+~TASMAN|🥝🦘🌊|A whirling cartoon devil comes from an island with nearly the same name.`.split('\n').map(l=>{const [w,p,t]=l.split('|');return[w,[p,t]]}));
 // Where each word belongs on the map: latitude, longitude and, if it differs from the word, the label.
 const AT={"AUSTRALIA":[-25,134],"BRAZIL":[-10,-53],"CANADA":[58,-106],"CHINA":[35,104],"CUBA":[22,-79],"EGYPT":[26.5,30],"FRANCE":[46.5,2.5],"GERMANY":[51,10],"GREECE":[39,22],"ICELAND":[65,-18.5],"INDIA":[22,79],"ITALY":[42.8,12.7],"JAMAICA":[18.1,-77.3],"JAPAN":[36.5,138],"KENYA":[0.5,38],"MADAGASCAR":[-19,46.7],"MEXICO":[23.5,-102],"NEPAL":[28.2,84],"NORWAY":[61.5,9],"PERU":[-10,-75.5],"RUSSIA":[60,95],"SINGAPORE":[1.35,103.8],"SPAIN":[40,-4],"THAILAND":[15.5,101],"TURKEY":[39,35],"BHUTAN":[27.5,90.5],"AMSTERDAM":[52.4,4.9],"ATHENS":[38,23.7],"BANGKOK":[13.8,100.5],"BARCELONA":[41.4,2.2],"BEIJING":[39.9,116.4],"BERLIN":[52.5,13.4],"CAIRO":[30,31.2],"CHICAGO":[41.9,-87.6],"DUBAI":[25.2,55.3],"EDINBURGH":[55.95,-3.2],"ISTANBUL":[41,29],"KATHMANDU":[27.7,85.3],"KYOTO":[35,135.8],"LISBON":[38.7,-9.1],"LONDON":[51.5,-0.1],"MADRID":[40.4,-3.7],"MOSCOW":[55.8,37.6],"MUMBAI":[19,72.8],"NAIROBI":[-1.3,36.8],"PARIS":[48.9,2.35],"ROME":[41.9,12.5],"SEOUL":[37.6,127],"SYDNEY":[-33.9,151.2],"TOKYO":[35.7,139.7],"VENICE":[45.4,12.3],"VIENNA":[48.2,16.4],"HAVANA":[23.1,-82.4],"AGRA":[27.2,78],"AMRITSAR":[31.6,74.9],"ASSAM":[26.2,92.9],"BENGALURU":[13,77.6],"CHENNAI":[13.1,80.3],"DARJEELING":[27,88.3],"DELHI":[28.6,77.2],"GOA":[15.4,74],"GUJARAT":[22.7,71.8],"HYDERABAD":[17.4,78.5],"JAIPUR":[26.9,75.8],"JODHPUR":[26.3,73],"KERALA":[10.2,76.5],"KOLKATA":[22.6,88.4],"LADAKH":[34.4,77.2],"LUCKNOW":[26.8,80.9],"MADURAI":[9.9,78.1],"MEGHALAYA":[25.5,91.3],"MYSURU":[12.3,76.6],"NAGPUR":[21.1,79.1],"ODISHA":[20.5,84.5],"PUNJAB":[31,75.4],"RAJASTHAN":[26.6,73.9],"SHIMLA":[31.1,77.2],"SIKKIM":[27.5,88.5],"SRINAGAR":[34.1,74.8],"UDAIPUR":[24.6,73.7],"VARANASI":[25.3,83],"ALPS":[46.5,10],"AMAZON":[-3,-60],"ANDES":[-15,-72],"DANUBE":[45,28],"ETNA":[37.75,15],"EVEREST":[28,87],"FUJI":[35.4,138.7],"GANGES":[25.3,83],"GOBI":[42.5,104],"GREENLAND":[72,-40],"HIMALAYAS":[29,83],"INDUS":[27.7,68.8],"MATTERHORN":[46,7.7],"NILE":[22,31],"SAHARA":[23,10],"SEINE":[49,1.5],"THAMES":[51.5,-0.6],"THAR":[27,71],"ULURU":[-25.3,131],"VESUVIUS":[40.8,14.4],"VOLGA":[50,45.5],"YOSEMITE":[37.8,-119.6],"KANGAROO":[-25,134],"PANDA":[31,103],"PENGUIN":[-56,-20],"TIGER":[22,80],"LEMUR":[-19,46.7],"LLAMA":[-13,-72],"CAMEL":[25,5],"KOALA":[-30,150],"ZEBRA":[-2,35],"GIRAFFE":[-20,22],"MOOSE":[55,-105],"KIWI":[-42,172.5],"SLOTH":[10,-84],"GORILLA":[-2,30],"PEACOCK":[26.5,74],"YAK":[30,88],"JAGUAR":[-5,-60],"PUFFIN":[65,-18.5],"ELEPHANT":[-19,25],"ISLAND":[-19,46.7,"Island: Madagascar"],"DESERT":[23,10,"Desert: Sahara"],"RIVER":[-3,-60,"River: Amazon"],"OCEAN":[5,-150,"Ocean: Pacific"],"EQUATOR":[0,-25],"COMPASS":[-42,-115],"VOLCANO":[37.75,15,"Volcano: Etna"],"CAPITAL":[28.6,77.2,"Capital: Delhi"],"CONTINENT":[2,22,"Continent: Africa"],"GLOBE":[-35,-20],"NORTH":[80,-5],"SOUTH":[-55,20],"EAST":[20,165],"WEST":[20,-165],"VALLEY":[34,74.8,"Valley: Kashmir"],"LAKE":[53.5,108,"Lake: Baikal"],"JUNGLE":[0.5,114,"Jungle: Borneo"],"BEACH":[15.4,74,"Beach: Goa"],"BORDER":[49,-105,"Border: Canada and USA"],"GLACIER":[70,-40,"Glacier: Greenland"],"PASSPORT":[-20,85]};
 const SEA_AT={"PACIFIC":[0,-140,"Pacific Ocean"],"ATLANTIC":[28,-42,"Atlantic Ocean"],"INDIAN":[-18,78,"Indian Ocean"],"ARCTIC":[80,0,"Arctic Ocean"],"SOUTHERN":[-55,60,"Southern Ocean"],"CARIBBEAN":[15,-74,"Caribbean Sea"],"BALTIC":[58,20,"Baltic Sea"],"ARABIAN":[15,65,"Arabian Sea"],"RED":[20,38.5,"Red Sea"],"BLACK":[43.3,34,"Black Sea"],"DEAD":[31.5,35.5,"Dead Sea"],"CASPIAN":[42,51,"Caspian Sea"],"CORAL":[-16,152,"Coral Sea"],"NORTH":[56,3.5,"North Sea"],"AEGEAN":[38.5,25,"Aegean Sea"],"ADRIATIC":[43,15,"Adriatic Sea"],"YELLOW":[36,123,"Yellow Sea"],"BERING":[58,-178,"Bering Sea"],"TASMAN":[-38,161,"Tasman Sea"]};
@@ -325,7 +568,7 @@ ADRIATIC|____ Sea: it lies between Italy and Croatia
 YELLOW|____ Sea: between China and Korea, the colour of a banana
 BERING|____ Sea: it lies between Russia and Alaska
 TASMAN|____ Sea: it lies between Australia and New Zealand`.split('\n').map(l=>l.split('|'));
-const tag=(t,l)=>l.map(([w,c])=>[w,t+': '+c]),MIX=[tag('Country',POOL[0][1]),[...tag('City',POOL[1][1]),...tag('In India',POOL[2][1].filter(o=>!POOL[1][1].some(q=>q[0]==o[0])))],tag('River, peak or wild place',POOL[3][1]),SEAS];
+const tag=(t,l)=>l.map(([w,c])=>[w,t+': '+c]),MIX=[tag('Country',POOL[0][1]),[...tag('City',POOL[1][1]),...tag('In India',POOL[2][1].filter(o=>!POOL[1][1].some(q=>q[0]==o[0])))],tag('Wild place',POOL[3][1]),SEAS];
 POOL.push(['Mix everything',MIX.flat(),MIX]);
 const MINE=POOL.length,sets=()=>S.custom.length?[...POOL,['My puzzle',S.custom]]:POOL;
 const MIXED=MINE-1;
@@ -356,15 +599,30 @@ function paint(p){undone.push([p,A()[p]]);A()[p]=COL[S.col][1];play('paint');tin
 const ICON=['M9 34V5M9 7Q17 2 24 7T35 7V21Q28 25 22 20T9 21Z','M4 34V17H14V34M14 34V5H26V34M26 34V13H36V34M2 34H38M18 11H22M18 18H22M18 25H22','M20 32Q6 32 3 18Q11 18 15 24Q12 13 20 5Q28 13 25 24Q29 18 37 18Q34 32 20 32Z','M2 33L15 9L22 21L27 13L38 33ZM11 17L15 21L19 16','M20 19Q31 23 29 31Q26 36 20 33Q14 36 11 31Q9 23 20 19ZM9 13a4 5 0 1 0 .1 0ZM16 5a4 5 0 1 0 .1 0ZM25 5a4 5 0 1 0 .1 0ZM32 13a4 5 0 1 0 .1 0Z','M20 4a16 16 0 1 0 .1 0ZM26 14L22 22L14 26L18 18Z','M20 4a16 16 0 1 0 .1 0ZM4 20H36M20 4Q8 20 20 36M20 4Q32 20 20 36','M20 4L25 15L37 16L28 24L31 36L20 30L9 36L12 24L3 16L15 15Z','M6 34L9 24L27 6L34 13L16 31ZM23 10L30 17'],STAR=ICON[7];
 const icon=(d,c='')=>`<svg class="${c}" viewBox="0 0 40 40" aria-hidden="true"><path d="${d}"/></svg>`;
 const LOOKS=[['candy','Candy'],['mint','Mint'],['show','Show time']];
-const mood=m=>{const t=$('tiger');t.dataset.mood='';t.getBoundingClientRect();t.dataset.mood=m};
-function say(t,m='calm'){const n=L?L.words.filter(o=>!solved(o)).length:0;$('msg').textContent=t||(n?`You can do it! ${n} ${n==1?'word':'words'} to go.`:'Your map is waiting for colours!');if(t||$('tiger').dataset.mood!='calm')mood(m)}
+let hush;
+function say(t){$('msg').textContent=t||'';clearTimeout(hush);if(t)hush=setTimeout(()=>$('msg').textContent='',3600)}
+// Screens: home, play, map and make. Only one is ever on show.
+const on=()=>document.body.dataset.view;
+function show(v){if(v!='home'&&on()=='home')try{history.pushState(1,'')}catch(e){}document.body.dataset.view=v;$('menu').hidden=true;say('');scrollTo(0,0);draw()}
+addEventListener('popstate',()=>{if(up('tale')){then=null;quit()}if(up('fun'))endFun('home');if(on()!='home')show('home')});
+// The crossword squares grow or shrink so that the whole puzzle fits above the keyboard.
+function fit(){if(on()!='play'||!L)return;const f=$('field'),g=f.clientWidth<500?2:4,s=Math.max(17,Math.min(66,Math.floor(Math.min((f.clientWidth-8-g*(L.w-1))/L.w,(f.clientHeight-8-g*(L.h-1))/L.h))));$('board').style.setProperty('--s',s+'px');$('board').style.setProperty('--g',g+'px');$('board').style.gridTemplateColumns=`repeat(${L.w},${s}px)`;cell(cur)?.scrollIntoView({block:'nearest',inline:'nearest'})}
+const sheet=h=>{$('sheet').innerHTML=h;$('sheet').hidden=!h},shut=()=>{if(!done())sheet('')};
+const hintOf=o=>HINT[(/^_+ (Sea|Ocean):/.test(o.c)?'~':'')+o.w]||['',`It starts with ${o.w[0]} and ends with ${o.w.at(-1)}.`];
+function help(pics){let w=word();if(solved(w)){w=L.words.find(o=>!solved(o));dir=w.d;cur=w.k.find(k=>!locked(k));draw()}const [p,t]=hintOf(w);
+  sheet(`${pics?`<div class="pics">${p}</div>`:''}<p id="riddle">${esc(t)}</p><div class="row">${p&&!pics?'<button data-h="pics" class="go">Pictures</button>':''}<button data-h="letter">One letter</button><button data-h="ok">Got it!</button></div>`)}
+// A postcard for each solved word, with its place on the map.
+function postcard(o){const at=spot(o.w),[p]=hintOf(o),x=at?at[1]:0,y=at?-at[0]:0,W=S.p==2?26:70,H=W*.62;
+  sheet(`<div class="${at?'card':''}">${at?`<svg viewBox="${x-W/2} ${y-H/2} ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#land"/><path d="M0 0Q-5-7-5-11A5 5 0 0 1 5-11Q5-7 0 0Z" transform="translate(${x} ${y}) scale(${W/70})" fill="#ff6fb5" stroke="#35185c" stroke-width="1"/></svg>`:''}<div>${p?`<div class="pics">${p}</div>`:''}<p class="big">${esc(at&&at[2]||nice(o.w))}!</p>${at?'<p>It is on your map now.</p>':''}<button data-h="go" class="go">Next word</button></div></div>`);
+  pend=midway();save();if(L.words.filter(o=>!solved(o)).length==1)say('One word left! The balloons are ready.');
+  $('toMap').classList.remove('hop');$('toMap').getBoundingClientRect();$('toMap').classList.add('hop')}
 const cell=k=>document.querySelector(`#board [data-k="${k}"]`);
 const pop=k=>cell(k)?.classList.add('pop');
 const cheer=ws=>ws.forEach(o=>o.k.forEach((k,i)=>{const c=cell(k);c.style.animationDelay=i*.06+'s';c.classList.add('win')}));
 function party(){const c=['#ff6fb5','#ffe066','#4fe0d6','#7cc8ff','#b9ec6a','#ffab73'];$('party').innerHTML=Array.from({length:36},(_,i)=>icon(i%3?STAR:'M20 6a14 14 0 1 0 .1 0Z').replace('<svg',`<svg style="left:${Math.random()*100}%;fill:${c[i%6]};animation-delay:${(Math.random()*1.2).toFixed(2)}s;--x:${Math.random()*120-60|0}px;--r:${Math.random()*720-360|0}deg"`)).join('');setTimeout(()=>$('party').innerHTML='',4200)}
 function save(){try{localStorage.setItem('atlaswords',JSON.stringify(S))}catch(e){}}
 // All sound is made here, with no audio files: soft bells for letters, chimes for words, a fanfare at the end.
-let out,step=0,nextAt=0;
+let out,step=0,nextAt=0,popN=0;
 function bus(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();const c=ac.createDynamicsCompressor();out.connect(c).connect(ac.destination)}if(ac.state!='running')ac.resume();return ac}
 function tone(f,at=0,len=.25,vol=.16,type='sine',to=f){const c=bus(),o=c.createOscillator(),v=c.createGain(),t=c.currentTime+.005+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to!=f)o.frequency.exponentialRampToValueAtTime(to,t+len);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(out);o.start(t);o.stop(t+len+.02)}
 const bell=(f,at=0,len=.35,vol=.16)=>{tone(f,at,len,vol);tone(f*4,at,len*.3,vol*.25)};
@@ -375,6 +633,7 @@ const SOUND={
   erase:()=>tone(420,0,.14,.12,'sine',190),
   word:()=>{[523,659,784,1047].forEach((f,i)=>bell(f,.08+i*.08,.4));[1568,2093,2637].forEach((f,i)=>tone(f,.42+i*.05,.25,.05))},
   oops:()=>{bell(392,.05,.25,.1);bell(330,.22,.35,.1)},
+  pop:()=>{const f=SC[popN++%9]*2;hiss(0,.09,1800,.9);tone(f,.02,.22,.16,'triangle',f*1.5)},
   paint:()=>{hiss(0,.22,900,.5);tone(300,.02,.2,.14,'sine',760+S.col*45)},
   magic:()=>{for(let i=0;i<12;i++)tone(SC[i%5]*(i<5?2:i<10?4:6),i*.05,.3,.06)},
   finish:()=>{[[523,659,784],[587,740,880],[659,784,1047],[784,1047,1319]].forEach((c,i)=>c.forEach(f=>bell(f,[0,.18,.36,.6][i],i==3?1.4:.3,.1)));[0,.18,.36,.6].forEach(t=>{tone(150,t,.16,.3,'sine',50);hiss(t+.09,.08,5000,.25)});for(let i=0;i<10;i++)tone(1047+i*157,.7+i*.06,.25,.04)}};
@@ -389,70 +648,161 @@ document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspe
 document.addEventListener('pointerdown',()=>{if(S.music&&!S.mute)bus()});
 const SC=[262,294,330,392,440,523,587,659,784];
 
-function open(p){S.p=p;L=deal(p);const o=L.words.find(o=>!solved(o))||L.words[0];dir=o.d;cur=o.k.find(k=>!G()[k])||o.k[0];
-  $('board').style.gridTemplateColumns=`repeat(${L.w},minmax(0,1fr))`;$('board').style.maxWidth=L.w*50+'px';
+// The two hosts, drawn by hand. Atlas is a globe, Mini Cruci wears a crossword.
+const eyes=(a,b,y,r)=>[a,b].map(x=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x+1}" cy="${y+1}" r="${r*.52}" fill="#35185c" stroke="none"/><circle cx="${x+r*.36}" cy="${y-r*.3}" r="${r*.2}" fill="#fff" stroke="none"/>`).join('');
+const limb=(d,c)=>`<path d="${d}" fill="none" stroke-width="11"/><path d="${d}" fill="none" stroke="${c}" stroke-width="5.5"/>`;
+const ATLAS=(c='')=>`<svg class="who ${c}" viewBox="0 0 130 146" aria-hidden="true">${limb('M52 108V130M78 108V130','#55bdf5')}<path d="M38 142Q38 129 52 129H58V142ZM92 142Q92 129 78 129H72V142Z" fill="#ff6fb5"/>${limb('M22 76Q8 84 10 100','#55bdf5')}<g class="wave">${limb('M108 74Q124 66 122 48','#55bdf5')}</g>
+<circle cx="65" cy="68" r="46" fill="#55bdf5"/><path data-land d="M24 50Q30 36 44 34Q54 38 46 46Q38 48 38 56Q28 64 20 62Z" fill="#8edb6a"/><path data-land d="M88 34Q104 42 110 60Q106 70 98 62Q92 52 84 46Z" fill="#8edb6a"/><path data-land d="M24 86Q38 84 44 94Q48 104 46 110Q30 102 24 86Z" fill="#8edb6a"/><path data-land d="M88 92Q98 84 106 86Q98 104 82 111Q78 100 88 92Z" fill="#8edb6a"/>
+${eyes(53,79,64,8.5)}<g fill="#ff9fd0" stroke="none"><circle cx="41" cy="76" r="5"/><circle cx="91" cy="76" r="5"/></g><path class="mouth" d="M53 80Q66 84 79 80Q76 97 66 97Q56 97 53 80Z" fill="#c2345f"/>
+<path d="M38 28Q40 4 65 4Q90 4 92 28Z" fill="#ffd98a"/><path d="M39 21Q65 13 91 21V28H38Z" fill="#ff9a3d"/><path d="M24 30Q65 16 106 30Q65 40 24 30Z" fill="#ffd98a"/></svg>`;
+const dress=[[49,82,'#fff','C'],[66,82,'#ffe066','R'],[41,99,'#ffe066','U'],[57.5,99,'#fff','C'],[74,99,'#4fe0d6','I']].map(([x,y,f,t])=>`<rect x="${x}" y="${y}" width="15" height="15" rx="3.5" fill="${f}" stroke-width="2"/><text x="${x+7.5}" y="${y+12}" font-size="12" font-weight="800" text-anchor="middle" fill="#35185c" stroke="none">${t}</text>`).join('');
+const CRUCI=(c='')=>`<svg class="who ${c}" viewBox="0 0 130 158" aria-hidden="true"><g fill="#3b2352"><circle cx="32" cy="20" r="14"/><circle cx="98" cy="20" r="14"/><path d="M30 52Q26 12 65 12Q104 12 100 52L106 86Q94 94 86 82H44Q36 94 24 86Z"/></g>${limb('M55 126V144M75 126V144','#d99a6c')}<path d="M42 155Q42 141 54 141H61V155ZM88 155Q88 141 76 141H69V155Z" fill="#9a6be0"/>${limb('M47 86Q30 92 25 108','#d99a6c')}
+<g class="wave">${limb('M83 86Q102 84 108 68','#d99a6c')}<path d="M103 66L115 34L123 37L111 69L104 74Z" fill="#ffe066"/><path d="M115 34L117 28Q122 27 125 31L123 37Z" fill="#ff6fb5"/></g><path d="M48 78H82L102 122Q65 134 28 122Z" fill="#ff6fb5"/>${dress}
+<path d="M38 50Q38 26 65 26Q92 26 92 50Q92 76 65 78Q38 76 38 50Z" fill="#d99a6c"/>${eyes(53,77,54,7.5)}<g fill="#ff8f8f" stroke="none"><circle cx="45" cy="65" r="4"/><circle cx="85" cy="65" r="4"/></g><path class="mouth" d="M56 65H74Q73 74 65 74Q57 74 56 65Z" fill="#c2345f"/>
+<path d="M36 50Q34 18 65 18Q96 18 94 50Q84 46 80 34Q64 46 36 50Z" fill="#3b2352"/><path d="M80 34Q84 46 94 50Q96 28 82 21Z" fill="#b48cff"/><g fill="#ff6fb5"><circle cx="42" cy="28" r="5"/><circle cx="88" cy="28" r="5"/></g></svg>`;
+const NAME={a:'Atlas',c:'Mini Cruci'},team=()=>S.team||'superstar';
+// Every line is [who, words]. A third part is something to do before moving on, or answers she can choose from.
+const INTRO=[['a','Hello! I am Atlas. I am round, I am blue, and I have the WHOLE WORLD on my tummy.'],['c','And I am Mini Cruci! My dress is a real crossword. Please do not write on it.'],['a','Big problem! All my place names fell off when I sneezed. Will you help us find them?'],
+ ['c','Hooray! Try this one. Tap the letters that glow.','word'],['a','You are a natural! And if a word is too tricky, tap our tiger.','tiger'],['c','Tiger gives you a riddle, then pictures. He never tells tales. Well, only tiger tails!'],
+ ['a','When you find all the words, you get to paint me. Go on, tap my green bits!','paint'],['a','Hee hee! That tickles!'],['c','And at the very end there are BALLOONS! Pop these.','pops'],['c','Pop-tastic! So what is our team called?',[['⭐ Star Squad','a','Star Squad! I am getting goosebumps, and I do not even have skin.','Star Squad'],['🐯 Tiger Team','c','Tiger Team! Roaaar! Sorry. I got excited.','Tiger Team']]],['a','Then off we go! Where shall we visit first?']];
+const START=[[[['a','My countries have gone missing again!'],['c','You lost WHOLE COUNTRIES? Check your pockets!'],['a','I am a globe. I do not have pockets!']],[['c','Race you around the world, Atlas!'],['a','I AM the world. I win!']]],
+ [[['c','I packed for the city! Sunglasses, snacks and nine pencils.'],['a','Nine pencils?'],['c','One for every crossword emergency.']],[['a','Cities tickle at night. All those tiny lights!'],['c','So you are a disco ball?'],['a','The BEST disco ball.']]],
+ [[['c','India! Can we have mangoes, jalebi and a train ride?'],['a','Words first. Then jalebi.'],['c','Type fast, everybody!']],[['a','One city here is pink, one is blue, and one is orange.'],['c','Is this a crossword or my paint box?']]],
+ [[['a','Careful, my mountains are pointy.'],['c','Is that why you never wear a woolly hat?'],['a','They make holes in it. Every time.']],[['c','What runs all day but never gets tired?'],['a','You, after too many sweets?'],['c','A river! But also me.']]],
+ [[['c','Shhh! I heard a growl. Is it a wild animal?'],['a','That was my tummy. I skipped breakfast.']],[['a','Why can\'t leopards play hide and seek?'],['c','Because they are always SPOTTED!'],['a','Hey! You knew that one.']]],
+ [[['a','These words are map secrets. Only explorers know them.'],['c','I am an explorer! I found my other sock this morning.']],[['c','Atlas, which way is north?'],['a','Up on my head, under the hat.']]],
+ [[['a','Oh no, everything is mixed up! Countries, cities, seas...'],['c','Just like my pencil case. I love it!']],[['c','Ready, everybody?'],['a','Three... two... one...'],['c','CROSSWORD TIME!']]],
+ [[['c','Ooh! A puzzle made by YOU!'],['a','I am nervous. Is it hard? Do not tell me. Tell me!']]]];
+const MID=[[['c','Quick question! Beach or snowy mountain?',[['🏖️ Beach','a','Splash! I will bring the whole ocean.'],['🏔️ Snow','c','Brrr! I will knit Atlas a scarf. A very, VERY long one.']]]],
+ [['c','What is a crossword\'s favourite dance?'],['a','Easy! Up, down and ACROSS!']],
+ [['a','I need a new look. Crown or sunglasses?',[['👑 Crown','a','Bow down to King Round!'],['😎 Sunglasses','c','Too cool for school, Atlas!']]]],
+ [['a','Look at all these names on me!'],['c','You look gorgeous. Very well labelled.']],
+ [['c','When we win, shall we sing or dance?',[['🎤 Sing','a','La la laaa! My best note is the high C. Get it? SEA!'],['💃 Dance','a','I only know one move. I spin.']]]],
+ [['c','High five!'],['a','Gently! If you push me, I roll away.']],
+ [['a','Which snack shall we pack?',[['🍕 Pizza','c','Pizza! Next stop, Italy!'],['🥭 Mango','c','Mango! India has the yummiest ones.']]]],
+ [['a','Psst. Who is your favourite, me or Mini Cruci?'],['c','Do not answer that! Keep typing.']],
+ [['c','Would you ride a camel or an elephant?',[['🐪 Camel','a','Hold on tight! It is very bumpy.'],['🐘 Elephant','a','Good choice. You get a free shower!']]]],
+ [['a','My tummy just rumbled.'],['c','Atlas, that was a VOLCANO.']],
+ [['c','I know a joke about a map.'],['a','Is it any good?'],['c','I think it is going somewhere.']],
+ [['c','Would you rather fly like a puffin or swim like a turtle?',[['🐦 Fly','a','Wheee! Wave to me from up there!'],['🐢 Swim','c','Blub blub! That is turtle for "great choice".']]]]];
+const HALF=[[['a','Halfway there!'],['c','I can hear the balloons getting excited.']],[['c','Half the words are done!'],['a','Half of me feels amazing. The other half is waiting.']],[['a','You are halfway around the world!'],['c','And I have only eaten three snacks. Four. Five.']]];
+const TICKLE=['Boing! That is my nose. I think.','Did you know I spin once a day? I never get dizzy.','Psst! Tap a picture to start a trip.','I have seven continents and zero pockets.'],GIGGLE=['Tee hee! Mind the pencil!','I dream in crosswords. Last night I got stuck on a pillow.','Psst! Tap a picture to start a trip.','Five letters, very cute, starts with C. It is me!'];
+let lines=[],li=0,then,pend=null;
+const chats=()=>S.chat!==false,up=id=>!$(id).hidden;
+function speak(w,t){if(S.mute||S.voice===false||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.pitch=w=='a'?.75:1.55;u.rate=1;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function talk(l,after,mini=true){lines=l;li=0;then=after;$('tale').className=mini?'mini':'';$('tale').hidden=false;line()}
+function quit(){$('tale').hidden=true;window.speechSynthesis?.cancel();const f=then;then=null;f?.()}
+function line(){const [w,t,act]=lines[li],ask=Array.isArray(act),toy=!!act&&!ask;$('tale').classList.toggle('solo',act=='paint');
+  $('cast').innerHTML=['a','c'].map(k=>`<div data-who="${k}" class="${k==w?'talking':''}">${k=='a'?ATLAS():CRUCI()}</div>`).join('');
+  $('bubble').className=w;$('bubble').innerHTML=`<b>${NAME[w]}</b><p>${esc(t)}</p><div class="row">${ask?act.map((o,i)=>`<button data-say="${i}" class="go">${o[0]}</button>`).join(''):toy?'':`<button data-say="next" class="go">${li==lines.length-1?"Let's go!":'Next'}</button>`}</div>`;
+  $('voice').hidden=!window.speechSynthesis;$('voice').textContent=S.voice===false?'Voices: off':'Voices: on';$('stage').innerHTML='';if(toy)TOY[act]();speak(w,t)}
+function next(){play('tap');li++;li<lines.length?line():quit()}
+function answer(i){const o=lines[li][2][i];if(o[3])S.team=o[3];lines=lines.toSpliced?lines.toSpliced(li+1,0,[o[1],o[2]]):[...lines.slice(0,li+1),[o[1],o[2]],...lines.slice(li+1)];save();next()}
+// The how-to-play toys. Each one moves the story on when it is finished.
+const won=()=>{const at=li;play('word');setTimeout(()=>{if(up('tale')&&li==at)next()},1100)};
+const balloon=(c,e,s='')=>`<button class="bal" data-pop style="${s}" aria-label="Balloon"><svg viewBox="0 0 80 116" aria-hidden="true"><path d="M40 92Q34 102 41 114" fill="none"/><path d="M40 4C14 4 6 26 10 46Q16 74 36 86L32 94H48L44 86Q64 74 70 46C74 26 66 4 40 4Z" fill="${c}"/><path d="M22 34Q22 20 34 15" fill="none" stroke="#fff" stroke-width="5"/></svg><span>${e}</span></button>`,PARTY=['#ff6fb5','#ffe066','#4fe0d6','#9fd8ff','#b9ec6a','#ffab73','#c9a2ff'];
+const TOY={
+  word(n=0){$('stage').innerHTML=`<div class="clue">It says meow!</div><div class="dt">${[...'CAT'].map((c,i)=>`<span class="${i<n?'ok':''}">${i<n?c:''}</span>`).join('')}</div><div class="dt">${[...'TCOA'].map(c=>`<button data-toy="${c}" class="${n<3&&c=='CAT'[n]?'tapme':''}">${c}</button>`).join('')}</div>`;
+    $('stage').onclick=e=>{const c=e.target.closest('[data-toy]')?.dataset.toy;if(!c||n>2)return;if(c=='CAT'[n]){play('letter',n*2);TOY.word(n+1);if(n==2)won()}else play('oops')}},
+  tiger(){$('stage').innerHTML=`<button class="cat tapme" aria-label="Tiger">${$('hint').querySelector('svg').outerHTML}</button>`;$('stage').onclick=e=>{if(!e.target.closest('.cat'))return;$('stage').onclick=null;$('stage').innerHTML='<div class="clue">It chases mice and naps all day.</div><div class="pics">🐱🥛🐭</div>';won()}},
+  paint(){let n=0;$('stage').innerHTML=ATLAS('big');$('stage').onclick=e=>{const b=e.target.closest('.big');if(!b||n>3)return;const l=e.target.closest('[data-land]:not(.did)')||b.querySelector('[data-land]:not(.did)');l.classList.add('did');l.style.fill=PARTY[[0,1,5,6][n]];l.style.animation='none';play('letter',n*2);if(++n==4)won()}},
+  pops(){let n=0;$('stage').innerHTML=`<div class="row">${balloon(PARTY[0],'🎵')}${balloon(PARTY[1],'🎨')}${balloon(PARTY[2],'🌍')}</div>`;$('stage').onclick=null;popped=()=>{if(++n==3)won()}}};
+// The prize at the end of every puzzle: balloons full of pictures from the words she solved.
+let popped=()=>{};
+function burst(b){if(!b||b.classList.contains('popped'))return;b.classList.add('popped');play('pop');popped(b)}
+const split=t=>window.Intl?.Segmenter?[...new Intl.Segmenter().segment(t)].map(x=>x.segment):[...t].filter(c=>c.codePointAt()>8999&&c.codePointAt()!=65039);
+function balloons(){const pic=[...new Set(L.words.flatMap(o=>split(hintOf(o)[0])))].filter(Boolean),N=14;while(pic.length<N)pic.push('⭐','🎈','🎵','🎨');pic.sort(()=>Math.random()-.5);let n=0;
+  const crew=(t,end)=>{$('crew').innerHTML=`${ATLAS()}<div class="talking" role="status">${esc(t)}${end?'<span class="row"><button data-fun="paint" class="go">Paint the map</button></span>':''}</div>${CRUCI()}`;$('crew').className=end?'talking':'';$('count').textContent=`${n} of ${N}`};
+  $('sky').innerHTML=Array.from({length:N},(_,i)=>balloon(PARTY[i%7],pic[i],`--x:${(i*37%82)}%;--t:${(8+Math.random()*4).toFixed(1)}s;--w:${(i*.45-(i<5?3:0)).toFixed(1)}s;--sway:${Math.random()*50-25|0}px;--y:${8+i*17%52}vh`)).join('');
+  popped=()=>{n++;const s={1:'Pop! That one squeaked!',4:'Faster, faster! Ha ha!',7:'You are a balloon ninja!',11:'Nearly all of them!'}[n];if(n==N){play('finish');party();crew(`Hooray for you, ${team()}! Now come and paint me!`,1)}else{$('count').textContent=`${n} of ${N}`;if(s)crew(s)}};
+  $('fun').hidden=false;crew('Balloon time! Pop them all!')}
+function endFun(v){$('fun').hidden=true;$('sky').innerHTML='';popped=()=>{};show(v)}
+function greet(){if(!chats()||Object.keys(G()).length)return;const s=START[S.p]||START[7];S.si=(S.si||0)+1;talk(s[S.si%s.length])}
+function midway(){const n=L.words.filter(solved).length,t=L.words.length,h=Math.ceil(t/2);S.c??={};const k=S.p+':'+(S.n[S.p]||1);if(!chats()||done())return null;
+  const stage=n>=t-2&&t>5?3:n>=h?2:n>=Math.max(1,h-2)&&t>5?1:0;if(!stage||(S.c[k]||0)>=stage)return null;S.c={[k]:stage};
+  if(stage==2){S.hi=(S.hi||0)+1;return HALF[S.hi%HALF.length]}S.mi=(S.mi??-1)+1;return MID[S.mi%MID.length]}
+document.addEventListener('pointerdown',e=>burst(e.target.closest('[data-pop]')));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pop],[data-say],[data-fun],[data-hi]');if(!b)return;const d=b.dataset;if('pop' in d)burst(b);else if(d.say)d.say=='next'?next():answer(+d.say);else if(d.fun)endFun('map');
+  else{const l=d.hi=='a'?TICKLE:GIGGLE,t=l[(S.gi=(S.gi||0)+1)%l.length];play('tap');$('hi').textContent=t;document.querySelectorAll('[data-hi]').forEach(x=>x.classList.toggle('talking',x==b));speak(d.hi,t)}});
+$('skip').onclick=()=>{play('tap');quit()};$('voice').onclick=()=>{S.voice=S.voice===false;$('voice').textContent=S.voice?'Voices: on':'Voices: off';S.voice?speak(lines[li][0],lines[li][1]):speechSynthesis.cancel();save()};
+$('unfun').onclick=()=>endFun('map');$('howto').onclick=()=>{play('tap');intro()};
+function intro(){talk(INTRO,()=>{S.met=1;save()},false)}
+document.querySelectorAll('[data-hi]').forEach(b=>b.innerHTML=b.dataset.hi=='a'?ATLAS():CRUCI());
+
+function open(p){pend=null;S.p=p;L=deal(p);const o=L.words.find(o=>!solved(o))||L.words[0];dir=o.d;cur=o.k.find(k=>!G()[k])||o.k[0];
+  sheet('');
   let h='';for(let r=0;r<L.h;r++)for(let c=0;c<L.w;c++){const k=r+','+c,s=L.words.find(o=>o.k[0]==k);h+=L.cells[k]?`<button data-k="${k}">${s?`<i>${s.n}</i>`:''}<span></span></button>`:'<span></span>'}
   $('board').innerHTML=h;
   $('lists').innerHTML=[['a','Across'],['d','Down']].map(([d,t])=>`<section><h2>${t}</h2>${L.words.filter(o=>o.d==d).map(o=>`<button data-w="${L.words.indexOf(o)}">${o.n}. ${esc(o.c)} (${o.w.length})</button>`).join('')}</section>`).join('');
   zoom=p==2?'India':'World';undone.length=0;say(p==MINE&&L.left.length?'These words did not fit: '+L.left.join(', '):'');draw()}
 function draw(){
-  const w=word();dir=w.d;
-  $('tabs').innerHTML=sets().map((s,i)=>`<button data-t="${i}" aria-pressed="${i==S.p}">${icon(ICON[i]||ICON[7])}${s[0]}</button>`).join('')+`<button data-t="new">${icon(ICON[8])}Make your own</button>`;
-  document.querySelectorAll('#board button').forEach(b=>{const k=b.dataset.k,v=G()[k]||'';b.lastChild.textContent=v;b.className=k==cur&&!done()?'cur':locked(k)?'ok':w.k.includes(k)?'word':'';const [r,c]=k.split(',');b.setAttribute('aria-label',`Row ${+r+1}, column ${+c+1}, ${v||'empty'}`)});
-  $('ctext').textContent=`${w.n} ${w.d=='a'?'across':'down'}: ${w.c} (${w.w.length} letters)`;
+  const w=word();dir=w.d;const end=done(),n=L.words.filter(solved).length;S.k??={};S.k[S.p]=[n,L.words.length];document.body.classList.toggle('done',end);
+  const wrong=w.k.every(k=>G()[k])&&!solved(w)?w.k.filter(k=>G()[k]!=L.cells[k]):[];
+  $('tabs').innerHTML=sets().map((s,i)=>{const k=S.k[i];return`<button data-t="${i}">${icon(ICON[i]||ICON[7],'pic')}${s[0]}${k&&k[0]?`<small>${k[0]==k[1]?'All done!':k[0]+' of '+k[1]}</small>`:''}</button>`}).join('')+`<button data-t="new">${icon(ICON[8],'pic')}Make your own</button>`;
+  document.querySelectorAll('#board button').forEach(b=>{const k=b.dataset.k,v=G()[k]||'';b.lastChild.textContent=v;b.className=k==cur&&!end?'cur':locked(k)?'ok':wrong.includes(k)?'bad':w.k.includes(k)?'word':'';const [r,c]=k.split(',');b.setAttribute('aria-label',`Row ${+r+1}, column ${+c+1}, ${v||'empty'}`)});
+  $('ctext').textContent=`${w.n} ${w.d=='a'?'across':'down'}. ${w.c}`;
+  $('slots').innerHTML=w.k.map((k,i)=>`<button data-k="${k}" data-s="1" class="${k==cur&&!end?'cur':locked(k)?'ok':wrong.includes(k)?'bad':''}" aria-label="Letter ${i+1}, ${G()[k]||'empty'}">${G()[k]||''}</button>`).join('');
+  if(end)sheet(`<div class="duo">${ATLAS()}${CRUCI()}</div><p class="big">You solved it all!</p><div class="row"><button data-h="pop" class="go">Pop the balloons!</button><button data-h="paint">Paint my map</button>`+(S.p==MINE?'':'<button data-h="fresh">New puzzle</button>')+'</div>');
   document.querySelectorAll('[data-w]').forEach(b=>{const o=L.words[b.dataset.w];b.className=(solved(o)?'ok ':'')+(o==w?'on':'')});
-  const end=done();$('main').className=end?'done':'';tint();
+  tint();
   $('paints').innerHTML=COL.map(([n,c],i)=>`<button data-c="${i}" style="background:${c}" aria-label="Paint ${n}" aria-pressed="${i==S.col}"></button>`).join('');
   $('zoom').innerHTML=Object.keys(VIEW).map(z=>`<button data-z="${z}" aria-pressed="${z==zoom}">${z}</button>`).join('');
   const got=L.words.filter(solved),off=got.filter(o=>!spot(o.w)).map(o=>nice(o.w));
-  $('drops').textContent=(end?'Your map is ready! Pick a colour, then tap a country or the sea.':`${got.length} of ${L.words.length} names found. Finish the crossword to colour the map.`)+(off.length?` Not places on this map: ${off.join(', ')}.`:'');view();
-  $('fresh').hidden=S.p==MINE;$('sound').textContent=S.mute?'Sound: off':'Sound: on';$('sound').setAttribute('aria-pressed',!S.mute);$('music').textContent=S.music?'Music: on':'Music: off';$('music').setAttribute('aria-pressed',!!S.music);
-  const lk=LOOKS[S.look]||LOOKS[0];$('look').textContent='Look: '+lk[1];document.documentElement.dataset.look=lk[0];
-  $('stars').innerHTML=L.words.map((o,i)=>icon(STAR,i<got.length?'on':'')).join('');save()}
-function type(ch){
+  $('drops').textContent=(end?'Pick a colour, then tap a country or the sea.':`Find ${L.words.length-got.length} more to unlock the paints!`)+(off.length?` Not on this map: ${off.join(', ')}.`:'');view();
+  $('fresh').hidden=S.p==MINE;
+  const lk=LOOKS[S.look]||LOOKS[0];document.documentElement.dataset.look=lk[0];document.querySelectorAll('.set').forEach(e=>e.innerHTML=[['sound',S.mute?'Sound: off':'Sound: on',!S.mute],['music',S.music?'Music: on':'Music: off',!!S.music],['look','Look: '+lk[1],false],['chat',chats()?'Chats: on':'Chats: off',chats()]].map(([k,t,o])=>`<button data-set="${k}" aria-pressed="${o}">${t}</button>`).join(''));
+  $('stars').innerHTML=L.words.map((o,i)=>icon(STAR,i<got.length?'on':'')).join('');$('stars').setAttribute('aria-label',`${got.length} of ${L.words.length} words found`);fit();save()}
+function type(ch){if(done())return;shut();
   const w=word(),i=w.k.indexOf(cur);if(!locked(cur)){const before=L.words.filter(solved);G()[cur]=ch;play('letter',i);say('');
     const won=L.words.filter(o=>solved(o)&&!before.includes(o));
     if(won.length){
-      if(L.words.every(solved)){play('finish');say('You solved the whole puzzle! Now colour your map.','yay');draw();cheer(L.words);party();$('play').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
-      say(`${won.map(o=>o.w).join(' and ')}! ${won.some(o=>spot(o.w))?'Look at the map.':'Well done.'}`,'yay');play('word');
-      if(solved(w)){const o=L.words.find(o=>!solved(o));dir=o.d;cur=o.k.find(k=>!G()[k])||o.k.find(k=>!locked(k));draw();cheer(won);return}
-      cur=w.k.slice(i+1).find(k=>!locked(k))||cur;draw();cheer(won);return}
-    else if(w.k.every(k=>G()[k])){say('So close! Something in this word needs changing.','hmm');play('oops')}}
+      if(done()){play('finish');draw();cheer(L.words);party();return}
+      play('word');if(solved(w)){const o=L.words.find(o=>!solved(o));dir=o.d;cur=o.k.find(k=>!G()[k])||o.k.find(k=>!locked(k))}else cur=w.k.slice(i+1).find(k=>!locked(k))||cur;
+      draw();cheer(won);postcard(won.find(o=>spot(o.w))||won[0]);return}
+    if(w.k.every(k=>G()[k])){play('oops');cur=w.k.find(k=>G()[k]!=L.cells[k]);draw();say('So close! Try the orange letters again.');return}}
   const was=cur;cur=w.k.slice(i+1).find(k=>!locked(k))||cur;draw();pop(was)}
-function back(){play('erase');const w=word(),i=w.k.indexOf(cur);if(G()[cur]&&!locked(cur))delete G()[cur];else{const p=w.k.slice(0,i).reverse().find(k=>!locked(k));if(p){cur=p;delete G()[p]}}say('');draw()}
+function back(){if(done())return;shut();play('erase');const w=word(),i=w.k.indexOf(cur);if(G()[cur]&&!locked(cur))delete G()[cur];else{const p=w.k.slice(0,i).reverse().find(k=>!locked(k));if(p){cur=p;delete G()[p]}}say('');draw()}
 function rows(){$('rows').innerHTML=Array.from({length:8},(_,i)=>{const d=S.draft?.[i]||['',''];return`<label><input id="w${i}" data-i="${i}" data-j="0" maxlength="10" autocomplete="off" placeholder="Word" aria-label="Word ${i+1}" value="${esc(d[0])}"><input id="c${i}" data-i="${i}" data-j="1" maxlength="80" autocomplete="off" placeholder="Clue" aria-label="Clue ${i+1}" value="${esc(d[1])}"></label>`}).join('')}
-function maker(on){$('maker').hidden=!on;if(on){rows();$('w0').focus()}}
+function maker(){rows();show('make')}
+function hop(n){shut();const o=L.words.filter(o=>!solved(o)||o==word());if(!o.length)return;const w=o[(o.indexOf(word())+n+o.length)%o.length];dir=w.d;cur=w.k.find(k=>!G()[k])||w.k.find(k=>!locked(k))||w.k[0];play('tap');draw()}
 
 $('keys').innerHTML=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map((r,i)=>`<div>${[...r].map(c=>`<button data-l="${c}">${c}</button>`).join('')}${i==2?'<button class="wide" data-l="back">Erase</button>':''}</div>`).join('');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-l],[data-t],[data-w],[data-c],[data-z],[data-p]');if(!b)return;const d=b.dataset;
-  if(d.k){if(d.k==cur&&at(cur,'a')&&at(cur,'d'))dir=dir=='a'?'d':'a';cur=d.k;play('tap');draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-h],[data-set],[data-k],[data-l],[data-t],[data-w],[data-c],[data-z],[data-p]');if(!b)return;const d=b.dataset;
+  if(d.h){play('tap');if(d.h=='pics')help(true);else if(d.h=='letter')letter();else if(d.h=='paint')show('map');else if(d.h=='fresh')fresh();else if(d.h=='pop')balloons();else{sheet('');if(d.h=='go'&&pend)talk(pend);pend=null}}
+  else if(d.set)setting(d.set);
+  else if(d.k){shut();if(d.k==cur&&!d.s&&at(cur,'a')&&at(cur,'d'))dir=dir=='a'?'d':'a';cur=d.k;play('tap');draw()}
   else if(d.l)d.l=='back'?back():type(d.l);
-  else if(d.t){play('tap');d.t=='new'?maker(true):(maker(false),open(+d.t))}
-  else if(d.w){const o=L.words[d.w];dir=o.d;cur=o.k.find(k=>!G()[k])||o.k[0];play('tap');draw()}
+  else if(d.t){play('tap');if(d.t=='new')maker();else{open(+d.t);show('play');greet()}}
+  else if(d.w){const o=L.words[d.w];dir=o.d;cur=o.k.find(k=>!G()[k])||o.k[0];shut();show('play');play('tap')}
   else if(d.c){S.col=+d.c;play('letter',S.col);draw()}
   else if(d.z){zoom=d.z;play('tap');draw()}
   else if(d.p&&done())paint(d.p)});
-document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey)return;
+document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey||on()!='play'||!$('menu').hidden||up('tale')||up('fun'))return;
   if(/^[a-z]$/i.test(e.key))type(e.key.toUpperCase());else if(e.key=='Backspace'){e.preventDefault();back()}
   else{const m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!m)return;e.preventDefault();const [r,c]=cur.split(',').map(Number),k=(r+m[0])+','+(c+m[1]);if(L.cells[k]){cur=k;dir=m[0]?'d':'a';draw()}}});
 $('unpaint').onclick=()=>{const l=undone.pop();if(!l)return $('drops').textContent='Nothing to undo.';if(Array.isArray(l[0]))S.a[S.p]=l[0][0];else if(l[1])A()[l[0]]=l[1];else delete A()[l[0]];play('erase');tint();save();$('drops').textContent='Undone.'};
 $('rest').onclick=()=>{play('magic');const sea=A().sea||'#7fd0ff',land=COL.slice(0,10).filter(c=>c[1]!=sea);undone.push([[{...A()}]]);document.querySelectorAll('[data-p]').forEach(p=>{const k=p.dataset.p;A()[k]??=k=='sea'?'#7fd0ff':land[Math.random()*land.length|0][1]});tint();save()};
 $('wipe').onclick=()=>{undone.push([[{...A()}]]);S.a[S.p]={};tint();save()};
-$('hint').onclick=()=>{if(L.words.every(solved))return say('Every word is done!');let w=word();if(solved(w)){w=L.words.find(o=>!solved(o));dir=w.d}cur=w.k.find(k=>G()[k]!=L.cells[k]);type(L.cells[cur])};
-$('sound').onclick=()=>{S.mute=!S.mute;if(out)out.gain.value=S.mute?0:1;if(S.mute)window.speechSynthesis?.cancel();play('word');draw()};
-$('music').onclick=()=>{S.music=!S.music;if(S.music){S.mute=false;bus();out.gain.value=1}play('tap');draw()};
-$('look').onclick=()=>{S.look=((S.look||0)+1)%LOOKS.length;play('tap');draw()};
-$('hear').hidden=!window.speechSynthesis;$('hear').onclick=()=>{const w=word(),u=new SpeechSynthesisUtterance(w.c.replace(/_+/g,'something')+`. ${w.w.length} letters.`);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)};
-let sure=0,sureN=0;$('fresh').onclick=()=>{if((done()?Object.keys(A()).length:Object.keys(G()).length)&&Date.now()-sureN>4000){sureN=Date.now();return say('Tap New puzzle once more. This crossword and its map will be cleared.')}sureN=0;delete S.g[S.p];delete S.a[S.p];S.n[S.p]=(S.n[S.p]||1)+1;open(S.p)};$('reset').onclick=()=>{if(Date.now()-sure>4000){sure=Date.now();return say('Tap Start again once more to clear this puzzle and its map.')}sure=0;delete S.g[S.p];delete S.a[S.p];open(S.p)};
+function letter(){let w=word();if(done())return;if(solved(w)){w=L.words.find(o=>!solved(o));dir=w.d}cur=w.k.find(k=>G()[k]!=L.cells[k]);type(L.cells[cur])}
+$('hint').onclick=()=>{if(done())return;play('tap');help(false)};
+function setting(k){if(k=='sound'){S.mute=!S.mute;if(out)out.gain.value=S.mute?0:1;if(S.mute)window.speechSynthesis?.cancel();play('word')}else if(k=='music'){S.music=!S.music;if(S.music){S.mute=false;bus();out.gain.value=1}play('tap')}else if(k=='chat'){S.chat=!chats();play('tap')}else{S.look=((S.look||0)+1)%LOOKS.length;play('tap')}draw()}
+$('prev').onclick=()=>hop(-1);$('next').onclick=()=>hop(1);
+$('toHome').onclick=$('toHome2').onclick=()=>{play('tap');show('home')};$('toMap').onclick=()=>{play('tap');show('map')};$('toPlay').onclick=$('resume').onclick=()=>{play('tap');show('play')};
+$('more').onclick=()=>{play('tap');$('fresh').textContent='New puzzle';$('reset').textContent='Start again';sure=sureN=0;$('menu').hidden=false};$('shut').onclick=()=>$('menu').hidden=true;$('menu').onclick=e=>{if(e.target==$('menu'))$('menu').hidden=true};
+$('hear').hidden=!window.speechSynthesis;$('hear').onclick=()=>{const w=word(),u=new SpeechSynthesisUtterance(!done()&&$('riddle')?$('riddle').textContent.replace(/_+/g,'something'):w.c.replace(/_+/g,'something')+`. ${w.w.length} letters.`);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)};
+let sure=0,sureN=0;
+function fresh(){delete S.g[S.p];delete S.a[S.p];S.n[S.p]=(S.n[S.p]||1)+1;open(S.p);show('play');greet()}
+$('fresh').onclick=()=>{if(Object.keys(G()).length&&!sureN){sureN=1;return $('fresh').textContent='Sure? Tap again'}fresh()};
+$('reset').onclick=()=>{if(!sure){sure=1;return $('reset').textContent='Sure? Tap again'}delete S.g[S.p];delete S.a[S.p];open(S.p);show('play')};
 $('rows').addEventListener('input',e=>{const t=e.target;S.draft??=[];(S.draft[t.dataset.i]??=['',''])[t.dataset.j]=t.value;save()});
-$('back').onclick=()=>maker(false);
+$('back').onclick=()=>show('home');
 $('go').onclick=()=>{const seen=new Set,l=(S.draft||[]).filter(Boolean).map(([w,c])=>[w.toUpperCase().replace(/[^A-Z]/g,''),c.trim()]).filter(([w,c])=>w.length>1&&c&&!seen.has(w)&&seen.add(w));
   if(l.length<3)return $('mmsg').textContent='Add at least 3 different words, each with a clue.';
   if(layout(l).words.length<3)return $('mmsg').textContent='These words do not share enough letters. Try changing one.';
-  $('mmsg').textContent='';S.custom=l;delete S.g[MINE];delete S.a[MINE];maker(false);open(MINE)};
-function start(d){try{Object.assign(S,JSON.parse(localStorage.getItem('atlaswords')||'{}'))}catch(e){}if(d&&d.g)Object.assign(S,d);if(!S.v){for(const o of [S.g,S.a])if(o[6]){o[7]=o[6];delete o[6]}if(S.p==6)S.p=7;S.v=2}if(S.v<3){S.a={};S.v=3}if(!COL[S.col])S.col=0;if(!sets()[S.p])S.p=0;open(S.p)}
+  $('mmsg').textContent='';S.custom=l;delete S.g[MINE];delete S.a[MINE];open(MINE);show('play');greet()};
+function start(d){try{Object.assign(S,JSON.parse(localStorage.getItem('atlaswords')||'{}'))}catch(e){}if(d&&d.g)Object.assign(S,d);if(!S.v){for(const o of [S.g,S.a])if(o[6]){o[7]=o[6];delete o[6]}if(S.p==6)S.p=7;S.v=2}if(S.v<3){S.a={};S.v=3}if(!COL[S.col])S.col=0;if(!sets()[S.p])S.p=0;open(S.p);if(!S.met)intro()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
-const watch=new ResizeObserver(()=>L&&view());watch.observe($('map'));
+const watch=new ResizeObserver(()=>L&&view());watch.observe($('map'));new ResizeObserver(fit).observe($('field'));
 
 // The outline file packs coordinates as zigzag deltas scaled by 1024. Its short names are written out,
 // and India is drawn as on Indian maps: with Jammu and Kashmir, Ladakh and Arunachal Pradesh.

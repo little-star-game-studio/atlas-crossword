@@ -4,6 +4,12 @@ A geography crossword game for children. Solve the clues, watch each name appear
 
 **Play:** https://little-star-game-studio.github.io/atlas-crossword/
 
+## How it plays
+
+Atlas, a silly globe, and Mini Cruci, a girl in a crossword dress, open with a short story that teaches the game by playing it. They chat now and then during a puzzle, and every chat can be skipped or turned off. A tiger gives riddles and picture hints. Each puzzle ends with balloons to pop and a map to paint.
+
+The crossword, clue and keyboard always fit on one screen, on phones and tablets, upright or sideways.
+
 ## Themes
 
 Countries, cities, India, rivers and peaks, animals, map words, a mix with oceans and seas, and a maker for your own crossword.
