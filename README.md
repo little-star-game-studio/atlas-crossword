@@ -10,7 +10,7 @@ Atlas, a silly globe, and Mini Cruci, a girl in a crossword dress, open with a s
 
 Every category has at least six games before a word comes back. The game remembers, on the player's own device, which words they have had.
 
-The voices are computer-made recordings in `voice/`, created with [Goonj](https://huggingface.co/BH-Builds/goonj-1-82M) (Apache 2.0). Puzzles that players make themselves are read by the device's own voice. A tiger gives riddles and picture hints. Each puzzle ends with balloons to pop and a map to paint.
+The voices are computer-made recordings in `voice/`, created with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Puzzles that players make themselves are read by the device's own voice. A tiger gives riddles and picture hints. Each puzzle ends with balloons to pop and a map to paint.
 
 The crossword, clue and keyboard always fit on one screen, on phones and tablets, upright or sideways.
 

@@ -868,33 +868,33 @@ const CRUCI=(c='')=>`<svg class="who ${c}" viewBox="0 0 130 158" aria-hidden="tr
 <path d="M36 50Q34 18 65 18Q96 18 94 50Q84 46 80 34Q64 46 36 50Z" fill="#3b2352"/><path d="M80 34Q84 46 94 50Q96 28 82 21Z" fill="#b48cff"/><g fill="#ff6fb5"><circle cx="42" cy="28" r="5"/><circle cx="88" cy="28" r="5"/></g></svg>`;
 const NAME={a:'Atlas',get c(){return S.name||'Mini Cruci'}},fill=t=>t.replaceAll('{n}',NAME.c),team=()=>S.team||'superstar';
 // Every line is [who, words]. A third part is something to do before moving on, or answers she can choose from.
-const HELLO=[['a','Hiii, you are back! Tell me, tell me, what do your friends call you?','name']],HEY=['a','{n}! Ooh, super name! It suits you, ya!'],
- INTRO=[['a','Hello, Cruci! Welcome, welcome! I am Atlas, and I carry the whole world on my tummy!'],['c','Hiii, Atlas! See my dress? Real crossword! Please don\'t write on it, okay?'],['a','Ooh, I love it! So stylish! Tell me, what do your friends call you?','name'],
- ['a','So, this is our game! I sneezed, and all my place names fell off. We have to find them!'],['c','Easy, ya! Read the clue and tap the letters. Try this one!','word'],['a','Look at you, so smart! If a word is too tricky, tap our tiger. He gives hints!','tiger'],
- ['c','And when all the words are done, we get to paint! Tap Atlas!','paint'],['a','Hee hee! Stop it, ya! That tickles!'],['c','Wait, wait, best part! Balloons at the end! Pop, pop, pop!','pops'],['c','Too good! Okay, so what is our team called?',[['⭐ Star Squad','a','Star Squad! Ooh, I love it! So stylish, ya!','Star Squad'],['🐯 Tiger Team','c','Tiger Team! Roaaar! Sorry, sorry. I got excited.','Tiger Team']]],
+const HELLO=[['a','Hiii, you\'re back! So, tell me, what do your friends call you?','name']],HEY=['a','{n}! Ooh, awesome name! It\'s so you!'],
+ INTRO=[['a','Hey, Cruci! Welcome, welcome! I\'m Atlas, and I carry the whole world on my tummy!'],['c','Hiii, Atlas! See my dress? Real crossword! Please don\'t write on it, okay?'],['a','Ooh, I love it! So stylish! Tell me, what do your friends call you?','name'],
+ ['a','So, this is our game! I sneezed, and all my place names fell off. We have to find them!'],['c','Easy peasy! Read the clue and tap the letters. Try this one!','word'],['a','Wow, you\'re so smart! If a word is too tricky, tap our tiger. He gives hints!','tiger'],
+ ['c','And when all the words are done, we get to paint! Tap Atlas!','paint'],['a','Hee hee! Stop it! That tickles!'],['c','Wait, wait, best part! Balloons at the end! Pop, pop, pop!','pops'],['c','So cool! Okay, what\'s our team name?',[['⭐ Star Squad','a','Star Squad! Ooh, I love it! We\'re gonna shine!','Star Squad'],['🐯 Tiger Team','c','Tiger Team! Roaaar! Sorry, sorry. I got excited.','Tiger Team']]],
  ['a','That\'s it! Now you know everything. Pick a picture, and let\'s play!']];
-const START=[[[['a','Ayyo! My countries have gone missing again!'],['c','Whole countries? Atlas! Did you check your bag?'],['a','I am a globe, ya. Where will I keep a bag?']],[['c','Race you around the world, Atlas!'],['a','Hello? I AM the world. I win!'],['c','Not fair, ya!']]],
- [[['c','I am all packed! Sunglasses, snacks and nine pencils.'],['a','Nine pencils? Seriously?'],['c','What if there is a crossword emergency, no?']],[['a','You know, cities tickle at night. So many tiny lights!'],['c','So basically, you are a disco ball?'],['a','The best disco ball, ya!']]],
+const START=[[[['a','Oh no! My countries have gone missing again!'],['c','Whole countries? Atlas! Did you check your bag?'],['a','I\'m a globe. Where would I even put a bag?']],[['c','Race you around the world, Atlas!'],['a','Hello? I AM the world. I win!'],['c','Hey, no fair!']]],
+ [[['c','I\'m all packed! Sunglasses, snacks and nine pencils.'],['a','Nine pencils? Seriously?'],['c','Hello? What if there\'s a crossword emergency?']],[['a','You know what? Cities tickle at night. So many tiny lights!'],['c','So basically, you\'re a disco ball?'],['a','The best disco ball ever!']]],
  [[['c','India! Can we stop for a masala dosa first? Please, please?'],['a','Words first, dosa next.'],['c','Okay, everybody, type fast!']],[['a','One city is pink, one is blue, and one is orange. Can you find them?'],['c','Wait, is this a crossword or my paint box?']]],
- [[['a','Careful, ya. My mountains are very pointy.'],['c','Is that why you wear a straw hat?'],['a','Woolly ones get holes. Every single time!']],[['c','Tell me, what runs all day but never gets tired?'],['a','You, after three jalebis?'],['c','A river! Okay fine, also me.']]],
- [[['c','Shhh! Did you hear that growl? Is it a tiger?'],['a','Sorry, ya. That was my tummy. I skipped breakfast.']],[['a','Why can\'t leopards play hide and seek?'],['c','Because they are always spotted!'],['a','Ayyo, you knew that one!']]],
- [[['a','These are secret map words. Only real explorers know them.'],['c','I am a real explorer! I found my other sock this morning.']],[['c','Atlas, which way is north?'],['a','Up on my head, ya. Just under the hat!']]],
+ [[['a','Careful! My mountains are super pointy.'],['c','Is that why you wear a straw hat?'],['a','Woolly ones get holes. Every single time!']],[['c','Hey, what runs all day but never gets tired?'],['a','You, after three jalebis?'],['c','A river! Okay, fine, me too.']]],
+ [[['c','Shhh! Did you hear that growl? Is it a tiger?'],['a','Oops, sorry. That was my tummy. I skipped breakfast.']],[['a','Why can\'t leopards play hide and seek?'],['c','Because they\'re always spotted!'],['a','Aw, you knew that one!']]],
+ [[['a','These are secret map words. Only real explorers know them.'],['c','I\'m a real explorer! I found my other sock this morning.']],[['c','Atlas, which way is north?'],['a','Up on my head, silly. Right under the hat!']]],
  [[['a','Oh no, everything is mixed up! Countries, cities, seas!'],['c','Just like my school bag. I love it!']],[['c','Ready, everybody?'],['a','Three! Two! One!'],['c','Crossword time!']]],
- [[['c','Ooh! You made this puzzle? So cool, ya!'],['a','I am nervous! Is it hard? No, don\'t tell me. Okay, tell me!']]]];
-const MID=[[['c','Quick, quick question! Beach or snowy mountain?',[['🏖️ Beach','a','Splash! Wait, I will bring the whole ocean.'],['🏔️ Snow','c','Brrr! I will knit Atlas a scarf. A very, very, very long one.']]]],
- [['c','What is a crossword\'s favourite dance step?'],['a','Easy, ya! Up, down and across!']],
- [['a','I need a new look. Crown or sunglasses?',[['👑 Crown','a','Thank you, thank you! Queen Atlas is here!'],['😎 Sunglasses','c','Wow, Atlas! Full film star!']]]],
- [['a','See, see! So many names on me!'],['c','Looking gorgeous, ya! Very well labelled.']],
- [['c','When we win, shall we sing or dance?',[['🎤 Sing','a','La la laaa! My best note is the high C. Get it? Sea!'],['💃 Dance','a','I know only one step. I spin!']]]],
- [['c','High five!'],['a','Slowly, ya! One push and I will roll away.']],
- [['a','Tell, tell! Which snack shall we pack?',[['🍕 Pizza','c','Pizza! Next stop, Italy!'],['🥭 Mango','c','Mango! Best idea ever! But I am not sharing.']]]],
- [['a','Psst! Who is your favourite? Me or my best friend here?'],['c','Atlas! You can\'t ask that, ya!'],['a','Okay, okay. But it is me, no?']],
- [['c','Would you ride a camel or an elephant?',[['🐪 Camel','a','Hold on tight! It is like an auto on a bumpy road.'],['🐘 Elephant','a','Super choice! You get a free shower also!']]]],
- [['a','Did you hear my tummy just now?'],['c','Atlas! That was a volcano!']],
- [['c','I know a joke about a map.'],['a','Is it any good?'],['c','I think it is going somewhere!']],
- [['c','Fly like a puffin or swim like a turtle?',[['🐦 Fly','a','Wheee! Wave to me from up there!'],['🐢 Swim','c','Blub blub! That is turtle for super choice.']]]]];
-const HALF=[[['a','Halfway there! You are too good, ya!'],['c','I can hear the balloons getting excited!']],[['c','Half the words are done!'],['a','Half of me feels amazing. The other half is waiting!']],[['a','Guess what? You are halfway around the world!'],['c','And I had only three snacks. Okay, four. Fine, five!']]];
-const TICKLE=['Boing! That was my nose, ya!','I spin once every day, and I never get dizzy. Cool, no?','Psst! Tap a picture and let\'s go!','Seven continents, and not one pocket. So unfair!'],GIGGLE=['Hee hee! Careful, mind the pencil!','Last night I dreamt in crosswords. I got stuck on pillow!','Psst! Tap a picture and let\'s go!','Five letters, super cute, starts with C. Me only!'];
+ [[['c','Ooh! You made this puzzle? That\'s so cool!'],['a','I\'m so nervous! Is it hard? No, don\'t tell me. Okay, tell me!']]]];
+const MID=[[['c','Quick, quick question! Beach or snowy mountains?',[['🏖️ Beach','a','Splash! Wait, I\'ll bring the whole ocean!'],['🏔️ Snow','c','Brrr! I\'ll knit Atlas a scarf. A really, really, really long one!']]]],
+ [['c','What is a crossword\'s favourite dance step?'],['a','Easy! Up, down and across!']],
+ [['a','I need a new look. Crown or sunglasses?',[['👑 Crown','a','Thank you, thank you! Queen Atlas has arrived!'],['😎 Sunglasses','c','Whoa, Atlas! You look like a movie star!']]]],
+ [['a','Look, look! So many names on me!'],['c','You look gorgeous! And very well labelled.']],
+ [['c','When we win, should we sing or dance?',[['🎤 Sing','a','La la laaa! My best note is the high C. Get it? Sea!'],['💃 Dance','a','I only know one move. I spin!']]]],
+ [['c','High five!'],['a','Whoa, easy! One push and I\'ll roll away!']],
+ [['a','Snack time! What should we pack?',[['🍕 Pizza','c','Pizza! Next stop, Italy!'],['🥭 Mango','c','Mango! Best idea ever! But I\'m not sharing.']]]],
+ [['a','Psst! Who is your favourite? Me or my best friend here?'],['c','Atlas! You can\'t ask that!'],['a','Okay, okay. But it\'s me, right?']],
+ [['c','Would you ride a camel or an elephant?',[['🐪 Camel','a','Hold on tight! It\'s like a roller coaster with legs!'],['🐘 Elephant','a','Great choice! You get a free shower too!']]]],
+ [['a','Did you just hear my tummy?'],['c','Atlas! That was a volcano!']],
+ [['c','I know a joke about a map.'],['a','Is it any good?'],['c','I think it\'s going somewhere!']],
+ [['c','Fly like a puffin or swim like a turtle?',[['🐦 Fly','a','Wheee! Wave to me from up there!'],['🐢 Swim','c','Blub blub! That\'s turtle for awesome choice!']]]]];
+const HALF=[[['a','Halfway there! You\'re amazing!'],['c','I can hear the balloons getting excited!']],[['c','Half the words are done!'],['a','Half of me feels amazing. The other half is waiting!']],[['a','Guess what? You\'re halfway around the world!'],['c','And I only had three snacks. Okay, four. Fine, five!']]];
+const TICKLE=['Boing! That was my nose!','I spin once every day, and I never get dizzy. Pretty cool, right?','Psst! Tap a picture and let\'s go!','Seven continents, and not one pocket. So unfair!'],GIGGLE=['Hee hee! Careful, watch the pencil!','Last night I dreamed in crosswords. I got stuck on pillow!','Psst! Tap a picture and let\'s go!','Five letters, super cute, starts with C. It\'s me!'];
 let lines=[],li=0,then,pend=null;
 const chats=()=>S.chat!==false,up=id=>!$(id).hidden;
 // Voices come from the player's own device. Female Indian voices are tried first; the player can choose others.
@@ -941,7 +941,7 @@ const balloon=(c,e,s='')=>`<button class="bal" data-pop style="${s}" aria-label=
 const clean=t=>t.replace(/[^\p{L}\p{M}' -]/gu,'').replace(/\s+/g,' ').trim().slice(0,14).trim(),hey=()=>{$('hi').textContent=S.name?`Hi ${S.name}! Where shall we go?`:'Where shall we go today?'};
 const TOY={
   name(){$('stage').innerHTML=`<form id="nform"><label for="nick" class="clue">My friends call me</label><input id="nick" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Any fun name!"><div class="row"><button type="submit" class="go">Ta-da!</button><button type="button" id="noname">It's a secret!</button></div></form>`;$('stage').onclick=null;const i=$('nick');i.value=S.name||'';if(matchMedia('(hover:hover)').matches)i.focus();
-    const go=n=>{S.name=n;save();hey();i.blur();lines=[...lines.slice(0,li+1),n?HEY:['a','Ooh, a secret! I love secrets! Mini Cruci it is, ya!'],...lines.slice(li+1)];next()};
+    const go=n=>{S.name=n;save();hey();i.blur();lines=[...lines.slice(0,li+1),n?HEY:['a','Ooh, a secret! I love secrets! Mini Cruci it is!'],...lines.slice(li+1)];next()};
     $('nform').onsubmit=e=>{e.preventDefault();const n=clean(i.value);if(n)go(n);else{play('oops');i.value='';i.focus()}};$('noname').onclick=()=>go('')},
   word(n=0){$('stage').innerHTML=`<div class="clue">It says meow!</div><div class="dt">${[...'CAT'].map((c,i)=>`<span class="${i<n?'ok':''}">${i<n?c:''}</span>`).join('')}</div><div class="dt">${[...'TCOA'].map(c=>`<button data-toy="${c}" class="${n<3&&c=='CAT'[n]?'tapme':''}">${c}</button>`).join('')}</div>`;
     $('stage').onclick=e=>{const c=e.target.closest('[data-toy]')?.dataset.toy;if(!c||n>2)return;if(c=='CAT'[n]){play('letter',n*2);TOY.word(n+1);if(n==2)won()}else play('oops')}},
@@ -955,7 +955,7 @@ const split=t=>window.Intl?.Segmenter?[...new Intl.Segmenter().segment(t)].map(x
 function balloons(){const pic=[...new Set(L.words.flatMap(o=>split(hintOf(o)[0])))].filter(Boolean),N=14;while(pic.length<N)pic.push('⭐','🎈','🎵','🎨');pic.sort(()=>Math.random()-.5);let n=0;
   const crew=(t,end)=>{speak(end?'a':n%2?'c':'a',t);$('crew').innerHTML=`${ATLAS()}<div class="talking" role="status">${esc(t)}${end?'<span class="row"><button data-fun="paint" class="go">Paint the map</button>'+(S.p==MINE?'':'<button data-fun="next">Next game</button>')+'</span>':''}</div>${CRUCI()}`;$('crew').className=end?'talking':'';$('count').textContent=`${n} of ${N}`};
   $('sky').innerHTML=Array.from({length:N},(_,i)=>balloon(PARTY[i%7],pic[i],`--x:${(i*37%82)}%;--t:${(8+Math.random()*4).toFixed(1)}s;--w:${(i*.45-(i<5?3:0)).toFixed(1)}s;--sway:${Math.random()*50-25|0}px;--y:${8+i*17%52}vh`)).join('');
-  popped=()=>{n++;const s={1:'Pop! Ayyo, that one squeaked!',4:'Faster, faster! Come on, ya!',7:'Super! You are a balloon ninja!',11:'Just three more! Pop, pop, pop!'}[n];if(n==N){play('finish');party();crew(`We did it, ${team()}! Now come and paint me, ya!`,1)}else{$('count').textContent=`${n} of ${N}`;if(s)crew(s)}};
+  popped=()=>{n++;const s={1:'Pop! Ha ha, that one squeaked!',4:'Faster, faster! Come on!',7:'Wow! You\'re a balloon ninja!',11:'Just three more! Pop, pop, pop!'}[n];if(n==N){play('finish');party();crew(`We did it, ${team()}! Now come and paint me!`,1)}else{$('count').textContent=`${n} of ${N}`;if(s)crew(s)}};
   $('fun').hidden=false;crew('Balloon time! Pop them all!')}
 function endFun(v){still();$('fun').hidden=true;$('sky').innerHTML='';popped=()=>{};show(v)}
 function greet(){wordPacks();if(!chats()||Object.keys(G()).length)return;const s=START[S.p]||START[7];S.si=(S.si||0)+1;talk(s[S.si%s.length])}
